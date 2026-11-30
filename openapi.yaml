@@ -4,6 +4,11 @@ info:
   title: Statpad API
   version: 1.0.0
   summary: Live sports data over REST.
+  termsOfService: https://statpad.dev/terms/
+  contact:
+    name: Statpad
+    url: https://statpad.dev
+    email: paul@statpad.dev
   description: |
     Live and historical sports data: schedules, games with live state, play-by-play, box scores,
     players, rosters, depth charts, injuries, transactions and season leaders. The WebSocket
@@ -39,6 +44,9 @@ info:
     **Usage headers.** Every metered response reports the allowance in `RateLimit-Policy` and
     `RateLimit`. [Rate limits](https://statpad.dev/docs/get-started/rate-limits#usage-headers)
     explains both.
+externalDocs:
+  description: Statpad docs
+  url: https://statpad.dev/docs
 servers:
   - url: https://api.statpad.dev
     description: Production.
