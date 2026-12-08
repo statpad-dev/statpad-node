@@ -814,10 +814,22 @@ components:
         application/problem+json:
           schema: {$ref: "#/components/schemas/Problem"}
     Unauthorized:
-      description: The API key is missing, unknown or revoked (`unauthorized`).
+      description: |
+        The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+        (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
       content:
         application/problem+json:
           schema: {$ref: "#/components/schemas/Problem"}
+          examples:
+            problemMissingKey:
+              summary: "No API key"
+              value: {"type": "https://statpad.dev/docs/errors/unauthorized", "title": "Missing API key", "status": 401, "code": "unauthorized", "detail": "Send your Statpad API key as \"Authorization: Bearer <key>\". Create one at https://app.statpad.dev.", "request_id": "01a1b9878f0a7e21"}
+            problemMalformedKey:
+              summary: "A value that isn't a Statpad key, such as an unset environment variable"
+              value: {"type": "https://statpad.dev/docs/errors/unauthorized", "title": "Not a Statpad API key", "status": 401, "code": "unauthorized", "detail": "This isn't a Statpad API key. Keys start with sporty_; check that the environment variable holding your key is set and has the whole key, or copy it again from https://app.statpad.dev.", "request_id": "01a1b9878f0a7e21"}
+            problemUnknownKey:
+              summary: "An unknown or revoked key"
+              value: {"type": "https://statpad.dev/docs/errors/unauthorized", "title": "Unknown or revoked API key", "status": 401, "code": "unauthorized", "detail": "The API key is unknown or revoked. Check it on the Keys page at https://app.statpad.dev, or create a new one.", "request_id": "01a1b9878f0a7e21"}
     Forbidden:
       description: |
         The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
