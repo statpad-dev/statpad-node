@@ -12,6 +12,7 @@ import {
 import type { ErrorCode } from './generated/types.gen.js';
 
 export type * from './generated/types.gen.js';
+export { periodLabel } from './period.js';
 
 export const DEFAULT_BASE_URL = 'https://api.statpad.dev';
 

@@ -80,6 +80,16 @@ for await (const page of paginate(statpad.playByPlay.listPlays, { path: { league
 
 `paginate` yields whole pages instead of single items, because each page also carries the teams or players its items refer to. It accepts only methods that page by cursor, so TypeScript rejects `listGameChanges`, which pages by sequence number.
 
+## Period labels
+
+`periodLabel` turns a live state's `period` into the label a scoreboard shows, such as `2nd quarter`, `Top 9th`, `OT` or `Shootout`. It reads the league's `period_kind` and `regulation_periods` from `listLeagues`, and the game's `game_type`. It returns an empty string when the period is null.
+
+```ts
+import { periodLabel } from '@statpad/sdk';
+
+const label = periodLabel(league, game, liveState); // '4th quarter'
+```
+
 ## Errors
 
 A request that gets an error response from the API throws a `StatpadError`. Branch on its `code`, which stays stable. The `title` and `detail` fields are for people and can change.
