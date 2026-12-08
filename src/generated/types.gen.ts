@@ -1165,7 +1165,9 @@ export type ListLeaguesData = {
 
 export type ListLeaguesErrors = {
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -1252,7 +1254,9 @@ export type ListGamesErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -1319,7 +1323,9 @@ export type GetGameErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -1395,7 +1401,9 @@ export type ListPlaysErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -1471,7 +1479,9 @@ export type ListPlayGroupsErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -1538,7 +1548,9 @@ export type GetBoxScoreErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -1614,7 +1626,9 @@ export type ListGameRosterErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -1684,7 +1698,9 @@ export type ListGameChangesErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -1765,7 +1781,9 @@ export type ListTeamsErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -1832,7 +1850,9 @@ export type GetTeamErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -1912,7 +1932,9 @@ export type GetTeamRosterErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -1979,7 +2001,9 @@ export type GetDepthChartErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -2046,7 +2070,9 @@ export type GetPlayerErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -2124,7 +2150,9 @@ export type ListPlayerStatsErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -2203,7 +2231,9 @@ export type ListInjuriesErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -2276,7 +2306,9 @@ export type ListTransactionsErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -2376,7 +2408,9 @@ export type ListLeadersErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
@@ -2453,7 +2487,9 @@ export type ListChangedEntitiesErrors = {
      */
     400: Problem;
     /**
-     * The API key is missing, unknown or revoked (`unauthorized`).
+     * The API key is missing, isn't shaped like a Statpad key, or is unknown or revoked
+     * (`unauthorized`). The code is the same for all three; `title` and `detail` say which.
+     *
      */
     401: Problem;
     /**
