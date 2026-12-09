@@ -1,6 +1,6 @@
 {
   "name": "@statpad/sdk",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "TypeScript client for the Statpad live sports data API.",
   "keywords": [
     "statpad",
