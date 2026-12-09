@@ -171,7 +171,7 @@ while (true) {
 
 ## Conditional requests
 
-Reads of a game, its plays, roster and box score, and of teams, players and injuries return an `ETag` header. Send it back in `If-None-Match`, and if nothing changed the API answers 304 with no body. The client doesn't throw on a 304. It returns `data` as `undefined`, so check the status before you read it:
+Reads of a game, its plays, roster and box score, of a league's games and weeks, and of teams, players and injuries return an `ETag` header. Send it back in `If-None-Match`, and if nothing changed the API answers 304 with no body. The client doesn't throw on a 304. It returns `data` as `undefined`, so check the status before you read it:
 
 ```ts
 const path = { league: 'nfl', game_id: gameId };
@@ -182,7 +182,7 @@ const next = await statpad.statistics.getBoxScore({ path, headers: { 'If-None-Ma
 const boxScore = next.response.status === 304 ? first.data : next.data;
 ```
 
-The TypeScript type of `data` doesn't include `undefined`, so the compiler won't remind you to check for a 304. A 304 counts against your allowance like any other successful request, but it saves the transfer.
+The TypeScript type of `data` doesn't include `undefined`, so the compiler won't remind you to check for a 304. A 304 doesn't count against your monthly allowance, but it still uses the request rate.
 
 ## Configuration
 
