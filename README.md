@@ -52,7 +52,7 @@ Each method returns `{ data, request, response }`, where `data` is the parsed bo
 | Property | Methods |
 | --- | --- |
 | `leagues` | `listLeagues` |
-| `games` | `listGames`, `getGame`, `listGameRoster` |
+| `games` | `listGames`, `getGame`, `listGameRoster`, `listWeeks` |
 | `playByPlay` | `listPlays`, `listPlayGroups` |
 | `statistics` | `getBoxScore`, `listPlayerStats`, `listLeaders` |
 | `teams` | `listTeams`, `getTeam`, `getTeamRoster`, `getDepthChart` |
