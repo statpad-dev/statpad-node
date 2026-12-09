@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client/index.js';
-import type { GetBoxScoreData, GetBoxScoreErrors, GetBoxScoreResponses, GetDepthChartData, GetDepthChartErrors, GetDepthChartResponses, GetGameData, GetGameErrors, GetGameResponses, GetPlayerData, GetPlayerErrors, GetPlayerResponses, GetTeamData, GetTeamErrors, GetTeamResponses, GetTeamRosterData, GetTeamRosterErrors, GetTeamRosterResponses, ListChangedEntitiesData, ListChangedEntitiesErrors, ListChangedEntitiesResponses, ListGameChangesData, ListGameChangesErrors, ListGameChangesResponses, ListGameRosterData, ListGameRosterErrors, ListGameRosterResponses, ListGamesData, ListGamesErrors, ListGamesResponses, ListInjuriesData, ListInjuriesErrors, ListInjuriesResponses, ListLeadersData, ListLeadersErrors, ListLeadersResponses, ListLeaguesData, ListLeaguesErrors, ListLeaguesResponses, ListPlayerStatsData, ListPlayerStatsErrors, ListPlayerStatsResponses, ListPlayGroupsData, ListPlayGroupsErrors, ListPlayGroupsResponses, ListPlaysData, ListPlaysErrors, ListPlaysResponses, ListTeamsData, ListTeamsErrors, ListTeamsResponses, ListTransactionsData, ListTransactionsErrors, ListTransactionsResponses } from './types.gen.js';
+import type { GetBoxScoreData, GetBoxScoreErrors, GetBoxScoreResponses, GetDepthChartData, GetDepthChartErrors, GetDepthChartResponses, GetGameData, GetGameErrors, GetGameResponses, GetPlayerData, GetPlayerErrors, GetPlayerResponses, GetTeamData, GetTeamErrors, GetTeamResponses, GetTeamRosterData, GetTeamRosterErrors, GetTeamRosterResponses, ListChangedEntitiesData, ListChangedEntitiesErrors, ListChangedEntitiesResponses, ListGameChangesData, ListGameChangesErrors, ListGameChangesResponses, ListGameRosterData, ListGameRosterErrors, ListGameRosterResponses, ListGamesData, ListGamesErrors, ListGamesResponses, ListInjuriesData, ListInjuriesErrors, ListInjuriesResponses, ListLeadersData, ListLeadersErrors, ListLeadersResponses, ListLeaguesData, ListLeaguesErrors, ListLeaguesResponses, ListPlayerStatsData, ListPlayerStatsErrors, ListPlayerStatsResponses, ListPlayGroupsData, ListPlayGroupsErrors, ListPlayGroupsResponses, ListPlaysData, ListPlaysErrors, ListPlaysResponses, ListTeamsData, ListTeamsErrors, ListTeamsResponses, ListTransactionsData, ListTransactionsErrors, ListTransactionsResponses, ListWeeksData, ListWeeksErrors, ListWeeksResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -279,16 +279,39 @@ export class Games extends HeyApiClient {
     /**
      * List games
      *
-     * A schedule page, ordered by start time. Pass either `date` or both `from` and `to`.
+     * A schedule page, ordered by start time. Pass one of `date`, both `from` and `to`, `week_id`
+     * or `week`.
      *
      * A game appears once the league publishes it with both teams known, through the end of its
      * season. A game the league withdraws before it starts disappears from the list.
+     *
+     * `live_states` holds the live state of each game on the page that has one, with the period,
+     * clock and score, so a scoreboard needs one request per page rather than one per game.
      *
      */
     public listGames<ThrowOnError extends boolean = true>(options: Options<ListGamesData, ThrowOnError>): RequestResult<ListGamesResponses, ListGamesErrors, ThrowOnError> {
         return (options.client ?? this.client).get<ListGamesResponses, ListGamesErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/v1/{league}/games',
+            ...options
+        });
+    }
+    
+    /**
+     * List weeks
+     *
+     * A season's weeks, for leagues that play in weeks, such as `nfl` and `ncaaf`. Any other
+     * league returns 400. Pass a week's id as `week_id` to `GET /v1/{league}/games`, or
+     * `week=current` for the current week.
+     *
+     * `schedules` says when each week's first and last games are scheduled and how many it has.
+     * `current_week_id` is the week `week=current` lists right now.
+     *
+     */
+    public listWeeks<ThrowOnError extends boolean = true>(options: Options<ListWeeksData, ThrowOnError>): RequestResult<ListWeeksResponses, ListWeeksErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ListWeeksResponses, ListWeeksErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/{league}/weeks',
             ...options
         });
     }

@@ -100,12 +100,17 @@ paths:
       tags: [Games]
       summary: List games
       description: |
-        A schedule page, ordered by start time. Pass either `date` or both `from` and `to`.
+        A schedule page, ordered by start time. Pass one of `date`, both `from` and `to`, `week_id`
+        or `week`.
 
         A game appears once the league publishes it with both teams known, through the end of its
         season. A game the league withdraws before it starts disappears from the list.
+
+        `live_states` holds the live state of each game on the page that has one, with the period,
+        clock and score, so a scoreboard needs one request per page rather than one per game.
       parameters:
         - {$ref: "#/components/parameters/League"}
+        - {$ref: "#/components/parameters/IfNoneMatch"}
         - name: date
           in: query
           description: |
@@ -131,12 +136,30 @@ paths:
           in: query
           description: Only games this team plays in.
           schema: {type: string, format: uuid}
+        - name: week_id
+          in: query
+          description: |
+            Only the games of this week, an id from `GET /v1/{league}/weeks`.
+            Send it without `date`, `from`, `to` and `week`. Only leagues that play in weeks, such as
+            `nfl` and `ncaaf`, have weeks; any other league returns 400.
+          schema: {type: string, format: uuid}
+        - name: week
+          in: query
+          description: |
+            `current` lists the games of the league's current week: the one whose last game is
+            today or later in US Eastern time, or that has a game in progress, ending soonest. So
+            from the Tuesday after a week's Monday night game, it is the coming week. Between
+            seasons it is the next week with games once they are scheduled, and until then the last
+            week played. Send it without `date`, `from`, `to` and `week_id`. A league without weeks
+            returns 400.
+          schema: {type: string, enum: [current]}
         - {$ref: "#/components/parameters/Cursor"}
         - {$ref: "#/components/parameters/Limit"}
       responses:
         "200":
-          description: A page of games with the teams they reference.
+          description: A page of games with the teams they reference and their live states.
           headers:
+            ETag: {$ref: "#/components/headers/ETag"}
             RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
             RateLimit: {$ref: "#/components/headers/RateLimit"}
           content:
@@ -144,8 +167,52 @@ paths:
               schema: {$ref: "#/components/schemas/GameList"}
               examples:
                 listGames:
-                  summary: "Jacksonville at Baltimore, NFL week 9"
-                  value: {"data": [{"id": "01a1b987-644f-7459-b8e0-810b314f71da", "title": null, "league": "nfl", "status": "complete", "version": 1, "week_id": "01a1b987-6455-7bc9-a76a-fb7382f87aa5", "coverage": "full", "ended_at": null, "venue_id": "01a1b987-6457-74b4-84be-105aa41bda9b", "game_type": "regular", "season_id": "01a1b987-6453-7f24-8b50-864e0733cdcd", "attendance": null, "away_score": 33, "home_score": 10, "started_at": null, "updated_at": "2026-11-08T05:00:20.428452Z", "away_team_id": "01a1b987-6452-7f29-ac56-aab66006a3f5", "home_team_id": "01a1b987-6450-7c2a-898a-4dfae5a45300", "neutral_site": false, "scheduled_at": "2026-11-06T01:15:00Z", "rescheduled_from_id": null}], "teams": [{"id": "01a1b987-6450-7c2a-898a-4dfae5a45300", "name": "Ravens", "alias": "BAL", "active": true, "league": "nfl", "market": "Baltimore", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.428452Z"}, {"id": "01a1b987-6452-7f29-ac56-aab66006a3f5", "name": "Jaguars", "alias": "JAX", "active": true, "league": "nfl", "market": "Jacksonville", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.428452Z"}], "next_cursor": null}
+                  summary: "Jacksonville at Baltimore, NFL week 9, after the final"
+                  value: {"data": [{"id": "01a1b987-644f-7459-b8e0-810b314f71da", "title": null, "league": "nfl", "status": "complete", "version": 1, "week_id": "01a1b987-6455-7bc9-a76a-fb7382f87aa5", "coverage": "full", "ended_at": null, "venue_id": "01a1b987-6457-74b4-84be-105aa41bda9b", "game_type": "regular", "season_id": "01a1b987-6453-7f24-8b50-864e0733cdcd", "attendance": null, "away_score": 33, "home_score": 10, "started_at": null, "updated_at": "2026-11-08T05:00:20.428452Z", "away_team_id": "01a1b987-6452-7f29-ac56-aab66006a3f5", "home_team_id": "01a1b987-6450-7c2a-898a-4dfae5a45300", "neutral_site": false, "scheduled_at": "2026-11-06T01:15:00Z", "away_team_name": "Jaguars", "home_team_name": "Ravens", "away_team_alias": "JAX", "home_team_alias": "BAL", "away_team_market": "Jacksonville", "home_team_market": "Baltimore", "rescheduled_from_id": null}], "live_states": [{"period": 4, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "01a1b987-644f-7459-b8e0-810b314f71da", "version": 1, "football": {"down": null, "yardline": null, "yards_to_go": null, "away_timeouts": null, "home_timeouts": null}, "away_score": 33, "home_score": 10, "updated_at": "2026-11-08T05:00:20.428452Z", "period_half": null, "last_play_id": null, "clock_running": null, "clock_seconds": 0, "possession_team_id": null}], "teams": [{"id": "01a1b987-6450-7c2a-898a-4dfae5a45300", "name": "Ravens", "alias": "BAL", "active": true, "league": "nfl", "market": "Baltimore", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.428452Z"}, {"id": "01a1b987-6452-7f29-ac56-aab66006a3f5", "name": "Jaguars", "alias": "JAX", "active": true, "league": "nfl", "market": "Jacksonville", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.428452Z"}], "next_cursor": null}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/{league}/weeks:
+    get:
+      operationId: listWeeks
+      tags: [Games]
+      summary: List weeks
+      description: |
+        A season's weeks, for leagues that play in weeks, such as `nfl` and `ncaaf`. Any other
+        league returns 400. Pass a week's id as `week_id` to `GET /v1/{league}/games`, or
+        `week=current` for the current week.
+
+        `schedules` says when each week's first and last games are scheduled and how many it has.
+        `current_week_id` is the week `week=current` lists right now.
+      parameters:
+        - {$ref: "#/components/parameters/League"}
+        - {$ref: "#/components/parameters/IfNoneMatch"}
+        - name: year
+          in: query
+          description: |
+            The year the season starts, such as 2026 for the NFL season that ends in February 2027.
+            Defaults to the current week's season.
+          schema: {type: integer, format: int32}
+        - name: season_type
+          in: query
+          description: Only this phase's weeks. Without it, every phase of the year is listed.
+          schema: {$ref: "#/components/schemas/SeasonType"}
+      responses:
+        "200":
+          description: The weeks, ordered by phase (preseason, regular season, postseason) and number.
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/WeekList"}
+        "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
@@ -175,7 +242,7 @@ paths:
               examples:
                 getGame:
                   summary: "Boise State at Colorado State in the fourth quarter"
-                  value: {"game": {"id": "01a1b987-64e7-74e3-8db1-b939d352190d", "title": null, "league": "ncaaf", "status": "inprogress", "version": 1, "week_id": "01a1b987-64e8-7837-beb6-a5d9ddf093e8", "coverage": "full", "ended_at": null, "venue_id": "01a1b987-64e8-760f-bf21-c366949b2be9", "game_type": "regular", "season_id": "01a1b987-64e8-7612-9fdf-7bb93b23171e", "attendance": null, "away_score": 43, "home_score": 24, "started_at": null, "updated_at": "2026-11-08T05:00:20.583197Z", "away_team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "home_team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "neutral_site": false, "scheduled_at": "2026-11-07T23:00:00Z", "rescheduled_from_id": null}, "live_state": {"period": 4, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "01a1b987-64e7-74e3-8db1-b939d352190d", "version": 1, "football": {"down": 3, "yardline": 99, "yards_to_go": 1, "away_timeouts": 0, "home_timeouts": 2}, "away_score": 43, "home_score": 24, "updated_at": "2026-11-08T05:00:20.583197Z", "period_half": null, "last_play_id": null, "clock_running": null, "clock_seconds": 778, "possession_team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216"}, "home_team": {"id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "name": "Rams", "alias": "CSU", "active": true, "league": "ncaaf", "market": "Colorado State", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.583197Z"}, "away_team": {"id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "name": "Broncos", "alias": "BOIS", "active": true, "league": "ncaaf", "market": "Boise State", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.583197Z"}, "venue": {"id": "01a1b987-64e8-760f-bf21-c366949b2be9", "city": "Fort Collins", "name": "Canvas Stadium", "state": "CO", "country": null, "surface": null, "version": 1, "capacity": null, "timezone": null, "roof_type": null}, "period_scores": [{"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 1, "period_type": "regular", "points": 7}, {"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 2, "period_type": "regular", "points": 3}, {"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 3, "period_type": "regular", "points": 14}, {"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 4, "period_type": "regular", "points": 0}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 1, "period_type": "regular", "points": 22}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 2, "period_type": "regular", "points": 7}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 3, "period_type": "regular", "points": 14}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 4, "period_type": "regular", "points": 0}], "seq": 283}
+                  value: {"game": {"id": "01a1b987-64e7-74e3-8db1-b939d352190d", "title": null, "league": "ncaaf", "status": "inprogress", "version": 1, "week_id": "01a1b987-64e8-7837-beb6-a5d9ddf093e8", "coverage": "full", "ended_at": null, "venue_id": "01a1b987-64e8-760f-bf21-c366949b2be9", "game_type": "regular", "season_id": "01a1b987-64e8-7612-9fdf-7bb93b23171e", "attendance": null, "away_score": 43, "home_score": 24, "started_at": null, "updated_at": "2026-11-08T05:00:20.583197Z", "away_team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "home_team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "neutral_site": false, "scheduled_at": "2026-11-07T23:00:00Z", "away_team_name": "Broncos", "home_team_name": "Rams", "away_team_alias": "BOIS", "home_team_alias": "CSU", "away_team_market": "Boise State", "home_team_market": "Colorado State", "rescheduled_from_id": null}, "live_state": {"period": 4, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "01a1b987-64e7-74e3-8db1-b939d352190d", "version": 1, "football": {"down": 3, "yardline": 99, "yards_to_go": 1, "away_timeouts": 0, "home_timeouts": 2}, "away_score": 43, "home_score": 24, "updated_at": "2026-11-08T05:00:20.583197Z", "period_half": null, "last_play_id": null, "clock_running": null, "clock_seconds": 778, "possession_team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216"}, "home_team": {"id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "name": "Rams", "alias": "CSU", "active": true, "league": "ncaaf", "market": "Colorado State", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.583197Z"}, "away_team": {"id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "name": "Broncos", "alias": "BOIS", "active": true, "league": "ncaaf", "market": "Boise State", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.583197Z"}, "venue": {"id": "01a1b987-64e8-760f-bf21-c366949b2be9", "city": "Fort Collins", "name": "Canvas Stadium", "state": "CO", "country": null, "surface": null, "version": 1, "capacity": null, "timezone": null, "roof_type": null}, "period_scores": [{"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 1, "period_type": "regular", "points": 7}, {"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 2, "period_type": "regular", "points": 3}, {"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 3, "period_type": "regular", "points": 14}, {"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 4, "period_type": "regular", "points": 0}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 1, "period_type": "regular", "points": 22}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 2, "period_type": "regular", "points": 7}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 3, "period_type": "regular", "points": 14}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 4, "period_type": "regular", "points": 0}], "seq": 283}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -925,11 +992,37 @@ components:
         data: {type: array, items: {$ref: "#/components/schemas/League"}}
     GameList:
       type: object
-      required: [data, teams, next_cursor]
+      required: [data, teams, live_states, next_cursor]
       properties:
         data: {type: array, items: {$ref: "#/components/schemas/Game"}}
         teams: {type: array, description: The teams the page's games reference., items: {$ref: "#/components/schemas/Team"}}
+        live_states:
+          type: array
+          description: |
+            The live states of the page's games, by `game_id`. A game without live data yet, as
+            before it starts, has none.
+          items: {$ref: "#/components/schemas/LiveState"}
         next_cursor: {$ref: "#/components/schemas/NextCursor"}
+    WeekList:
+      type: object
+      required: [data, seasons, schedules, current_week_id]
+      properties:
+        data: {type: array, items: {$ref: "#/components/schemas/SeasonWeek"}}
+        seasons: {type: array, description: The seasons the weeks belong to., items: {$ref: "#/components/schemas/Season"}}
+        schedules: {type: array, description: "Each week's games, by `week_id`.", items: {$ref: "#/components/schemas/WeekSchedule"}}
+        current_week_id:
+          type: [string, "null"]
+          format: uuid
+          description: The league's current week, which `week=current` lists, or null before the league has any.
+    WeekSchedule:
+      type: object
+      description: When a week's games are scheduled. Postponed and cancelled games don't count.
+      required: [week_id, first_game_at, last_game_at, games]
+      properties:
+        week_id: {type: string, format: uuid}
+        first_game_at: {type: [string, "null"], format: date-time, description: "The earliest game's `scheduled_at`, or null when the week has no games."}
+        last_game_at: {type: [string, "null"], format: date-time, description: "The latest game's `scheduled_at`, or null when the week has no games."}
+        games: {type: integer, format: int32, examples: [16]}
     TeamDetail:
       type: object
       required: [team]
@@ -1247,6 +1340,19 @@ components:
         neutral_site: {type: boolean}
         home_team_id: {type: string, format: uuid}
         away_team_id: {type: string, format: uuid}
+        home_team_alias:
+          type: string
+          description: |
+            The home team's `alias`, copied from its Team so a schedule reads without a lookup; the
+            Team has the colours. A game change journaled before a team was renamed keeps the old
+            name when the stream or the changes endpoint replays it. Two teams in a league can share
+            an alias, so identify teams by id.
+          examples: [MIN]
+        home_team_market: {type: string, description: "The home team's `market`, copied from its Team.", examples: [Minnesota]}
+        home_team_name: {type: string, description: "The home team's `name`, copied from its Team.", examples: [Vikings]}
+        away_team_alias: {type: string, description: "The away team's `alias`, copied from its Team.", examples: [BUF]}
+        away_team_market: {type: string, description: "The away team's `market`, copied from its Team.", examples: [Buffalo]}
+        away_team_name: {type: string, description: "The away team's `name`, copied from its Team.", examples: [Bills]}
         home_score: {type: [integer, "null"], format: int32}
         away_score: {type: [integer, "null"], format: int32}
         attendance: {type: [integer, "null"], format: int32}
@@ -1561,7 +1667,12 @@ components:
             goal, shot on goal or miss, the blocking team for a blocked shot, the faceoff's winner and the
             penalized team. In baseball, the team at bat.
         is_scoring: {type: boolean}
-        points: {type: [integer, "null"], format: int32}
+        points:
+          type: [integer, "null"]
+          format: int32
+          description: |
+            Points the play scored; 0 on a play that scored nothing. A football touchdown's include the try when the feed
+            files it in the same play: 7 after a made kick, 8 after a two-point conversion, 6 when the try failed.
         home_score:
           type: [integer, "null"]
           format: int32
@@ -1616,11 +1727,12 @@ components:
       description: |
         A football play. `air_yards` is set on completed NFL passes only. `play_action`, `screen_pass` and
         `run_pass_option` are always null. Participant roles are passer, rusher, receiver, tackler, assist_tackler
-        (each player sharing a tackle), sacker, pass_defender (who broke up a pass), kicker, punter, returner,
-        holder, snapper, scorer (who scored the play's points, such as a touchdown or field goal), pat_scorer (who scored the try after a touchdown, such as
-        the extra-point kicker), pat_passer, pat_rusher, fumbler, fumble_forcer, recoverer (who recovered a
-        fumble), penalized (the penalized player) and player for any other part in the play. A player can have
-        several roles on one play. A player missing from the game's box score is left out of `participants`.
+        (each player sharing a tackle), sacker, pass_defender (who broke up a pass), kicker, punter, returner, holder,
+        snapper, scorer (who scored the play's points, such as a touchdown or field goal), pat_scorer (who scored the
+        try after a touchdown, such as the extra-point kicker, listed only when the try scored), pat_passer and
+        pat_rusher (who threw or ran a two-point try, made or not), fumbler, fumble_forcer, recoverer (who recovered a
+        fumble), penalized (the penalized player) and player for any other part in the play. A player can have several
+        roles on one play. A player missing from the game's box score is left out of `participants`.
       required: [play_type, down, yards_to_go, start_yardline, end_yardline, yards_gained, is_first_down, is_touchdown, is_turnover, is_penalty, play_action, screen_pass, run_pass_option, air_yards, penalty_yards]
       properties:
         play_type: {$ref: "#/components/schemas/FootballPlayType"}
@@ -1668,6 +1780,13 @@ components:
           description: |
             Net yards penalties moved the ball, for (+) or against (-) the offense, so that
             start_yardline + yards_gained + penalty_yards = end_yardline. Null without a penalty.
+        scoring_team_id:
+          type: [string, "null"]
+          format: uuid
+          description: |
+            The team the play's points went to. On a pick-six, a fumble or kick return touchdown or a safety that's
+            the team without the ball, unlike the play's `team_id`. Null on a play that scored nothing.
+          x-omitempty: false
     FootballPlayType:
       type: string
       enum: [pass, rush, punt, kickoff, field_goal, extra_point, two_point, penalty, kneel, spike, timeout, other]

@@ -42,7 +42,45 @@ export type GameList = {
      * The teams the page's games reference.
      */
     teams: Array<Team>;
+    /**
+     * The live states of the page's games, by `game_id`. A game without live data yet, as
+     * before it starts, has none.
+     *
+     */
+    live_states: Array<LiveState>;
     next_cursor: NextCursor;
+};
+
+export type WeekList = {
+    data: Array<SeasonWeek>;
+    /**
+     * The seasons the weeks belong to.
+     */
+    seasons: Array<Season>;
+    /**
+     * Each week's games, by `week_id`.
+     */
+    schedules: Array<WeekSchedule>;
+    /**
+     * The league's current week, which `week=current` lists, or null before the league has any.
+     */
+    current_week_id: string | null;
+};
+
+/**
+ * When a week's games are scheduled. Postponed and cancelled games don't count.
+ */
+export type WeekSchedule = {
+    week_id: string;
+    /**
+     * The earliest game's `scheduled_at`, or null when the week has no games.
+     */
+    first_game_at: string | null;
+    /**
+     * The latest game's `scheduled_at`, or null when the week has no games.
+     */
+    last_game_at: string | null;
+    games: number;
 };
 
 export type TeamDetail = {
@@ -331,6 +369,34 @@ export type Game = {
     neutral_site: boolean;
     home_team_id: string;
     away_team_id: string;
+    /**
+     * The home team's `alias`, copied from its Team so a schedule reads without a lookup; the
+     * Team has the colours. A game change journaled before a team was renamed keeps the old
+     * name when the stream or the changes endpoint replays it. Two teams in a league can share
+     * an alias, so identify teams by id.
+     *
+     */
+    home_team_alias?: string;
+    /**
+     * The home team's `market`, copied from its Team.
+     */
+    home_team_market?: string;
+    /**
+     * The home team's `name`, copied from its Team.
+     */
+    home_team_name?: string;
+    /**
+     * The away team's `alias`, copied from its Team.
+     */
+    away_team_alias?: string;
+    /**
+     * The away team's `market`, copied from its Team.
+     */
+    away_team_market?: string;
+    /**
+     * The away team's `name`, copied from its Team.
+     */
+    away_team_name?: string;
     home_score: number | null;
     away_score: number | null;
     attendance: number | null;
@@ -673,6 +739,11 @@ export type Play = {
      */
     team_id: string | null;
     is_scoring: boolean;
+    /**
+     * Points the play scored; 0 on a play that scored nothing. A football touchdown's include the try when the feed
+     * files it in the same play: 7 after a made kick, 8 after a two-point conversion, 6 when the try failed.
+     *
+     */
     points: number | null;
     /**
      * Score after the play. A hockey shootout's attempts keep the tied score; the plays that end it add the winner's goal.
@@ -714,11 +785,12 @@ export type Participant = {
 /**
  * A football play. `air_yards` is set on completed NFL passes only. `play_action`, `screen_pass` and
  * `run_pass_option` are always null. Participant roles are passer, rusher, receiver, tackler, assist_tackler
- * (each player sharing a tackle), sacker, pass_defender (who broke up a pass), kicker, punter, returner,
- * holder, snapper, scorer (who scored the play's points, such as a touchdown or field goal), pat_scorer (who scored the try after a touchdown, such as
- * the extra-point kicker), pat_passer, pat_rusher, fumbler, fumble_forcer, recoverer (who recovered a
- * fumble), penalized (the penalized player) and player for any other part in the play. A player can have
- * several roles on one play. A player missing from the game's box score is left out of `participants`.
+ * (each player sharing a tackle), sacker, pass_defender (who broke up a pass), kicker, punter, returner, holder,
+ * snapper, scorer (who scored the play's points, such as a touchdown or field goal), pat_scorer (who scored the
+ * try after a touchdown, such as the extra-point kicker, listed only when the try scored), pat_passer and
+ * pat_rusher (who threw or ran a two-point try, made or not), fumbler, fumble_forcer, recoverer (who recovered a
+ * fumble), penalized (the penalized player) and player for any other part in the play. A player can have several
+ * roles on one play. A player missing from the game's box score is left out of `participants`.
  *
  */
 export type FootballPlay = {
@@ -769,6 +841,12 @@ export type FootballPlay = {
      *
      */
     penalty_yards: number | null;
+    /**
+     * The team the play's points went to. On a pick-six, a fumble or kick return touchdown or a safety that's
+     * the team without the ball, unlike the play's `team_id`. Null on a play that scored nothing.
+     *
+     */
+    scoring_team_id?: string | null;
 };
 
 export type FootballPlayType = 'pass' | 'rush' | 'punt' | 'kickoff' | 'field_goal' | 'extra_point' | 'two_point' | 'penalty' | 'kneel' | 'spike' | 'timeout' | 'other';
@@ -1206,6 +1284,12 @@ export type ListLeaguesResponse = ListLeaguesResponses[keyof ListLeaguesResponse
 
 export type ListGamesData = {
     body?: never;
+    headers?: {
+        /**
+         * An `ETag` from an earlier response. When it still matches, the response is 304 with no body.
+         */
+        'If-None-Match'?: string;
+    };
     path: {
         /**
          * The league's alias.
@@ -1237,6 +1321,23 @@ export type ListGamesData = {
          * Only games this team plays in.
          */
         team_id?: string;
+        /**
+         * Only the games of this week, an id from `GET /v1/{league}/weeks`.
+         * Send it without `date`, `from`, `to` and `week`. Only leagues that play in weeks, such as
+         * `nfl` and `ncaaf`, have weeks; any other league returns 400.
+         *
+         */
+        week_id?: string;
+        /**
+         * `current` lists the games of the league's current week: the one whose last game is
+         * today or later in US Eastern time, or that has a game in progress, ending soonest. So
+         * from the Tuesday after a week's Monday night game, it is the coming week. Between
+         * seasons it is the next week with games once they are scheduled, and until then the last
+         * week played. Send it without `date`, `from`, `to` and `week_id`. A league without weeks
+         * returns 400.
+         *
+         */
+        week?: 'current';
         /**
          * `next_cursor` from the previous page. Omit it for the first page.
          */
@@ -1293,12 +1394,92 @@ export type ListGamesError = ListGamesErrors[keyof ListGamesErrors];
 
 export type ListGamesResponses = {
     /**
-     * A page of games with the teams they reference.
+     * A page of games with the teams they reference and their live states.
      */
     200: GameList;
 };
 
 export type ListGamesResponse = ListGamesResponses[keyof ListGamesResponses];
+
+export type ListWeeksData = {
+    body?: never;
+    headers?: {
+        /**
+         * An `ETag` from an earlier response. When it still matches, the response is 304 with no body.
+         */
+        'If-None-Match'?: string;
+    };
+    path: {
+        /**
+         * The league's alias.
+         */
+        league: LeagueAlias;
+    };
+    query?: {
+        /**
+         * The year the season starts, such as 2026 for the NFL season that ends in February 2027.
+         * Defaults to the current week's season.
+         *
+         */
+        year?: number;
+        /**
+         * Only this phase's weeks. Without it, every phase of the year is listed.
+         */
+        season_type?: SeasonType;
+    };
+    url: '/v1/{league}/weeks';
+};
+
+export type ListWeeksErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such game, team, player or season in this league, or the team has no depth chart
+     * (`not_found`).
+     *
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type ListWeeksError = ListWeeksErrors[keyof ListWeeksErrors];
+
+export type ListWeeksResponses = {
+    /**
+     * The weeks, ordered by phase (preseason, regular season, postseason) and number.
+     */
+    200: WeekList;
+};
+
+export type ListWeeksResponse = ListWeeksResponses[keyof ListWeeksResponses];
 
 export type GetGameData = {
     body?: never;
