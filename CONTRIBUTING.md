@@ -29,7 +29,7 @@ When the API's spec changes, a pull request named "Sync the OpenAPI spec" appear
 
 ## Releases
 
-1. Update `version` in `package.json` and merge the change.
+1. Update `version` in `package.json` and `VERSION` in `src/version.ts`, which the client sends in its `User-Agent` (a test checks they match), and merge the change.
 2. Publish a GitHub release whose tag is `v` followed by that version, such as `v0.2.0`.
 3. The release workflow checks the tag against `package.json`, runs `npm run check` and stages the package on npm.
 4. A maintainer approves the staged version on npm with two-factor authentication, and it goes live.

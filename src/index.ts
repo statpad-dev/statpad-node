@@ -10,6 +10,7 @@ import {
   Teams,
 } from './generated/sdk.gen.js';
 import type { ErrorCode } from './generated/types.gen.js';
+import { USER_AGENT } from './version.js';
 
 export type * from './generated/types.gen.js';
 export { periodLabel } from './period.js';
@@ -94,6 +95,7 @@ export class Statpad {
       createConfig({
         auth: apiKey,
         baseUrl,
+        headers: { 'User-Agent': USER_AGENT },
         fetch: retrying(fetchImpl ?? ((input, init) => globalThis.fetch(input, init)), maxRetries),
         parseAs: 'json',
         throwOnError: true,

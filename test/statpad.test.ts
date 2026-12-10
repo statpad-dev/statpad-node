@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import type { AddressInfo, Socket } from 'node:net';
 
@@ -22,6 +23,8 @@ const problem = (status: number, code: string, extra: Record<string, unknown> = 
 });
 
 const leagues = { data: [] };
+
+const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { version: string };
 
 function mockFetch(...responses: Array<Response | Error>) {
   const queue = [...responses];
@@ -51,6 +54,24 @@ describe('Statpad', () => {
     expect(request.method).toBe('GET');
     expect(request.url).toBe('https://example.test/v1/nba/games?date=2026-11-12');
     expect(request.headers.get('Authorization')).toBe('Bearer sk_test');
+  });
+
+  it('names the SDK and its version in the User-Agent', async () => {
+    const fetch = mockFetch(json(200, leagues));
+    const statpad = new Statpad({ apiKey: 'sk_test', fetch });
+
+    await statpad.leagues.listLeagues();
+
+    expect(requestAt(fetch, 0).headers.get('User-Agent')).toBe(`statpad-node/${pkg.version}`);
+  });
+
+  it('lets a call override the User-Agent', async () => {
+    const fetch = mockFetch(json(200, leagues));
+    const statpad = new Statpad({ apiKey: 'sk_test', fetch });
+
+    await statpad.leagues.listLeagues({ headers: { 'User-Agent': 'my-app/1.0' } });
+
+    expect(requestAt(fetch, 0).headers.get('User-Agent')).toBe('my-app/1.0');
   });
 
   it('defaults to the production base URL', async () => {
