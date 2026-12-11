@@ -582,7 +582,7 @@ export class LeagueNews extends HeyApiClient {
     /**
      * List current injuries
      *
-     * Open injuries, each with its latest report. Filled for the NFL and NHL. Other leagues return an empty list.
+     * Open injuries, each with its latest report. Filled for the NFL, NHL, MLB, NBA and WNBA. Other leagues return an empty list.
      */
     public listInjuries<ThrowOnError extends boolean = true>(options: Options<ListInjuriesData, ThrowOnError>): RequestResult<ListInjuriesResponses, ListInjuriesErrors, ThrowOnError> {
         return (options.client ?? this.client).get<ListInjuriesResponses, ListInjuriesErrors, ThrowOnError>({

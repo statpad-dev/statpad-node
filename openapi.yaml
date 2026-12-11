@@ -625,7 +625,7 @@ paths:
       operationId: listInjuries
       tags: [League news]
       summary: List current injuries
-      description: Open injuries, each with its latest report. Filled for the NFL and NHL. Other leagues return an empty list.
+      description: Open injuries, each with its latest report. Filled for the NFL, NHL, MLB, NBA and WNBA. Other leagues return an empty list.
       parameters:
         - {$ref: "#/components/parameters/League"}
         - name: team_id
