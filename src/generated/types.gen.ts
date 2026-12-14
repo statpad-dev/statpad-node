@@ -4,6 +4,8 @@ export type ClientOptions = {
     baseUrl: 'https://api.statpad.dev' | (string & {});
 };
 
+export type Webhooks = GameStartedWebhookRequest | ScoreChangedWebhookRequest | PeriodStartedWebhookRequest | PeriodEndedWebhookRequest | GameFinalWebhookRequest | GameStatusChangedWebhookRequest;
+
 /**
  * An RFC 9457 problem detail.
  */
@@ -25,6 +27,25 @@ export type Problem = {
      * With `quota_exhausted`, when the next period's allowance starts.
      */
     resets_at?: string;
+    /**
+     * Refines `code` when the plan is what stopped the request. `webhook_endpoint_limit` on a 403
+     * `forbidden` means the account has as many webhook endpoints as its plan includes. New values
+     * can appear, so treat an unknown one like its absence.
+     *
+     */
+    reason?: string;
+    /**
+     * With `quota_exhausted` or a plan `reason`, the account's plan id.
+     */
+    plan?: string;
+    /**
+     * With `quota_exhausted`, the requests the plan includes each period.
+     */
+    allowance?: number;
+    /**
+     * With `quota_exhausted` or a plan `reason`, the portal page that compares plans for this limit.
+     */
+    upgrade_url?: string;
 };
 
 /**
@@ -206,6 +227,74 @@ export type ChangedEntityList = {
      */
     window_end: string;
     next_cursor: NextCursor;
+};
+
+export type WebhookEndpointList = {
+    data: Array<WebhookEndpoint>;
+};
+
+export type WebhookEndpointCreate = {
+    /**
+     * An `https` URL on a public host, without a user name or password.
+     */
+    url: string;
+    /**
+     * A note for you, such as what the endpoint feeds.
+     */
+    description?: string;
+    format?: WebhookFormat;
+    /**
+     * The event types to send. Empty or left out means every type.
+     */
+    event_types?: Array<WebhookEventType>;
+    /**
+     * The leagues whose games to send. Empty or left out means every league your plan includes.
+     */
+    leagues?: Array<LeagueAlias>;
+    /**
+     * Only games either of these teams plays.
+     */
+    team_ids?: Array<string>;
+    /**
+     * Only these games.
+     */
+    game_ids?: Array<string>;
+};
+
+/**
+ * The fields to change. A field left out, or null, stays as it is; an empty filter matches everything.
+ */
+export type WebhookEndpointUpdate = {
+    url?: string;
+    description?: string;
+    format?: WebhookFormat;
+    event_types?: Array<WebhookEventType>;
+    leagues?: Array<LeagueAlias>;
+    team_ids?: Array<string>;
+    game_ids?: Array<string>;
+    /**
+     * False disables the endpoint; true enables it again.
+     */
+    enabled?: boolean;
+};
+
+export type WebhookTestRequest = {
+    event_type: WebhookEventType;
+};
+
+export type WebhookDeliveryList = {
+    data: Array<WebhookDelivery>;
+    /**
+     * Pass as `before` for the next page; null on the last page.
+     */
+    next_before: string | null;
+};
+
+/**
+ * A delivery with its attempts, oldest first.
+ */
+export type WebhookDeliveryDetail = WebhookDelivery & {
+    attempt_log: Array<WebhookAttempt>;
 };
 
 /**
@@ -412,9 +501,81 @@ export type Game = {
      * For a makeup game, the postponed game it replaces, when known.
      */
     rescheduled_from_id: string | null;
+    /**
+     * The US National Weather Service's hourly forecast for the hour of the game's scheduled
+     * start, for games at outdoor venues in the United States, in the NFL, college football,
+     * MLB, MLS and the NWSL. It is first set about 24 hours before the start, refreshed
+     * until the game starts, and then kept as it stood. Null for venues with a fixed or
+     * retractable roof, venues outside the United States or not yet covered, games more than
+     * 24 hours away, and games without a start time.
+     *
+     */
+    weather?: GameWeather | null;
     version: Version;
     updated_at: string;
 };
+
+/**
+ * Weather for one hour at a game's venue. Forecast values are the National Weather
+ * Service's, converted to both unit systems.
+ *
+ */
+export type GameWeather = {
+    /**
+     * `nws`: the US National Weather Service.
+     */
+    source: 'nws';
+    /**
+     * `forecast`: a forecast for the hour, not an observation.
+     */
+    kind: 'forecast';
+    /**
+     * The start of the forecast hour, the hour that contains the game's scheduled start.
+     */
+    forecast_for: string;
+    /**
+     * When the forecast these values come from was issued.
+     */
+    issued_at: string;
+    temperature_f: number;
+    /**
+     * Degrees Celsius to one decimal place.
+     */
+    temperature_c: number;
+    /**
+     * Sustained wind.
+     */
+    wind_speed_mph: number;
+    /**
+     * Sustained wind.
+     */
+    wind_speed_kph: number;
+    /**
+     * Where the wind blows from. Null when the forecast gives none.
+     */
+    wind_direction: CompassPoint | null;
+    /**
+     * The bearing of `wind_direction`'s compass point in whole degrees, 0 for north. Null with it.
+     */
+    wind_direction_degrees: number | null;
+    /**
+     * Chance of precipitation in percent. Null when the forecast gives none.
+     */
+    precipitation_chance: number | null;
+    /**
+     * Relative humidity in percent. Null when the forecast gives none.
+     */
+    relative_humidity: number | null;
+    /**
+     * The forecast's short description of the hour.
+     */
+    conditions: string;
+};
+
+/**
+ * A point of the 16-point compass.
+ */
+export type CompassPoint = 'N' | 'NNE' | 'NE' | 'ENE' | 'E' | 'ESE' | 'SE' | 'SSE' | 'S' | 'SSW' | 'SW' | 'WSW' | 'W' | 'WNW' | 'NW' | 'NNW';
 
 /**
  * `scheduled`, then `created` (data available), `inprogress` (with `halftime` and
@@ -1209,6 +1370,233 @@ export type ChangedEntity = {
 export type ErrorCode = 'bad_request' | 'unauthorized' | 'forbidden' | 'not_found' | 'rate_limited' | 'resync_required' | 'invalid_resume' | 'slow_consumer' | 'too_many_subscriptions' | 'unknown_stream' | 'internal' | 'unavailable' | 'quota_exhausted';
 
 /**
+ * What happened. `game.started` and `game.final` are sent once per game; `period.started` and
+ * `period.ended` once per period; `score.changed` whenever either score differs from the last
+ * one sent, corrections included; and `game.status_changed` for any other status move, such as
+ * `halftime`, `delayed` or `postponed`.
+ *
+ */
+export type WebhookEventType = 'game.started' | 'score.changed' | 'period.started' | 'period.ended' | 'game.final' | 'game.status_changed';
+
+/**
+ * The body of every webhook request in the default `statpad` format. The game, its live state
+ * and the play behind the event use the same schemas as the REST API. Deliveries are at least
+ * once, so deduplicate on `id`, which the `webhook-id` header repeats. Retries can reorder
+ * events; `seq` orders them.
+ *
+ */
+export type WebhookEvent = {
+    /**
+     * The event's id, the same on every retry of every delivery of it.
+     */
+    id: string;
+    type: WebhookEventType;
+    /**
+     * When Statpad recorded the event.
+     */
+    created_at: string;
+    /**
+     * True for a test event sent from the portal or the test endpoint, whose data comes from a recorded game.
+     */
+    test: boolean;
+    league: LeagueAlias;
+    game_id: string;
+    /**
+     * The position in the game's `game:<id>` stream that the event reflects. A later event has a
+     * higher seq, and the game's changes endpoint returns what followed it.
+     *
+     */
+    seq: Seq;
+    /**
+     * For `period.started` and `period.ended`, the period that started or ended. Null otherwise.
+     */
+    period: number | null;
+    data: WebhookEventData;
+};
+
+export type WebhookEventData = {
+    /**
+     * The game as of `seq`.
+     */
+    game: Game;
+    /**
+     * The game's live state as of `seq`, or null before the feed has one.
+     */
+    live_state: LiveState | null;
+    /**
+     * The newest play behind the event, such as the scoring play of a `score.changed`, or null when no play caused it.
+     */
+    play: Play | null;
+    /**
+     * What the game showed in the event before this one, or null on the first.
+     */
+    previous: WebhookPrevious | null;
+};
+
+export type WebhookPrevious = {
+    status: GameStatus;
+    home_score: number | null;
+    away_score: number | null;
+    period: number | null;
+};
+
+/**
+ * The body an endpoint is sent. `statpad` is the `WebhookEvent` JSON. `discord` and `slack` send
+ * one line of text, such as `BUF 24, MIN 21, Q3 4:12`, in the body a Discord or Slack incoming
+ * webhook accepts. Every format is signed the same way.
+ *
+ */
+export type WebhookFormat = 'statpad' | 'discord' | 'slack';
+
+/**
+ * Why an endpoint is disabled: `customer` when you disabled it, `failing` when its attempts
+ * failed for 24 hours with at least 20 of them, or `gone` when it answered `410 Gone`.
+ *
+ */
+export type WebhookDisabledReason = 'customer' | 'failing' | 'gone';
+
+/**
+ * A URL Statpad sends events to. An empty filter matches everything; filters of different
+ * kinds must all match, and any value within one kind may. An endpoint only hears about
+ * leagues your plan includes.
+ *
+ */
+export type WebhookEndpoint = {
+    id: string;
+    /**
+     * An `https` URL on a public host.
+     */
+    url: string;
+    /**
+     * A note for you, such as what the endpoint feeds.
+     */
+    description: string;
+    format: WebhookFormat;
+    /**
+     * The event types sent. Empty means every type.
+     */
+    event_types: Array<WebhookEventType>;
+    /**
+     * The leagues whose games are sent. Empty means every league your plan includes.
+     */
+    leagues: Array<LeagueAlias>;
+    /**
+     * Only games either of these teams plays. Empty means any team.
+     */
+    team_ids: Array<string>;
+    /**
+     * Only these games. Empty means any game.
+     */
+    game_ids: Array<string>;
+    /**
+     * Whether events are sent to it.
+     */
+    enabled: boolean;
+    /**
+     * When it was disabled, or null while it is enabled.
+     */
+    disabled_at: string | null;
+    /**
+     * Why it was disabled, or null while it is enabled.
+     */
+    disabled_reason: WebhookDisabledReason | null;
+    /**
+     * When the failed attempts since its last success began, or null when the last attempt succeeded.
+     */
+    failing_since: string | null;
+    created_at: string;
+    updated_at: string;
+};
+
+/**
+ * An endpoint with its signing secret, returned only when the endpoint is created and when its
+ * secret is rotated. Store the secret then: it is never shown again.
+ *
+ */
+export type WebhookEndpointWithSecret = WebhookEndpoint & {
+    /**
+     * The signing secret, `whsec_` and 32 random bytes in base64, for verifying the
+     * `webhook-signature` header the Standard Webhooks way.
+     *
+     */
+    secret: string;
+};
+
+/**
+ * `pending` until an attempt succeeds (`succeeded`) or the last retry fails (`failed`).
+ * `skipped` was not sent, such as when the account's monthly allowance was used up;
+ * `last_error` says why.
+ *
+ */
+export type WebhookDeliveryStatus = 'pending' | 'succeeded' | 'failed' | 'skipped';
+
+/**
+ * One event sent, or to be sent, to one endpoint.
+ */
+export type WebhookDelivery = {
+    id: string;
+    endpoint_id: string;
+    /**
+     * The event's id, which the `webhook-id` header carries.
+     */
+    event_id: string;
+    event_type: WebhookEventType;
+    /**
+     * True for a test event.
+     */
+    test: boolean;
+    status: WebhookDeliveryStatus;
+    /**
+     * The attempts made so far.
+     */
+    attempts: number;
+    /**
+     * When the next attempt is due while the delivery is pending, null otherwise.
+     */
+    next_attempt_at: string | null;
+    last_attempt_at: string | null;
+    /**
+     * The HTTP status the last attempt got, or null when it got none, such as on a timeout.
+     */
+    last_status_code: number | null;
+    /**
+     * Why the last attempt failed, or why the delivery was skipped or failed without an attempt.
+     */
+    last_error: string | null;
+    created_at: string;
+};
+
+/**
+ * One attempt of a delivery, for the delivery log.
+ */
+export type WebhookAttempt = {
+    /**
+     * The attempt's number, from 1.
+     */
+    n: number;
+    at: string;
+    /**
+     * The HTTP status, or null when there was no response.
+     */
+    status_code: number | null;
+    duration_ms: number;
+    /**
+     * What went wrong, or null on success: `dns`, `blocked_address`, `connect`, `tls`, `timeout`,
+     * `http_status`, `redirect`, `too_large` or `invalid_endpoint`. New classes may be added.
+     *
+     */
+    error_class: string | null;
+    /**
+     * A sentence about the failure, or null on success.
+     */
+    error: string | null;
+    /**
+     * The first 512 bytes of the response body, or null without one.
+     */
+    response: string | null;
+};
+
+/**
  * The league's alias.
  */
 export type League2 = LeagueAlias;
@@ -1218,6 +1606,13 @@ export type GameId = string;
 export type TeamId = string;
 
 export type PlayerId = string;
+
+/**
+ * The webhook endpoint's id.
+ */
+export type EndpointId = string;
+
+export type DeliveryId = string;
 
 /**
  * `next_cursor` from the previous page. Omit it for the first page.
@@ -2729,3 +3124,636 @@ export type ListChangedEntitiesResponses = {
 };
 
 export type ListChangedEntitiesResponse = ListChangedEntitiesResponses[keyof ListChangedEntitiesResponses];
+
+export type ListWebhookEndpointsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/webhook-endpoints';
+};
+
+export type ListWebhookEndpointsErrors = {
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type ListWebhookEndpointsError = ListWebhookEndpointsErrors[keyof ListWebhookEndpointsErrors];
+
+export type ListWebhookEndpointsResponses = {
+    /**
+     * Every endpoint of the account.
+     */
+    200: WebhookEndpointList;
+};
+
+export type ListWebhookEndpointsResponse = ListWebhookEndpointsResponses[keyof ListWebhookEndpointsResponses];
+
+export type CreateWebhookEndpointData = {
+    body: WebhookEndpointCreate;
+    path?: never;
+    query?: never;
+    url: '/v1/webhook-endpoints';
+};
+
+export type CreateWebhookEndpointErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type CreateWebhookEndpointError = CreateWebhookEndpointErrors[keyof CreateWebhookEndpointErrors];
+
+export type CreateWebhookEndpointResponses = {
+    /**
+     * The new endpoint, with its signing secret.
+     */
+    201: WebhookEndpointWithSecret;
+};
+
+export type CreateWebhookEndpointResponse = CreateWebhookEndpointResponses[keyof CreateWebhookEndpointResponses];
+
+export type DeleteWebhookEndpointData = {
+    body?: never;
+    path: {
+        /**
+         * The webhook endpoint's id.
+         */
+        endpoint_id: string;
+    };
+    query?: never;
+    url: '/v1/webhook-endpoints/{endpoint_id}';
+};
+
+export type DeleteWebhookEndpointErrors = {
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such webhook endpoint or delivery on this account, or it was deleted (`not_found`).
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type DeleteWebhookEndpointError = DeleteWebhookEndpointErrors[keyof DeleteWebhookEndpointErrors];
+
+export type DeleteWebhookEndpointResponses = {
+    /**
+     * Deleted.
+     */
+    204: void;
+};
+
+export type DeleteWebhookEndpointResponse = DeleteWebhookEndpointResponses[keyof DeleteWebhookEndpointResponses];
+
+export type GetWebhookEndpointData = {
+    body?: never;
+    path: {
+        /**
+         * The webhook endpoint's id.
+         */
+        endpoint_id: string;
+    };
+    query?: never;
+    url: '/v1/webhook-endpoints/{endpoint_id}';
+};
+
+export type GetWebhookEndpointErrors = {
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such webhook endpoint or delivery on this account, or it was deleted (`not_found`).
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type GetWebhookEndpointError = GetWebhookEndpointErrors[keyof GetWebhookEndpointErrors];
+
+export type GetWebhookEndpointResponses = {
+    /**
+     * The endpoint.
+     */
+    200: WebhookEndpoint;
+};
+
+export type GetWebhookEndpointResponse = GetWebhookEndpointResponses[keyof GetWebhookEndpointResponses];
+
+export type UpdateWebhookEndpointData = {
+    body: WebhookEndpointUpdate;
+    path: {
+        /**
+         * The webhook endpoint's id.
+         */
+        endpoint_id: string;
+    };
+    query?: never;
+    url: '/v1/webhook-endpoints/{endpoint_id}';
+};
+
+export type UpdateWebhookEndpointErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such webhook endpoint or delivery on this account, or it was deleted (`not_found`).
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type UpdateWebhookEndpointError = UpdateWebhookEndpointErrors[keyof UpdateWebhookEndpointErrors];
+
+export type UpdateWebhookEndpointResponses = {
+    /**
+     * The endpoint as changed.
+     */
+    200: WebhookEndpoint;
+};
+
+export type UpdateWebhookEndpointResponse = UpdateWebhookEndpointResponses[keyof UpdateWebhookEndpointResponses];
+
+export type RotateWebhookEndpointSecretData = {
+    body?: never;
+    path: {
+        /**
+         * The webhook endpoint's id.
+         */
+        endpoint_id: string;
+    };
+    query?: never;
+    url: '/v1/webhook-endpoints/{endpoint_id}/rotate-secret';
+};
+
+export type RotateWebhookEndpointSecretErrors = {
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such webhook endpoint or delivery on this account, or it was deleted (`not_found`).
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type RotateWebhookEndpointSecretError = RotateWebhookEndpointSecretErrors[keyof RotateWebhookEndpointSecretErrors];
+
+export type RotateWebhookEndpointSecretResponses = {
+    /**
+     * The endpoint with its new signing secret.
+     */
+    200: WebhookEndpointWithSecret;
+};
+
+export type RotateWebhookEndpointSecretResponse = RotateWebhookEndpointSecretResponses[keyof RotateWebhookEndpointSecretResponses];
+
+export type SendWebhookTestEventData = {
+    body: WebhookTestRequest;
+    path: {
+        /**
+         * The webhook endpoint's id.
+         */
+        endpoint_id: string;
+    };
+    query?: never;
+    url: '/v1/webhook-endpoints/{endpoint_id}/test';
+};
+
+export type SendWebhookTestEventErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such webhook endpoint or delivery on this account, or it was deleted (`not_found`).
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type SendWebhookTestEventError = SendWebhookTestEventErrors[keyof SendWebhookTestEventErrors];
+
+export type SendWebhookTestEventResponses = {
+    /**
+     * The test event's delivery, pending until its first attempt.
+     */
+    202: WebhookDelivery;
+};
+
+export type SendWebhookTestEventResponse = SendWebhookTestEventResponses[keyof SendWebhookTestEventResponses];
+
+export type ListWebhookDeliveriesData = {
+    body?: never;
+    path: {
+        /**
+         * The webhook endpoint's id.
+         */
+        endpoint_id: string;
+    };
+    query?: {
+        /**
+         * `next_before` from the previous page: list the deliveries created before this one.
+         */
+        before?: string;
+        /**
+         * Page size.
+         */
+        limit?: number;
+    };
+    url: '/v1/webhook-endpoints/{endpoint_id}/deliveries';
+};
+
+export type ListWebhookDeliveriesErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such webhook endpoint or delivery on this account, or it was deleted (`not_found`).
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type ListWebhookDeliveriesError = ListWebhookDeliveriesErrors[keyof ListWebhookDeliveriesErrors];
+
+export type ListWebhookDeliveriesResponses = {
+    /**
+     * A page of deliveries.
+     */
+    200: WebhookDeliveryList;
+};
+
+export type ListWebhookDeliveriesResponse = ListWebhookDeliveriesResponses[keyof ListWebhookDeliveriesResponses];
+
+export type GetWebhookDeliveryData = {
+    body?: never;
+    path: {
+        /**
+         * The webhook endpoint's id.
+         */
+        endpoint_id: string;
+        delivery_id: string;
+    };
+    query?: never;
+    url: '/v1/webhook-endpoints/{endpoint_id}/deliveries/{delivery_id}';
+};
+
+export type GetWebhookDeliveryErrors = {
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such webhook endpoint or delivery on this account, or it was deleted (`not_found`).
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type GetWebhookDeliveryError = GetWebhookDeliveryErrors[keyof GetWebhookDeliveryErrors];
+
+export type GetWebhookDeliveryResponses = {
+    /**
+     * The delivery and its attempts, oldest first.
+     */
+    200: WebhookDeliveryDetail;
+};
+
+export type GetWebhookDeliveryResponse = GetWebhookDeliveryResponses[keyof GetWebhookDeliveryResponses];
+
+export type ResendWebhookDeliveryData = {
+    body?: never;
+    path: {
+        /**
+         * The webhook endpoint's id.
+         */
+        endpoint_id: string;
+        delivery_id: string;
+    };
+    query?: never;
+    url: '/v1/webhook-endpoints/{endpoint_id}/deliveries/{delivery_id}/resend';
+};
+
+export type ResendWebhookDeliveryErrors = {
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such webhook endpoint or delivery on this account, or it was deleted (`not_found`).
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type ResendWebhookDeliveryError = ResendWebhookDeliveryErrors[keyof ResendWebhookDeliveryErrors];
+
+export type ResendWebhookDeliveryResponses = {
+    /**
+     * The delivery, pending again.
+     */
+    202: WebhookDelivery;
+};
+
+export type ResendWebhookDeliveryResponse = ResendWebhookDeliveryResponses[keyof ResendWebhookDeliveryResponses];
+
+export type GameStartedWebhookPayload = WebhookEvent;
+
+export type GameStartedWebhookRequest = {
+    body: GameStartedWebhookPayload;
+    key: 'game.started';
+    path?: never;
+    query?: never;
+};
+
+export type ScoreChangedWebhookPayload = WebhookEvent;
+
+export type ScoreChangedWebhookRequest = {
+    body: ScoreChangedWebhookPayload;
+    key: 'score.changed';
+    path?: never;
+    query?: never;
+};
+
+export type PeriodStartedWebhookPayload = WebhookEvent;
+
+export type PeriodStartedWebhookRequest = {
+    body: PeriodStartedWebhookPayload;
+    key: 'period.started';
+    path?: never;
+    query?: never;
+};
+
+export type PeriodEndedWebhookPayload = WebhookEvent;
+
+export type PeriodEndedWebhookRequest = {
+    body: PeriodEndedWebhookPayload;
+    key: 'period.ended';
+    path?: never;
+    query?: never;
+};
+
+export type GameFinalWebhookPayload = WebhookEvent;
+
+export type GameFinalWebhookRequest = {
+    body: GameFinalWebhookPayload;
+    key: 'game.final';
+    path?: never;
+    query?: never;
+};
+
+export type GameStatusChangedWebhookPayload = WebhookEvent;
+
+export type GameStatusChangedWebhookRequest = {
+    body: GameStatusChangedWebhookPayload;
+    key: 'game.status_changed';
+    path?: never;
+    query?: never;
+};

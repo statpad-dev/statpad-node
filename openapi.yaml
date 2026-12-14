@@ -70,6 +70,10 @@ tags:
     description: Injuries and transactions.
   - name: Changes
     description: What changed, for clients that poll instead of streaming.
+  - name: Webhooks
+    description: |
+      Endpoints that Statpad POSTs signed game events to, their signing secrets, test events and
+      the delivery log. See [Webhooks](https://statpad.dev/docs/webhooks).
 paths:
   /v1/leagues:
     get:
@@ -625,7 +629,7 @@ paths:
       operationId: listInjuries
       tags: [League news]
       summary: List current injuries
-      description: Open injuries, each with its latest report. Filled for the NFL and NHL. Other leagues return an empty list.
+      description: Open injuries, each with its latest report. Filled for the NFL, NHL, MLB, NBA and WNBA. Other leagues return an empty list.
       parameters:
         - {$ref: "#/components/parameters/League"}
         - name: team_id
@@ -804,6 +808,507 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/webhook-endpoints:
+    get:
+      operationId: listWebhookEndpoints
+      tags: [Webhooks]
+      summary: List webhook endpoints
+      description: The account's webhook endpoints, oldest first. Their signing secrets are never returned here.
+      responses:
+        "200":
+          description: Every endpoint of the account.
+          headers:
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/WebhookEndpointList"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+    post:
+      operationId: createWebhookEndpoint
+      tags: [Webhooks]
+      summary: Create a webhook endpoint
+      description: |
+        Adds an endpoint that Statpad sends matching game events to, and returns it with its signing
+        secret. The secret is shown only in this response, so store it now.
+
+        The URL must be `https` on a public host. Each plan allows a number of endpoints; creating
+        one past it returns 403.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/WebhookEndpointCreate"}
+            examples:
+              discordScores:
+                summary: "Score changes and finals for one team, as Discord messages"
+                value: {"url": "https://discord.com/api/webhooks/0000/example", "description": "Jaguars scores to #gameday", "format": "discord", "event_types": ["score.changed", "game.final"], "leagues": ["nfl"], "team_ids": ["01a1b986-c2f4-7a10-8e21-3b4c5d6e7f80"]}
+      responses:
+        "201":
+          description: The new endpoint, with its signing secret.
+          headers:
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/WebhookEndpointWithSecret"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/webhook-endpoints/{endpoint_id}:
+    parameters:
+      - {$ref: "#/components/parameters/EndpointID"}
+    get:
+      operationId: getWebhookEndpoint
+      tags: [Webhooks]
+      summary: Get a webhook endpoint
+      responses:
+        "200":
+          description: The endpoint.
+          headers:
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/WebhookEndpoint"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/WebhookNotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+    patch:
+      operationId: updateWebhookEndpoint
+      tags: [Webhooks]
+      summary: Update a webhook endpoint
+      description: |
+        Changes the fields sent and leaves the rest as they are. `enabled: false` disables the
+        endpoint and drops the deliveries waiting for it; `enabled: true` enables it again, however
+        it was disabled, without replaying what it missed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/WebhookEndpointUpdate"}
+            examples:
+              enable:
+                summary: "Enable an endpoint again"
+                value: {"enabled": true}
+      responses:
+        "200":
+          description: The endpoint as changed.
+          headers:
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/WebhookEndpoint"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/WebhookNotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+    delete:
+      operationId: deleteWebhookEndpoint
+      tags: [Webhooks]
+      summary: Delete a webhook endpoint
+      description: Deletes the endpoint. Nothing more is sent to it, and its delivery log goes with it.
+      responses:
+        "204":
+          description: Deleted.
+          headers:
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/WebhookNotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/webhook-endpoints/{endpoint_id}/rotate-secret:
+    parameters:
+      - {$ref: "#/components/parameters/EndpointID"}
+    post:
+      operationId: rotateWebhookEndpointSecret
+      tags: [Webhooks]
+      summary: Rotate a webhook endpoint's secret
+      description: |
+        Gives the endpoint a new signing secret and returns it, only in this response. The secret
+        from before the first rotation keeps signing beside the new one for 24 hours from that
+        rotation, so `webhook-signature` carries both and a receiver can switch secrets without
+        rejecting events. Rotating again inside that window replaces only the newest secret: any
+        secret issued in between stops signing immediately, so if you already deployed it, deploy the
+        new one right away. Concurrent rotations leave one current secret, and the secrets the others
+        returned don't sign.
+      responses:
+        "200":
+          description: The endpoint with its new signing secret.
+          headers:
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/WebhookEndpointWithSecret"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/WebhookNotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/webhook-endpoints/{endpoint_id}/test:
+    parameters:
+      - {$ref: "#/components/parameters/EndpointID"}
+    post:
+      operationId: sendWebhookTestEvent
+      tags: [Webhooks]
+      summary: Send a test event
+      description: |
+        Queues a test event of the given type to the endpoint, enabled or not, through the same
+        delivery path as real events. Its data comes from a recorded game and it has `test: true`.
+        Poll the returned delivery to see the attempt.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/WebhookTestRequest"}
+      responses:
+        "202":
+          description: The test event's delivery, pending until its first attempt.
+          headers:
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/WebhookDelivery"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/WebhookNotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/webhook-endpoints/{endpoint_id}/deliveries:
+    parameters:
+      - {$ref: "#/components/parameters/EndpointID"}
+    get:
+      operationId: listWebhookDeliveries
+      tags: [Webhooks]
+      summary: List an endpoint's deliveries
+      description: |
+        The endpoint's deliveries from the last 14 days, newest first. Pass `next_before` back as
+        `before` for the next page until it is null.
+      parameters:
+        - name: before
+          in: query
+          description: "`next_before` from the previous page: list the deliveries created before this one."
+          schema: {type: string, format: uuid}
+        - name: limit
+          in: query
+          description: Page size.
+          schema: {type: integer, minimum: 1, maximum: 100, default: 50}
+      responses:
+        "200":
+          description: A page of deliveries.
+          headers:
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/WebhookDeliveryList"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/WebhookNotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/webhook-endpoints/{endpoint_id}/deliveries/{delivery_id}:
+    parameters:
+      - {$ref: "#/components/parameters/EndpointID"}
+      - {$ref: "#/components/parameters/DeliveryID"}
+    get:
+      operationId: getWebhookDelivery
+      tags: [Webhooks]
+      summary: Get a delivery with its attempts
+      responses:
+        "200":
+          description: The delivery and its attempts, oldest first.
+          headers:
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/WebhookDeliveryDetail"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/WebhookNotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/webhook-endpoints/{endpoint_id}/deliveries/{delivery_id}/resend:
+    parameters:
+      - {$ref: "#/components/parameters/EndpointID"}
+      - {$ref: "#/components/parameters/DeliveryID"}
+    post:
+      operationId: resendWebhookDelivery
+      tags: [Webhooks]
+      summary: Resend a delivery
+      description: |
+        Sends a delivery that succeeded, failed or was skipped again, from its first attempt, with
+        the same event id. A pending delivery is returned as it is.
+      responses:
+        "202":
+          description: The delivery, pending again.
+          headers:
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/WebhookDelivery"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/WebhookNotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+webhooks:
+  game.started:
+    post:
+      operationId: gameStarted
+      tags: [Webhooks]
+      summary: A game started
+      description: |
+        Sent once per game, when its status first reaches `inprogress` or `halftime`.
+
+        The body is a `WebhookEvent` with `type: game.started`, or one line of text for an endpoint in the
+        `discord` or `slack` format. Verify `webhook-signature` before trusting it.
+      security: []
+      parameters:
+        - name: webhook-id
+          in: header
+          required: true
+          description: The event's id, the same on every retry. Deduplicate on it.
+          schema: {type: string}
+        - name: webhook-timestamp
+          in: header
+          required: true
+          description: When this attempt was signed, in Unix seconds. Reject one more than 5 minutes from your clock.
+          schema: {type: integer, format: int64}
+        - name: webhook-signature
+          in: header
+          required: true
+          description: |
+            Space-separated signatures, each `v1,` and the base64 HMAC-SHA256 of
+            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. In the 24 hours
+            after a rotation it holds one for each secret; accept the request when any one matches.
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/WebhookEvent"}
+      responses:
+        "200":
+          description: Any 2xx within 10 seconds counts as delivered. Anything else, a redirect included, is retried.
+  score.changed:
+    post:
+      operationId: scoreChanged
+      tags: [Webhooks]
+      summary: A score changed
+      description: |
+        Sent when either score differs from the last one sent, corrections included, so a score can go down. `data.previous` has the scores before, and `data.play` the scoring play when there is one.
+
+        The body is a `WebhookEvent` with `type: score.changed`, or one line of text for an endpoint in the
+        `discord` or `slack` format. Verify `webhook-signature` before trusting it.
+      security: []
+      parameters:
+        - name: webhook-id
+          in: header
+          required: true
+          description: The event's id, the same on every retry. Deduplicate on it.
+          schema: {type: string}
+        - name: webhook-timestamp
+          in: header
+          required: true
+          description: When this attempt was signed, in Unix seconds. Reject one more than 5 minutes from your clock.
+          schema: {type: integer, format: int64}
+        - name: webhook-signature
+          in: header
+          required: true
+          description: |
+            Space-separated signatures, each `v1,` and the base64 HMAC-SHA256 of
+            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. In the 24 hours
+            after a rotation it holds one for each secret; accept the request when any one matches.
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/WebhookEvent"}
+      responses:
+        "200":
+          description: Any 2xx within 10 seconds counts as delivered. Anything else, a redirect included, is retried.
+  period.started:
+    post:
+      operationId: periodStarted
+      tags: [Webhooks]
+      summary: A period started
+      description: |
+        Sent once per period, when the live state moves to a new period or a period-start play arrives. `period` is the period that started.
+
+        The body is a `WebhookEvent` with `type: period.started`, or one line of text for an endpoint in the
+        `discord` or `slack` format. Verify `webhook-signature` before trusting it.
+      security: []
+      parameters:
+        - name: webhook-id
+          in: header
+          required: true
+          description: The event's id, the same on every retry. Deduplicate on it.
+          schema: {type: string}
+        - name: webhook-timestamp
+          in: header
+          required: true
+          description: When this attempt was signed, in Unix seconds. Reject one more than 5 minutes from your clock.
+          schema: {type: integer, format: int64}
+        - name: webhook-signature
+          in: header
+          required: true
+          description: |
+            Space-separated signatures, each `v1,` and the base64 HMAC-SHA256 of
+            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. In the 24 hours
+            after a rotation it holds one for each secret; accept the request when any one matches.
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/WebhookEvent"}
+      responses:
+        "200":
+          description: Any 2xx within 10 seconds counts as delivered. Anything else, a redirect included, is retried.
+  period.ended:
+    post:
+      operationId: periodEnded
+      tags: [Webhooks]
+      summary: A period ended
+      description: |
+        Sent once per period, on a period-end play, halftime, the next period starting or the game ending. `period` is the period that ended.
+
+        The body is a `WebhookEvent` with `type: period.ended`, or one line of text for an endpoint in the
+        `discord` or `slack` format. Verify `webhook-signature` before trusting it.
+      security: []
+      parameters:
+        - name: webhook-id
+          in: header
+          required: true
+          description: The event's id, the same on every retry. Deduplicate on it.
+          schema: {type: string}
+        - name: webhook-timestamp
+          in: header
+          required: true
+          description: When this attempt was signed, in Unix seconds. Reject one more than 5 minutes from your clock.
+          schema: {type: integer, format: int64}
+        - name: webhook-signature
+          in: header
+          required: true
+          description: |
+            Space-separated signatures, each `v1,` and the base64 HMAC-SHA256 of
+            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. In the 24 hours
+            after a rotation it holds one for each secret; accept the request when any one matches.
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/WebhookEvent"}
+      responses:
+        "200":
+          description: Any 2xx within 10 seconds counts as delivered. Anything else, a redirect included, is retried.
+  game.final:
+    post:
+      operationId: gameFinal
+      tags: [Webhooks]
+      summary: A game went final
+      description: |
+        Sent once per game, when its status first reaches `complete` (or `closed`).
+
+        The body is a `WebhookEvent` with `type: game.final`, or one line of text for an endpoint in the
+        `discord` or `slack` format. Verify `webhook-signature` before trusting it.
+      security: []
+      parameters:
+        - name: webhook-id
+          in: header
+          required: true
+          description: The event's id, the same on every retry. Deduplicate on it.
+          schema: {type: string}
+        - name: webhook-timestamp
+          in: header
+          required: true
+          description: When this attempt was signed, in Unix seconds. Reject one more than 5 minutes from your clock.
+          schema: {type: integer, format: int64}
+        - name: webhook-signature
+          in: header
+          required: true
+          description: |
+            Space-separated signatures, each `v1,` and the base64 HMAC-SHA256 of
+            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. In the 24 hours
+            after a rotation it holds one for each secret; accept the request when any one matches.
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/WebhookEvent"}
+      responses:
+        "200":
+          description: Any 2xx within 10 seconds counts as delivered. Anything else, a redirect included, is retried.
+  game.status_changed:
+    post:
+      operationId: gameStatusChanged
+      tags: [Webhooks]
+      summary: A game's status changed
+      description: |
+        Sent for any other status move, such as `halftime`, `delayed`, `suspended`, `postponed` or back to `inprogress`. `data.previous.status` is the status before.
+
+        The body is a `WebhookEvent` with `type: game.status_changed`, or one line of text for an endpoint in the
+        `discord` or `slack` format. Verify `webhook-signature` before trusting it.
+      security: []
+      parameters:
+        - name: webhook-id
+          in: header
+          required: true
+          description: The event's id, the same on every retry. Deduplicate on it.
+          schema: {type: string}
+        - name: webhook-timestamp
+          in: header
+          required: true
+          description: When this attempt was signed, in Unix seconds. Reject one more than 5 minutes from your clock.
+          schema: {type: integer, format: int64}
+        - name: webhook-signature
+          in: header
+          required: true
+          description: |
+            Space-separated signatures, each `v1,` and the base64 HMAC-SHA256 of
+            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. In the 24 hours
+            after a rotation it holds one for each secret; accept the request when any one matches.
+          schema: {type: string}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/WebhookEvent"}
+      responses:
+        "200":
+          description: Any 2xx within 10 seconds counts as delivered. Anything else, a redirect included, is retried.
 components:
   securitySchemes:
     apiKey:
@@ -829,6 +1334,17 @@ components:
       schema: {type: string, format: uuid}
     PlayerID:
       name: player_id
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
+    EndpointID:
+      name: endpoint_id
+      in: path
+      required: true
+      description: The webhook endpoint's id.
+      schema: {type: string, format: uuid}
+    DeliveryID:
+      name: delivery_id
       in: path
       required: true
       schema: {type: string, format: uuid}
@@ -926,6 +1442,14 @@ components:
             problemNotFound:
               summary: "An unknown game"
               value: {"type": "https://statpad.dev/docs/errors/not_found", "title": "Not found", "status": 404, "code": "not_found", "detail": "No game 01a1b987-64e7-74e3-8db1-b939d352190d in nfl.", "request_id": "01a1b9878f0a7e21"}
+    WebhookNotFound:
+      description: No such webhook endpoint or delivery on this account, or it was deleted (`not_found`).
+      headers:
+        RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+        RateLimit: {$ref: "#/components/headers/RateLimit"}
+      content:
+        application/problem+json:
+          schema: {$ref: "#/components/schemas/Problem"}
     ResyncRequired:
       description: |
         The requested position is older than the stream's retained history (`resync_required`).
@@ -982,6 +1506,20 @@ components:
           allOf: [{$ref: "#/components/schemas/Seq"}]
           description: With `resync_required`, the oldest seq the stream still holds.
         resets_at: {type: string, format: date-time, description: "With `quota_exhausted`, when the next period's allowance starts."}
+        reason:
+          type: string
+          description: |
+            Refines `code` when the plan is what stopped the request. `webhook_endpoint_limit` on a 403
+            `forbidden` means the account has as many webhook endpoints as its plan includes. New values
+            can appear, so treat an unknown one like its absence.
+          examples: [webhook_endpoint_limit]
+        plan: {type: string, description: "With `quota_exhausted` or a plan `reason`, the account's plan id.", examples: [free]}
+        allowance: {type: integer, format: int64, description: "With `quota_exhausted`, the requests the plan includes each period.", examples: [2500]}
+        upgrade_url:
+          type: string
+          format: uri
+          description: With `quota_exhausted` or a plan `reason`, the portal page that compares plans for this limit.
+          examples: ["https://app.statpad.dev/billing?for=requests&from=api_429"]
     NextCursor:
       type: [string, "null"]
       description: Pass as `cursor` for the next page; null on the last page.
@@ -1161,6 +1699,91 @@ components:
           format: date-time
           description: Where this window ended. Poll the next one with `from` set to it.
         next_cursor: {$ref: "#/components/schemas/NextCursor"}
+    WebhookEndpointList:
+      type: object
+      required: [data]
+      properties:
+        data: {type: array, items: {$ref: "#/components/schemas/WebhookEndpoint"}}
+    WebhookEndpointCreate:
+      type: object
+      required: [url]
+      properties:
+        url:
+          type: string
+          format: uri
+          maxLength: 2048
+          description: An `https` URL on a public host, without a user name or password.
+          examples: ["https://example.com/statpad/webhooks"]
+        description: {type: string, maxLength: 200, default: "", description: "A note for you, such as what the endpoint feeds."}
+        format:
+          allOf: [{$ref: "#/components/schemas/WebhookFormat"}]
+          default: statpad
+        event_types:
+          type: array
+          description: The event types to send. Empty or left out means every type.
+          items: {$ref: "#/components/schemas/WebhookEventType"}
+        leagues:
+          type: array
+          maxItems: 64
+          description: The leagues whose games to send. Empty or left out means every league your plan includes.
+          items: {$ref: "#/components/schemas/LeagueAlias"}
+        team_ids:
+          type: array
+          maxItems: 100
+          description: Only games either of these teams plays.
+          items: {type: string, format: uuid}
+        game_ids:
+          type: array
+          maxItems: 100
+          description: Only these games.
+          items: {type: string, format: uuid}
+    WebhookEndpointUpdate:
+      type: object
+      description: The fields to change. A field left out, or null, stays as it is; an empty filter matches everything.
+      properties:
+        url: {type: string, format: uri, maxLength: 2048}
+        description: {type: string, maxLength: 200}
+        format: {$ref: "#/components/schemas/WebhookFormat"}
+        event_types:
+          type: array
+          items: {$ref: "#/components/schemas/WebhookEventType"}
+        leagues:
+          type: array
+          maxItems: 64
+          items: {$ref: "#/components/schemas/LeagueAlias"}
+        team_ids:
+          type: array
+          maxItems: 100
+          items: {type: string, format: uuid}
+        game_ids:
+          type: array
+          maxItems: 100
+          items: {type: string, format: uuid}
+        enabled: {type: boolean, description: False disables the endpoint; true enables it again.}
+    WebhookTestRequest:
+      type: object
+      required: [event_type]
+      properties:
+        event_type: {$ref: "#/components/schemas/WebhookEventType"}
+    WebhookDeliveryList:
+      type: object
+      required: [data, next_before]
+      properties:
+        data: {type: array, items: {$ref: "#/components/schemas/WebhookDelivery"}}
+        next_before:
+          type: [string, "null"]
+          format: uuid
+          description: Pass as `before` for the next page; null on the last page.
+    WebhookDeliveryDetail:
+      description: A delivery with its attempts, oldest first.
+      allOf:
+        - {$ref: "#/components/schemas/WebhookDelivery"}
+        - type: object
+          required: [attempt_log]
+          properties:
+            attempt_log:
+              type: array
+              items: {$ref: "#/components/schemas/WebhookAttempt"}
     # ---------------------------------------------------------------- reference data
     League:
       type: object
@@ -1368,8 +1991,81 @@ components:
           type: [string, "null"]
           format: uuid
           description: For a makeup game, the postponed game it replaces, when known.
+        weather:
+          description: |
+            The US National Weather Service's hourly forecast for the hour of the game's scheduled
+            start, for games at outdoor venues in the United States, in the NFL, college football,
+            MLB, MLS and the NWSL. It is first set about 24 hours before the start, refreshed
+            until the game starts, and then kept as it stood. Null for venues with a fixed or
+            retractable roof, venues outside the United States or not yet covered, games more than
+            24 hours away, and games without a start time.
+          oneOf:
+            - {$ref: "#/components/schemas/GameWeather"}
+            - {type: "null"}
+          x-omitempty: false
         version: {$ref: "#/components/schemas/Version"}
         updated_at: {type: string, format: date-time}
+    GameWeather:
+      type: object
+      description: |
+        Weather for one hour at a game's venue. Forecast values are the National Weather
+        Service's, converted to both unit systems.
+      required: [source, kind, forecast_for, issued_at, temperature_f, temperature_c, wind_speed_mph, wind_speed_kph, wind_direction, wind_direction_degrees, precipitation_chance, relative_humidity, conditions]
+      properties:
+        source:
+          type: string
+          description: "`nws`: the US National Weather Service."
+          enum: [nws]
+        kind:
+          type: string
+          description: "`forecast`: a forecast for the hour, not an observation."
+          enum: [forecast]
+        forecast_for:
+          type: string
+          format: date-time
+          description: The start of the forecast hour, the hour that contains the game's scheduled start.
+        issued_at:
+          type: string
+          format: date-time
+          description: When the forecast these values come from was issued.
+        temperature_f: {type: integer, format: int32, examples: [44]}
+        temperature_c: {type: number, format: double, description: Degrees Celsius to one decimal place., examples: [6.7]}
+        wind_speed_mph: {type: integer, format: int32, description: Sustained wind., examples: [12]}
+        wind_speed_kph: {type: integer, format: int32, description: Sustained wind., examples: [19]}
+        wind_direction:
+          description: Where the wind blows from. Null when the forecast gives none.
+          oneOf:
+            - {$ref: "#/components/schemas/CompassPoint"}
+            - {type: "null"}
+        wind_direction_degrees:
+          type: [integer, "null"]
+          format: int32
+          minimum: 0
+          maximum: 359
+          description: The bearing of `wind_direction`'s compass point in whole degrees, 0 for north. Null with it.
+          examples: [225]
+        precipitation_chance:
+          type: [integer, "null"]
+          format: int32
+          minimum: 0
+          maximum: 100
+          description: Chance of precipitation in percent. Null when the forecast gives none.
+          examples: [30]
+        relative_humidity:
+          type: [integer, "null"]
+          format: int32
+          minimum: 0
+          maximum: 100
+          description: Relative humidity in percent. Null when the forecast gives none.
+          examples: [65]
+        conditions:
+          type: string
+          description: The forecast's short description of the hour.
+          examples: [Chance Rain Showers]
+    CompassPoint:
+      type: string
+      description: A point of the 16-point compass.
+      enum: [N, NNE, NE, ENE, E, ESE, SE, SSE, S, SSW, SW, WSW, W, WNW, NW, NNW]
     GameStatus:
       type: string
       description: |
@@ -2182,3 +2878,202 @@ components:
         A stable code to branch on. [Errors](https://statpad.dev/docs/errors) says what each code
         means and what to do about it.
       enum: [bad_request, unauthorized, forbidden, not_found, rate_limited, resync_required, invalid_resume, slow_consumer, too_many_subscriptions, unknown_stream, internal, unavailable, quota_exhausted]
+    # ---------------------------------------------------------------- webhooks
+    WebhookEventType:
+      type: string
+      description: |
+        What happened. `game.started` and `game.final` are sent once per game; `period.started` and
+        `period.ended` once per period; `score.changed` whenever either score differs from the last
+        one sent, corrections included; and `game.status_changed` for any other status move, such as
+        `halftime`, `delayed` or `postponed`.
+      enum: [game.started, score.changed, period.started, period.ended, game.final, game.status_changed]
+    WebhookEvent:
+      type: object
+      description: |
+        The body of every webhook request in the default `statpad` format. The game, its live state
+        and the play behind the event use the same schemas as the REST API. Deliveries are at least
+        once, so deduplicate on `id`, which the `webhook-id` header repeats. Retries can reorder
+        events; `seq` orders them.
+      required: [id, type, created_at, test, league, game_id, seq, period, data]
+      properties:
+        id:
+          type: string
+          description: The event's id, the same on every retry of every delivery of it.
+          pattern: "^evt_[a-z0-9]{26}$"
+          examples: [evt_6n2kq4c0vb3x8w1m9d7r5t0yhs]
+        type: {$ref: "#/components/schemas/WebhookEventType"}
+        created_at: {type: string, format: date-time, description: When Statpad recorded the event.}
+        test:
+          type: boolean
+          description: True for a test event sent from the portal or the test endpoint, whose data comes from a recorded game.
+        league: {$ref: "#/components/schemas/LeagueAlias"}
+        game_id: {type: string, format: uuid}
+        seq:
+          allOf: [{$ref: "#/components/schemas/Seq"}]
+          description: |
+            The position in the game's `game:<id>` stream that the event reflects. A later event has a
+            higher seq, and the game's changes endpoint returns what followed it.
+        period:
+          type: [integer, "null"]
+          format: int32
+          description: For `period.started` and `period.ended`, the period that started or ended. Null otherwise.
+        data: {$ref: "#/components/schemas/WebhookEventData"}
+    WebhookEventData:
+      type: object
+      required: [game, live_state, play, previous]
+      properties:
+        game:
+          description: The game as of `seq`.
+          allOf: [{$ref: "#/components/schemas/Game"}]
+          x-go-type: json.RawMessage
+        live_state:
+          description: The game's live state as of `seq`, or null before the feed has one.
+          oneOf:
+            - {$ref: "#/components/schemas/LiveState"}
+            - {type: "null"}
+          x-go-type: json.RawMessage
+        play:
+          description: The newest play behind the event, such as the scoring play of a `score.changed`, or null when no play caused it.
+          oneOf:
+            - {$ref: "#/components/schemas/Play"}
+            - {type: "null"}
+          x-go-type: json.RawMessage
+        previous:
+          description: What the game showed in the event before this one, or null on the first.
+          oneOf:
+            - {$ref: "#/components/schemas/WebhookPrevious"}
+            - {type: "null"}
+    WebhookPrevious:
+      type: object
+      required: [status, home_score, away_score, period]
+      properties:
+        status: {$ref: "#/components/schemas/GameStatus"}
+        home_score: {type: [integer, "null"], format: int32}
+        away_score: {type: [integer, "null"], format: int32}
+        period: {type: [integer, "null"], format: int32}
+    WebhookFormat:
+      type: string
+      description: |
+        The body an endpoint is sent. `statpad` is the `WebhookEvent` JSON. `discord` and `slack` send
+        one line of text, such as `BUF 24, MIN 21, Q3 4:12`, in the body a Discord or Slack incoming
+        webhook accepts. Every format is signed the same way.
+      enum: [statpad, discord, slack]
+    WebhookDisabledReason:
+      type: string
+      description: |
+        Why an endpoint is disabled: `customer` when you disabled it, `failing` when its attempts
+        failed for 24 hours with at least 20 of them, or `gone` when it answered `410 Gone`.
+      enum: [customer, failing, gone]
+    WebhookEndpoint:
+      type: object
+      description: |
+        A URL Statpad sends events to. An empty filter matches everything; filters of different
+        kinds must all match, and any value within one kind may. An endpoint only hears about
+        leagues your plan includes.
+      required: [id, url, description, format, event_types, leagues, team_ids, game_ids, enabled, disabled_at, disabled_reason, failing_since, created_at, updated_at]
+      properties:
+        id: {type: string, format: uuid}
+        url:
+          type: string
+          format: uri
+          maxLength: 2048
+          description: An `https` URL on a public host.
+          examples: ["https://example.com/statpad/webhooks"]
+        description: {type: string, maxLength: 200, description: "A note for you, such as what the endpoint feeds."}
+        format: {$ref: "#/components/schemas/WebhookFormat"}
+        event_types:
+          type: array
+          description: The event types sent. Empty means every type.
+          items: {$ref: "#/components/schemas/WebhookEventType"}
+        leagues:
+          type: array
+          description: The leagues whose games are sent. Empty means every league your plan includes.
+          items: {$ref: "#/components/schemas/LeagueAlias"}
+        team_ids:
+          type: array
+          description: Only games either of these teams plays. Empty means any team.
+          items: {type: string, format: uuid}
+        game_ids:
+          type: array
+          description: Only these games. Empty means any game.
+          items: {type: string, format: uuid}
+        enabled: {type: boolean, description: Whether events are sent to it.}
+        disabled_at: {type: [string, "null"], format: date-time, description: "When it was disabled, or null while it is enabled."}
+        disabled_reason:
+          description: Why it was disabled, or null while it is enabled.
+          oneOf:
+            - {$ref: "#/components/schemas/WebhookDisabledReason"}
+            - {type: "null"}
+        failing_since:
+          type: [string, "null"]
+          format: date-time
+          description: When the failed attempts since its last success began, or null when the last attempt succeeded.
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
+    WebhookEndpointWithSecret:
+      description: |
+        An endpoint with its signing secret, returned only when the endpoint is created and when its
+        secret is rotated. Store the secret then: it is never shown again.
+      allOf:
+        - {$ref: "#/components/schemas/WebhookEndpoint"}
+        - type: object
+          required: [secret]
+          properties:
+            secret:
+              type: string
+              description: |
+                The signing secret, `whsec_` and 32 random bytes in base64, for verifying the
+                `webhook-signature` header the Standard Webhooks way.
+    WebhookDeliveryStatus:
+      type: string
+      description: |
+        `pending` until an attempt succeeds (`succeeded`) or the last retry fails (`failed`).
+        `skipped` was not sent, such as when the account's monthly allowance was used up;
+        `last_error` says why.
+      enum: [pending, succeeded, failed, skipped]
+    WebhookDelivery:
+      type: object
+      description: One event sent, or to be sent, to one endpoint.
+      required: [id, endpoint_id, event_id, event_type, test, status, attempts, next_attempt_at, last_attempt_at, last_status_code, last_error, created_at]
+      properties:
+        id: {type: string, format: uuid}
+        endpoint_id: {type: string, format: uuid}
+        event_id:
+          type: string
+          description: The event's id, which the `webhook-id` header carries.
+          pattern: "^evt_[a-z0-9]{26}$"
+          examples: [evt_6n2kq4c0vb3x8w1m9d7r5t0yhs]
+        event_type: {$ref: "#/components/schemas/WebhookEventType"}
+        test: {type: boolean, description: True for a test event.}
+        status: {$ref: "#/components/schemas/WebhookDeliveryStatus"}
+        attempts: {type: integer, format: int32, minimum: 0, description: The attempts made so far.}
+        next_attempt_at:
+          type: [string, "null"]
+          format: date-time
+          description: When the next attempt is due while the delivery is pending, null otherwise.
+        last_attempt_at: {type: [string, "null"], format: date-time}
+        last_status_code:
+          type: [integer, "null"]
+          format: int32
+          description: The HTTP status the last attempt got, or null when it got none, such as on a timeout.
+        last_error:
+          type: [string, "null"]
+          description: Why the last attempt failed, or why the delivery was skipped or failed without an attempt.
+        created_at: {type: string, format: date-time}
+    WebhookAttempt:
+      type: object
+      description: One attempt of a delivery, for the delivery log.
+      required: [n, at, status_code, duration_ms, error_class, error, response]
+      properties:
+        n: {type: integer, format: int32, minimum: 1, description: "The attempt's number, from 1."}
+        at: {type: string, format: date-time}
+        status_code: {type: [integer, "null"], format: int32, description: "The HTTP status, or null when there was no response."}
+        duration_ms: {type: integer, format: int32, minimum: 0}
+        error_class:
+          type: [string, "null"]
+          description: |
+            What went wrong, or null on success: `dns`, `blocked_address`, `connect`, `tls`, `timeout`,
+            `http_status`, `redirect`, `too_large` or `invalid_endpoint`. New classes may be added.
+          examples: [http_status]
+        error: {type: [string, "null"], description: "A sentence about the failure, or null on success."}
+        response: {type: [string, "null"], description: "The first 512 bytes of the response body, or null without one."}
