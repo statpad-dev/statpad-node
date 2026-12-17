@@ -2,7 +2,7 @@ name: Live
 
 on:
   schedule:
-    - cron: '23 11 * * *'
+    - cron: '53 11 * * 1'
   push:
     branches: [main]
   workflow_dispatch:
