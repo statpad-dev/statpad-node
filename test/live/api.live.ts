@@ -18,7 +18,7 @@ const paced: typeof fetch = async (input, init) => {
   return globalThis.fetch(input, init);
 };
 
-const statpad = new Statpad({ apiKey, fetch: paced, maxRetries: 5, ...(process.env.STATPAD_BASE_URL ? { baseUrl: process.env.STATPAD_BASE_URL } : {}) });
+const statpad = new Statpad({ apiKey, fetch: paced, maxRetries: 3, ...(process.env.STATPAD_BASE_URL ? { baseUrl: process.env.STATPAD_BASE_URL } : {}) });
 const finished = new Set<Game['status']>(['complete', 'closed']);
 const days = 14;
 
