@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client/index.js';
-import type { GetBoxScoreData, GetBoxScoreErrors, GetBoxScoreResponses, GetDepthChartData, GetDepthChartErrors, GetDepthChartResponses, GetGameData, GetGameErrors, GetGameResponses, GetPlayerData, GetPlayerErrors, GetPlayerResponses, GetTeamData, GetTeamErrors, GetTeamResponses, GetTeamRosterData, GetTeamRosterErrors, GetTeamRosterResponses, ListChangedEntitiesData, ListChangedEntitiesErrors, ListChangedEntitiesResponses, ListGameChangesData, ListGameChangesErrors, ListGameChangesResponses, ListGameRosterData, ListGameRosterErrors, ListGameRosterResponses, ListGamesData, ListGamesErrors, ListGamesResponses, ListInjuriesData, ListInjuriesErrors, ListInjuriesResponses, ListLeadersData, ListLeadersErrors, ListLeadersResponses, ListLeaguesData, ListLeaguesErrors, ListLeaguesResponses, ListPlayerStatsData, ListPlayerStatsErrors, ListPlayerStatsResponses, ListPlayGroupsData, ListPlayGroupsErrors, ListPlayGroupsResponses, ListPlaysData, ListPlaysErrors, ListPlaysResponses, ListTeamsData, ListTeamsErrors, ListTeamsResponses, ListTransactionsData, ListTransactionsErrors, ListTransactionsResponses, ListWeeksData, ListWeeksErrors, ListWeeksResponses } from './types.gen.js';
+import type { CreateWebhookEndpointData, CreateWebhookEndpointErrors, CreateWebhookEndpointResponses, DeleteWebhookEndpointData, DeleteWebhookEndpointErrors, DeleteWebhookEndpointResponses, GetBoxScoreData, GetBoxScoreErrors, GetBoxScoreResponses, GetDepthChartData, GetDepthChartErrors, GetDepthChartResponses, GetGameData, GetGameErrors, GetGameResponses, GetPlayerData, GetPlayerErrors, GetPlayerResponses, GetTeamData, GetTeamErrors, GetTeamResponses, GetTeamRosterData, GetTeamRosterErrors, GetTeamRosterResponses, GetWebhookDeliveryData, GetWebhookDeliveryErrors, GetWebhookDeliveryResponses, GetWebhookEndpointData, GetWebhookEndpointErrors, GetWebhookEndpointResponses, ListChangedEntitiesData, ListChangedEntitiesErrors, ListChangedEntitiesResponses, ListGameChangesData, ListGameChangesErrors, ListGameChangesResponses, ListGameRosterData, ListGameRosterErrors, ListGameRosterResponses, ListGamesData, ListGamesErrors, ListGamesResponses, ListInjuriesData, ListInjuriesErrors, ListInjuriesResponses, ListLeadersData, ListLeadersErrors, ListLeadersResponses, ListLeaguesData, ListLeaguesErrors, ListLeaguesResponses, ListPlayerStatsData, ListPlayerStatsErrors, ListPlayerStatsResponses, ListPlayGroupsData, ListPlayGroupsErrors, ListPlayGroupsResponses, ListPlaysData, ListPlaysErrors, ListPlaysResponses, ListTeamsData, ListTeamsErrors, ListTeamsResponses, ListTransactionsData, ListTransactionsErrors, ListTransactionsResponses, ListWebhookDeliveriesData, ListWebhookDeliveriesErrors, ListWebhookDeliveriesResponses, ListWebhookEndpointsData, ListWebhookEndpointsErrors, ListWebhookEndpointsResponses, ListWeeksData, ListWeeksErrors, ListWeeksResponses, ResendWebhookDeliveryData, ResendWebhookDeliveryErrors, ResendWebhookDeliveryResponses, RotateWebhookEndpointSecretData, RotateWebhookEndpointSecretErrors, RotateWebhookEndpointSecretResponses, SendWebhookTestEventData, SendWebhookTestEventErrors, SendWebhookTestEventResponses, UpdateWebhookEndpointData, UpdateWebhookEndpointErrors, UpdateWebhookEndpointResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -233,6 +233,34 @@ class HeyApiRegistry8<T> {
         const instance = this.instances.get(key ?? this.defaultKey);
         if (!instance) {
             throw new Error(`No SDK client found. Create one with "new LeagueNews()" to fix this error.`);
+        }
+        return instance;
+    }
+    
+    set(value: T, key?: string): void {
+        this.instances.set(key ?? this.defaultKey, value);
+    }
+}
+
+class HeyApiClient9 {
+    protected client: Client;
+    
+    constructor(args?: {
+        client?: Client;
+    }) {
+        this.client = args?.client ?? client;
+    }
+}
+
+class HeyApiRegistry9<T> {
+    private readonly defaultKey = 'default';
+    
+    private readonly instances: Map<string, T> = new Map();
+    
+    get(key?: string): T {
+        const instance = this.instances.get(key ?? this.defaultKey);
+        if (!instance) {
+            throw new Error(`No SDK client found. Create one with "new Webhooks()" to fix this error.`);
         }
         return instance;
     }
@@ -582,7 +610,7 @@ export class LeagueNews extends HeyApiClient {
     /**
      * List current injuries
      *
-     * Open injuries, each with its latest report. Filled for the NFL and NHL. Other leagues return an empty list.
+     * Open injuries, each with its latest report. Filled for the NFL, NHL, MLB, NBA and WNBA. Other leagues return an empty list.
      */
     public listInjuries<ThrowOnError extends boolean = true>(options: Options<ListInjuriesData, ThrowOnError>): RequestResult<ListInjuriesResponses, ListInjuriesErrors, ThrowOnError> {
         return (options.client ?? this.client).get<ListInjuriesResponses, ListInjuriesErrors, ThrowOnError>({
@@ -601,6 +629,178 @@ export class LeagueNews extends HeyApiClient {
         return (options.client ?? this.client).get<ListTransactionsResponses, ListTransactionsErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/v1/{league}/transactions',
+            ...options
+        });
+    }
+}
+
+export class Webhooks extends HeyApiClient {
+    public static readonly __registry: HeyApiRegistry9<Webhooks> = new HeyApiRegistry9<Webhooks>();
+    
+    constructor(args?: {
+        client?: Client;
+        key?: string;
+    }) {
+        super(args);
+        Webhooks.__registry.set(this, args?.key);
+    }
+    
+    /**
+     * List webhook endpoints
+     *
+     * The account's webhook endpoints, oldest first. Their signing secrets are never returned here.
+     */
+    public listWebhookEndpoints<ThrowOnError extends boolean = true>(options?: Options<ListWebhookEndpointsData, ThrowOnError>): RequestResult<ListWebhookEndpointsResponses, ListWebhookEndpointsErrors, ThrowOnError> {
+        return (options?.client ?? this.client).get<ListWebhookEndpointsResponses, ListWebhookEndpointsErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/webhook-endpoints',
+            ...options
+        });
+    }
+    
+    /**
+     * Create a webhook endpoint
+     *
+     * Adds an endpoint that Statpad sends matching game events to, and returns it with its signing
+     * secret. The secret is shown only in this response, so store it now.
+     *
+     * The URL must be `https` on a public host. Each plan allows a number of endpoints; creating
+     * one past it returns 403.
+     *
+     */
+    public createWebhookEndpoint<ThrowOnError extends boolean = true>(options: Options<CreateWebhookEndpointData, ThrowOnError>): RequestResult<CreateWebhookEndpointResponses, CreateWebhookEndpointErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<CreateWebhookEndpointResponses, CreateWebhookEndpointErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/webhook-endpoints',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete a webhook endpoint
+     *
+     * Deletes the endpoint. Nothing more is sent to it, and its delivery log goes with it.
+     */
+    public deleteWebhookEndpoint<ThrowOnError extends boolean = true>(options: Options<DeleteWebhookEndpointData, ThrowOnError>): RequestResult<DeleteWebhookEndpointResponses, DeleteWebhookEndpointErrors, ThrowOnError> {
+        return (options.client ?? this.client).delete<DeleteWebhookEndpointResponses, DeleteWebhookEndpointErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/webhook-endpoints/{endpoint_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Get a webhook endpoint
+     */
+    public getWebhookEndpoint<ThrowOnError extends boolean = true>(options: Options<GetWebhookEndpointData, ThrowOnError>): RequestResult<GetWebhookEndpointResponses, GetWebhookEndpointErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetWebhookEndpointResponses, GetWebhookEndpointErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/webhook-endpoints/{endpoint_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update a webhook endpoint
+     *
+     * Changes the fields sent and leaves the rest as they are. `enabled: false` disables the
+     * endpoint and drops the deliveries waiting for it; `enabled: true` enables it again, however
+     * it was disabled, without replaying what it missed.
+     *
+     */
+    public updateWebhookEndpoint<ThrowOnError extends boolean = true>(options: Options<UpdateWebhookEndpointData, ThrowOnError>): RequestResult<UpdateWebhookEndpointResponses, UpdateWebhookEndpointErrors, ThrowOnError> {
+        return (options.client ?? this.client).patch<UpdateWebhookEndpointResponses, UpdateWebhookEndpointErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/webhook-endpoints/{endpoint_id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Rotate a webhook endpoint's secret
+     *
+     * Gives the endpoint a new signing secret and returns it, only in this response. The secret
+     * from before the first rotation keeps signing beside the new one for 24 hours from that
+     * rotation, so `webhook-signature` carries both and a receiver can switch secrets without
+     * rejecting events. Rotating again inside that window replaces only the newest secret: any
+     * secret issued in between stops signing immediately, so if you already deployed it, deploy the
+     * new one right away. Concurrent rotations leave one current secret, and the secrets the others
+     * returned don't sign.
+     *
+     */
+    public rotateWebhookEndpointSecret<ThrowOnError extends boolean = true>(options: Options<RotateWebhookEndpointSecretData, ThrowOnError>): RequestResult<RotateWebhookEndpointSecretResponses, RotateWebhookEndpointSecretErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<RotateWebhookEndpointSecretResponses, RotateWebhookEndpointSecretErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/webhook-endpoints/{endpoint_id}/rotate-secret',
+            ...options
+        });
+    }
+    
+    /**
+     * Send a test event
+     *
+     * Queues a test event of the given type to the endpoint, enabled or not, through the same
+     * delivery path as real events. Its data comes from a recorded game and it has `test: true`.
+     * Poll the returned delivery to see the attempt.
+     *
+     */
+    public sendWebhookTestEvent<ThrowOnError extends boolean = true>(options: Options<SendWebhookTestEventData, ThrowOnError>): RequestResult<SendWebhookTestEventResponses, SendWebhookTestEventErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<SendWebhookTestEventResponses, SendWebhookTestEventErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/webhook-endpoints/{endpoint_id}/test',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * List an endpoint's deliveries
+     *
+     * The endpoint's deliveries from the last 14 days, newest first. Pass `next_before` back as
+     * `before` for the next page until it is null.
+     *
+     */
+    public listWebhookDeliveries<ThrowOnError extends boolean = true>(options: Options<ListWebhookDeliveriesData, ThrowOnError>): RequestResult<ListWebhookDeliveriesResponses, ListWebhookDeliveriesErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ListWebhookDeliveriesResponses, ListWebhookDeliveriesErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/webhook-endpoints/{endpoint_id}/deliveries',
+            ...options
+        });
+    }
+    
+    /**
+     * Get a delivery with its attempts
+     */
+    public getWebhookDelivery<ThrowOnError extends boolean = true>(options: Options<GetWebhookDeliveryData, ThrowOnError>): RequestResult<GetWebhookDeliveryResponses, GetWebhookDeliveryErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetWebhookDeliveryResponses, GetWebhookDeliveryErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/webhook-endpoints/{endpoint_id}/deliveries/{delivery_id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Resend a delivery
+     *
+     * Sends a delivery that succeeded, failed or was skipped again, from its first attempt, with
+     * the same event id. A pending delivery is returned as it is.
+     *
+     */
+    public resendWebhookDelivery<ThrowOnError extends boolean = true>(options: Options<ResendWebhookDeliveryData, ThrowOnError>): RequestResult<ResendWebhookDeliveryResponses, ResendWebhookDeliveryErrors, ThrowOnError> {
+        return (options.client ?? this.client).post<ResendWebhookDeliveryResponses, ResendWebhookDeliveryErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/webhook-endpoints/{endpoint_id}/deliveries/{delivery_id}/resend',
             ...options
         });
     }
