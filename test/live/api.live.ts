@@ -8,7 +8,17 @@ import { expectMatchesSpec } from './spec.js';
 const apiKey = process.env.STATPAD_API_KEY;
 if (!apiKey) throw new Error('test:live needs STATPAD_API_KEY, a key for an account that can read at least one league');
 
-const statpad = new Statpad({ apiKey, ...(process.env.STATPAD_BASE_URL ? { baseUrl: process.env.STATPAD_BASE_URL } : {}) });
+const PACE_MS = 1100;
+let next = 0;
+const paced: typeof fetch = async (input, init) => {
+  const now = Date.now();
+  const wait = next - now;
+  next = Math.max(now, next) + PACE_MS;
+  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+  return globalThis.fetch(input, init);
+};
+
+const statpad = new Statpad({ apiKey, fetch: paced, maxRetries: 5, ...(process.env.STATPAD_BASE_URL ? { baseUrl: process.env.STATPAD_BASE_URL } : {}) });
 const finished = new Set<Game['status']>(['complete', 'closed']);
 const days = 14;
 
