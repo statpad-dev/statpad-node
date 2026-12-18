@@ -2730,6 +2730,15 @@ components:
         season_id: {type: string, format: uuid}
         week_id: {type: [string, "null"], format: uuid}
         effective_at: {type: string, format: date-time}
+        derived:
+          type: boolean
+          description: |
+            `true` when Statpad derived the chart from the team's recent games, because no published
+            chart exists for the league: in `ncaab` and `wnba` a playing rotation (unit `rotation`,
+            ranked by games started, then minutes, over the team's last 10 games), and in every soccer
+            league a likely starting XI (unit `lineup`, by formation slot, over its last 5 matches).
+            It is not a coach's depth chart or a confirmed lineup. `false` for a published depth
+            chart. Changes journaled before 2026-12-19 leave it out; they are all published charts.
         entries:
           type: array
           items: {$ref: "#/components/schemas/DepthChartEntry"}
@@ -2741,7 +2750,11 @@ components:
           type: string
           enum: [offense, defense, special_teams, lineup, rotation, bullpen]
         position: {type: string, examples: [LWR]}
-        depth: {type: integer, format: int32, minimum: 1, description: 1 is the starter.}
+        depth:
+          type: integer
+          format: int32
+          minimum: 1
+          description: 1 is the starter. In a derived chart (see `derived`) it is the player's rank at the position.
         player_id: {type: string, format: uuid}
     Injury:
       type: object
@@ -2794,6 +2807,15 @@ components:
         description: {type: string}
         effective_on: {type: string, format: date}
         announced_at: {type: string, format: date-time}
+        derived:
+          type: boolean
+          description: |
+            `true` when Statpad derived the move from the team rosters it keeps, because no announced
+            transactions are available for the league: in `epl`, `laliga`, `bundesliga`, `seriea`,
+            `ligue1`, `ligamx`, `mls` and `nwsl`, with `type` `roster_joined`, `roster_left` or
+            `roster_moved` and Statpad's own `description`. It says what the rosters show, not what a
+            club announced. `false` for an announced transaction. Changes journaled before
+            2026-12-19 leave it out; they are all announced transactions.
     # ---------------------------------------------------------------- change journal
     EntityType:
       type: string
