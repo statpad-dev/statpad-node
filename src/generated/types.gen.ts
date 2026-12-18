@@ -488,6 +488,14 @@ export type Game = {
     away_team_name?: string;
     home_score: number | null;
     away_score: number | null;
+    /**
+     * The score by period, each team's points in each period played so far, by team and then
+     * period. Left out until the feed reports a score by period for the game, and for a
+     * game whose reported line score doesn't add up to its final score. A change to it bumps
+     * the game's `version`. Changes journaled before 2026-12-19 don't carry it.
+     *
+     */
+    period_scores?: Array<PeriodScore>;
     attendance: number | null;
     /**
      * When the first play happened, from the play-by-play's own wall clock, counting only plays that carry one. Null until such a play arrives.
@@ -750,9 +758,23 @@ export type BaseballSituation = {
     on_third: string | null;
 };
 
+/**
+ * One team's points in one period: a quarter, half, period, inning, half of extra time or
+ * shootout, numbered from 1 as the live state numbers them. Once the game is final, a team's
+ * periods add up to its score, except that a soccer shoot-out's penalties aren't in the score.
+ *
+ */
 export type PeriodScore = {
     team_id: string;
     period: number;
+    /**
+     * `overtime` is every period after regulation: football's and basketball's overtimes,
+     * hockey's, soccer's two halves of extra time (periods 3 and 4) and baseball's innings
+     * after the ninth. `shootout` is a regular-season hockey game's shootout (period 5),
+     * where the winner gets the one goal the score counts, and a soccer shoot-out (period 5),
+     * where `points` are the penalties scored.
+     *
+     */
     period_type: 'regular' | 'overtime' | 'shootout';
     points: number;
 };
@@ -1340,7 +1362,10 @@ export type Seq = number;
 /**
  * `game:<game id>` carries one game: the game, its live state, game roster, play groups, plays
  * and stats. `league:<alias>` carries the league's shared data: teams, players, venues,
- * seasons and weeks, plus rosters, injuries, transactions and depth charts.
+ * seasons and weeks, plus rosters, injuries, transactions and depth charts. Its snapshot never
+ * lists transactions, and the stream only announces new ones: subscribe first, keep the
+ * `transaction` changes that arrive, then load `GET /v1/{league}/transactions?since=` and
+ * merge the two by `id`.
  *
  */
 export type StreamName = string;

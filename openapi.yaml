@@ -1978,6 +1978,14 @@ components:
         away_team_name: {type: string, description: "The away team's `name`, copied from its Team.", examples: [Bills]}
         home_score: {type: [integer, "null"], format: int32}
         away_score: {type: [integer, "null"], format: int32}
+        period_scores:
+          type: array
+          items: {$ref: "#/components/schemas/PeriodScore"}
+          description: |
+            The score by period, each team's points in each period played so far, by team and then
+            period. Left out until the feed reports a score by period for the game, and for a
+            game whose reported line score doesn't add up to its final score. A change to it bumps
+            the game's `version`. Changes journaled before 2026-12-19 don't carry it.
         attendance: {type: [integer, "null"], format: int32}
         started_at:
           type: [string, "null"]
@@ -2214,12 +2222,22 @@ components:
         on_third: {type: [string, "null"], format: uuid, description: "The runner on third base, or null when it is empty."}
     PeriodScore:
       type: object
+      description: |
+        One team's points in one period: a quarter, half, period, inning, half of extra time or
+        shootout, numbered from 1 as the live state numbers them. Once the game is final, a team's
+        periods add up to its score, except that a soccer shoot-out's penalties aren't in the score.
       required: [team_id, period, period_type, points]
       properties:
         team_id: {type: string, format: uuid}
         period: {type: integer, format: int32}
         period_type:
           type: string
+          description: |
+            `overtime` is every period after regulation: football's and basketball's overtimes,
+            hockey's, soccer's two halves of extra time (periods 3 and 4) and baseball's innings
+            after the ninth. `shootout` is a regular-season hockey game's shootout (period 5),
+            where the winner gets the one goal the score counts, and a soccer shoot-out (period 5),
+            where `points` are the penalties scored.
           enum: [regular, overtime, shootout]
         points: {type: integer, format: int32}
     GameRosterEntry:
@@ -2852,7 +2870,10 @@ components:
       description: |
         `game:<game id>` carries one game: the game, its live state, game roster, play groups, plays
         and stats. `league:<alias>` carries the league's shared data: teams, players, venues,
-        seasons and weeks, plus rosters, injuries, transactions and depth charts.
+        seasons and weeks, plus rosters, injuries, transactions and depth charts. Its snapshot never
+        lists transactions, and the stream only announces new ones: subscribe first, keep the
+        `transaction` changes that arrive, then load `GET /v1/{league}/transactions?since=` and
+        merge the two by `id`.
       pattern: "^(game:[0-9a-f-]{36}|league:[a-z][a-z0-9]*)$"
       examples: ["game:019a5c3e-7d1a-7b2e-9c40-3f1d2e8a6b10", "league:nfl"]
     ChangedEntity:
