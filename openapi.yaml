@@ -12,10 +12,11 @@ info:
   description: |
     Live and historical sports data: schedules, games with live state, play-by-play, box scores,
     players, rosters, depth charts, injuries, transactions and season leaders. The WebSocket
-    stream pushes the same entities as they change.
+    stream pushes changes to supported entities.
 
-    **Entities.** Every entity has the same JSON here and on the stream. Entities reference each
-    other by id, and a list response adds the teams or players its page references.
+    **Entities.** Entities carried on the stream have the same JSON here and on the stream.
+    Entities reference each other by id, and a list response adds the teams or players its
+    page references.
 
     **Conventions.** IDs are UUIDv7 strings. Times are RFC 3339 in UTC, and dates are
     `YYYY-MM-DD`. Every field is present, with null where the value is unknown.
@@ -2200,12 +2201,37 @@ components:
       description: |
         The live hockey context. Periods 1-3 are regulation and 4 the overtime, 5 minutes in the regular season
         and 20 in the playoffs, where every later period is another 20-minute overtime. A regular-season game
-        still tied after overtime goes to a shootout, period 5. Manpower is on each play as `strength`; there is
-        no live power-play state.
+        still tied after overtime goes to a shootout, period 5. Each play carries its team's manpower as
+        `strength`. The skater counts and goalie flags here say who is on the ice while a period is played.
       required: [home_shootout, away_shootout]
       properties:
         home_shootout: {type: [integer, "null"], format: int32, description: "Goals the home team scored in the shootout, null until one starts."}
         away_shootout: {type: [integer, "null"], format: int32, description: "Goals the away team scored in the shootout, null until one starts."}
+        home_skaters:
+          type: [integer, "null"]
+          format: int32
+          minimum: 3
+          maximum: 6
+          description: |
+            Skaters the home team has on the ice, not counting its goalie, so 6 with the goalie pulled for an
+            extra attacker. Null when unknown, between periods and until a period's opening faceoff, in a
+            shootout and after the game, and for a goalie pulled while short-handed. Changes journaled before the field existed leave it out.
+          x-omitempty: false
+        away_skaters:
+          type: [integer, "null"]
+          format: int32
+          minimum: 3
+          maximum: 6
+          description: Skaters the away team has on the ice, not counting its goalie. Null or left out as `home_skaters` is.
+          x-omitempty: false
+        home_goalie:
+          type: [boolean, "null"]
+          description: Whether the home team's goalie is on the ice, false while he is pulled. Null whenever `home_skaters` is.
+          x-omitempty: false
+        away_goalie:
+          type: [boolean, "null"]
+          description: Whether the away team's goalie is on the ice, false while he is pulled. Null whenever `away_skaters` is.
+          x-omitempty: false
     BaseballSituation:
       type: object
       description: |
