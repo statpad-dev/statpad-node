@@ -51,7 +51,7 @@ Each method returns `{ data, request, response }`, where `data` is the parsed bo
 
 | Property | Methods |
 | --- | --- |
-| `leagues` | `listLeagues` |
+| `leagues` | `listLeagues`, `getStandings` |
 | `games` | `listGames`, `getGame`, `listGameRoster`, `listWeeks` |
 | `playByPlay` | `listPlays`, `listPlayGroups` |
 | `statistics` | `getBoxScore`, `listPlayerStats`, `listLeaders` |
@@ -171,7 +171,7 @@ while (true) {
 
 ## Conditional requests
 
-Reads of a game, its plays, roster and box score, of a league's games and weeks, and of teams, players and injuries return an `ETag` header. Send it back in `If-None-Match`, and if nothing changed the API answers 304 with no body. The client doesn't throw on a 304. It returns `data` as `undefined`, so check the status before you read it:
+Reads of a game, its plays, roster and box score, of a league's games, weeks and standings, and of teams, players and injuries return an `ETag` header. Send it back in `If-None-Match`, and if nothing changed the API answers 304 with no body. The client doesn't throw on a 304. It returns `data` as `undefined`, so check the status before you read it:
 
 ```ts
 const path = { league: 'nfl', game_id: gameId };
@@ -197,7 +197,7 @@ The TypeScript type of `data` doesn't include `undefined`, so the compiler won't
 
 ## Versioning
 
-The SDK follows [semantic versioning](https://semver.org). Until 1.0, a minor release can include breaking changes, so pin a minor version, such as `~0.1.0`.
+The SDK follows [semantic versioning](https://semver.org). Until 1.0, a minor release can include breaking changes, so pin a minor version, such as `~0.2.0`.
 
 ## Support
 
