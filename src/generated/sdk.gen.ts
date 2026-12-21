@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client/index.js';
-import type { CreateWebhookEndpointData, CreateWebhookEndpointErrors, CreateWebhookEndpointResponses, DeleteWebhookEndpointData, DeleteWebhookEndpointErrors, DeleteWebhookEndpointResponses, GetBoxScoreData, GetBoxScoreErrors, GetBoxScoreResponses, GetDepthChartData, GetDepthChartErrors, GetDepthChartResponses, GetGameData, GetGameErrors, GetGameResponses, GetPlayerData, GetPlayerErrors, GetPlayerResponses, GetTeamData, GetTeamErrors, GetTeamResponses, GetTeamRosterData, GetTeamRosterErrors, GetTeamRosterResponses, GetWebhookDeliveryData, GetWebhookDeliveryErrors, GetWebhookDeliveryResponses, GetWebhookEndpointData, GetWebhookEndpointErrors, GetWebhookEndpointResponses, ListChangedEntitiesData, ListChangedEntitiesErrors, ListChangedEntitiesResponses, ListGameChangesData, ListGameChangesErrors, ListGameChangesResponses, ListGameRosterData, ListGameRosterErrors, ListGameRosterResponses, ListGamesData, ListGamesErrors, ListGamesResponses, ListInjuriesData, ListInjuriesErrors, ListInjuriesResponses, ListLeadersData, ListLeadersErrors, ListLeadersResponses, ListLeaguesData, ListLeaguesErrors, ListLeaguesResponses, ListPlayerStatsData, ListPlayerStatsErrors, ListPlayerStatsResponses, ListPlayGroupsData, ListPlayGroupsErrors, ListPlayGroupsResponses, ListPlaysData, ListPlaysErrors, ListPlaysResponses, ListTeamsData, ListTeamsErrors, ListTeamsResponses, ListTransactionsData, ListTransactionsErrors, ListTransactionsResponses, ListWebhookDeliveriesData, ListWebhookDeliveriesErrors, ListWebhookDeliveriesResponses, ListWebhookEndpointsData, ListWebhookEndpointsErrors, ListWebhookEndpointsResponses, ListWeeksData, ListWeeksErrors, ListWeeksResponses, ResendWebhookDeliveryData, ResendWebhookDeliveryErrors, ResendWebhookDeliveryResponses, RotateWebhookEndpointSecretData, RotateWebhookEndpointSecretErrors, RotateWebhookEndpointSecretResponses, SendWebhookTestEventData, SendWebhookTestEventErrors, SendWebhookTestEventResponses, UpdateWebhookEndpointData, UpdateWebhookEndpointErrors, UpdateWebhookEndpointResponses } from './types.gen.js';
+import type { CreateWebhookEndpointData, CreateWebhookEndpointErrors, CreateWebhookEndpointResponses, DeleteWebhookEndpointData, DeleteWebhookEndpointErrors, DeleteWebhookEndpointResponses, GetBoxScoreData, GetBoxScoreErrors, GetBoxScoreResponses, GetDepthChartData, GetDepthChartErrors, GetDepthChartResponses, GetGameData, GetGameErrors, GetGameResponses, GetPlayerData, GetPlayerErrors, GetPlayerResponses, GetStandingsData, GetStandingsErrors, GetStandingsResponses, GetTeamData, GetTeamErrors, GetTeamResponses, GetTeamRosterData, GetTeamRosterErrors, GetTeamRosterResponses, GetWebhookDeliveryData, GetWebhookDeliveryErrors, GetWebhookDeliveryResponses, GetWebhookEndpointData, GetWebhookEndpointErrors, GetWebhookEndpointResponses, ListChangedEntitiesData, ListChangedEntitiesErrors, ListChangedEntitiesResponses, ListGameChangesData, ListGameChangesErrors, ListGameChangesResponses, ListGameRosterData, ListGameRosterErrors, ListGameRosterResponses, ListGamesData, ListGamesErrors, ListGamesResponses, ListInjuriesData, ListInjuriesErrors, ListInjuriesResponses, ListLeadersData, ListLeadersErrors, ListLeadersResponses, ListLeaguesData, ListLeaguesErrors, ListLeaguesResponses, ListPlayerStatsData, ListPlayerStatsErrors, ListPlayerStatsResponses, ListPlayGroupsData, ListPlayGroupsErrors, ListPlayGroupsResponses, ListPlaysData, ListPlaysErrors, ListPlaysResponses, ListTeamsData, ListTeamsErrors, ListTeamsResponses, ListTransactionsData, ListTransactionsErrors, ListTransactionsResponses, ListWebhookDeliveriesData, ListWebhookDeliveriesErrors, ListWebhookDeliveriesResponses, ListWebhookEndpointsData, ListWebhookEndpointsErrors, ListWebhookEndpointsResponses, ListWeeksData, ListWeeksErrors, ListWeeksResponses, ResendWebhookDeliveryData, ResendWebhookDeliveryErrors, ResendWebhookDeliveryResponses, RotateWebhookEndpointSecretData, RotateWebhookEndpointSecretErrors, RotateWebhookEndpointSecretResponses, SendWebhookTestEventData, SendWebhookTestEventErrors, SendWebhookTestEventResponses, UpdateWebhookEndpointData, UpdateWebhookEndpointErrors, UpdateWebhookEndpointResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -288,6 +288,35 @@ export class Leagues extends HeyApiClient {
         return (options?.client ?? this.client).get<ListLeaguesResponses, ListLeaguesErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/v1/leagues',
+            ...options
+        });
+    }
+    
+    /**
+     * Get standings
+     *
+     * Get the latest regular-season standings. `year` is the year the season starts.
+     *
+     * - `nfl` and `nba` return `conferences` ordered by conference seed.
+     * - `nhl` returns `hockey_conferences` ordered by conference rank and `conferences: []`.
+     * The `eastern` conference has `atlantic` and `metropolitan`. The `western` conference
+     * has `central` and `pacific`. Conference rank does not indicate wild-card position or
+     * playoff qualification.
+     * - `epl`, `laliga`, `bundesliga` and `seriea` return a league `table` ordered by
+     * rank and `conferences: []`. Table points include any adjustments. Passing either
+     * filter, including an empty value, returns 400.
+     *
+     * For NFL, NBA and NHL, `conference` and `division` limit the result without changing team
+     * ranks or records. You can pass both when the division belongs to the conference.
+     * An invalid key or mismatched pair returns 400. See [filter keys and examples](https://statpad.dev/docs/coverage#standings).
+     * An accessible league without standings returns 404. Send the response's `ETag` in
+     * `If-None-Match` to get a 304 with no body when the view has not changed.
+     *
+     */
+    public getStandings<ThrowOnError extends boolean = true>(options: Options<GetStandingsData, ThrowOnError>): RequestResult<GetStandingsResponses, GetStandingsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetStandingsResponses, GetStandingsErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/{league}/standings',
             ...options
         });
     }
