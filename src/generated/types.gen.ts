@@ -335,6 +335,183 @@ export type Season = {
  */
 export type SeasonType = 'PRE' | 'REG' | 'PST' | 'PIT' | 'AST';
 
+/**
+ * The latest available regular-season standings for a league.
+ */
+export type Standings = {
+    league: LeagueAlias;
+    /**
+     * The year the season starts.
+     */
+    year: number;
+    /**
+     * When this version of the standings was recorded.
+     */
+    updated_at: string;
+    /**
+     * NFL and NBA conference standings. An empty array for NHL and soccer.
+     */
+    conferences: Array<StandingsConference>;
+    /**
+     * NHL conference standings. Present only for NHL.
+     */
+    hockey_conferences?: Array<HockeyStandingsConference>;
+    /**
+     * Soccer league table in rank order. Present only for soccer.
+     */
+    table?: Array<SoccerStanding>;
+};
+
+/**
+ * A conference's teams in seed order.
+ */
+export type StandingsConference = {
+    /**
+     * The slug to pass as the conference filter.
+     */
+    key: string;
+    name: string;
+    entries: Array<Standing>;
+};
+
+/**
+ * A team's overall regular-season record and conference seed.
+ */
+export type Standing = {
+    /**
+     * The team's Statpad ID.
+     */
+    team_id: string;
+    /**
+     * The team's short alias.
+     */
+    alias: string;
+    /**
+     * The team's name as returned by the teams endpoint.
+     */
+    name: string;
+    /**
+     * The team's division.
+     */
+    division: string;
+    /**
+     * The slug to pass as the division filter.
+     */
+    division_key: string;
+    /**
+     * The team's conference rank; not a guarantee of playoff qualification.
+     */
+    seed: number;
+    wins: number;
+    losses: number;
+    /**
+     * Ties in the NFL; always zero in the NBA.
+     */
+    ties: number;
+    /**
+     * Win percentage as a fraction from 0 to 1.
+     */
+    win_percent: number;
+    /**
+     * Games behind the division leader.
+     */
+    division_games_behind: number;
+};
+
+/**
+ * An NHL conference's teams in conference rank order.
+ */
+export type HockeyStandingsConference = {
+    /**
+     * The slug to pass as the conference filter.
+     */
+    key: string;
+    name: string;
+    entries: Array<HockeyStanding>;
+};
+
+/**
+ * An NHL team's regular-season record and conference rank.
+ */
+export type HockeyStanding = {
+    /**
+     * The team's Statpad ID.
+     */
+    team_id: string;
+    /**
+     * The team's short alias.
+     */
+    alias: string;
+    /**
+     * The team's name as returned by the teams endpoint.
+     */
+    name: string;
+    games_played: number;
+    wins: number;
+    /**
+     * Regulation losses.
+     */
+    losses: number;
+    points: number;
+    goals_for: number;
+    goals_against: number;
+    goal_difference: number;
+    /**
+     * The team's division.
+     */
+    division: string;
+    /**
+     * The slug to pass as the division filter.
+     */
+    division_key: string;
+    /**
+     * Conference rank. Does not indicate playoff qualification or wild-card position.
+     */
+    seed: number;
+    /**
+     * Losses in overtime or a shootout.
+     */
+    overtime_losses: number;
+    regulation_wins: number;
+    /**
+     * Wins in regulation or overtime. Excludes shootout wins.
+     */
+    regulation_overtime_wins: number;
+};
+
+/**
+ * A soccer team's regular-season record and league rank.
+ */
+export type SoccerStanding = {
+    /**
+     * The team's Statpad ID.
+     */
+    team_id: string;
+    /**
+     * The team's short alias.
+     */
+    alias: string;
+    /**
+     * The team's name as returned by the teams endpoint.
+     */
+    name: string;
+    games_played: number;
+    wins: number;
+    losses: number;
+    /**
+     * League table points, including any adjustments.
+     */
+    points: number;
+    goals_for: number;
+    goals_against: number;
+    goal_difference: number;
+    /**
+     * Position in the league table.
+     */
+    rank: number;
+    draws: number;
+};
+
 export type SeasonWeek = {
     id: string;
     season_id: string;
@@ -1740,6 +1917,84 @@ export type ListLeaguesResponses = {
 };
 
 export type ListLeaguesResponse = ListLeaguesResponses[keyof ListLeaguesResponses];
+
+export type GetStandingsData = {
+    body?: never;
+    headers?: {
+        /**
+         * An `ETag` from an earlier response. When it still matches, the response is 304 with no body.
+         */
+        'If-None-Match'?: string;
+    };
+    path: {
+        /**
+         * The league's alias.
+         */
+        league: LeagueAlias;
+    };
+    query?: {
+        /**
+         * An exact lowercase NFL, NBA or NHL conference key from the response, such as `afc` or `eastern`. Omit for soccer.
+         */
+        conference?: string;
+        /**
+         * An exact lowercase NFL, NBA or NHL division key from the response, such as `afc-east` or `atlantic`. Omit for soccer.
+         */
+        division?: string;
+    };
+    url: '/v1/{league}/standings';
+};
+
+export type GetStandingsErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such game, team, player or season in this league, or the team has no depth chart
+     * (`not_found`).
+     *
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type GetStandingsError = GetStandingsErrors[keyof GetStandingsErrors];
+
+export type GetStandingsResponses = {
+    /**
+     * The league's regular-season standings, optionally limited to one conference or division.
+     */
+    200: Standings;
+};
+
+export type GetStandingsResponse = GetStandingsResponses[keyof GetStandingsResponses];
 
 export type ListGamesData = {
     body?: never;

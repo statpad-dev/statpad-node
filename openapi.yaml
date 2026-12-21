@@ -99,6 +99,149 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/{league}/standings:
+    get:
+      operationId: getStandings
+      tags: [Leagues]
+      summary: Get standings
+      description: |
+        Get the latest regular-season standings. `year` is the year the season starts.
+
+        - `nfl` and `nba` return `conferences` ordered by conference seed.
+        - `nhl` returns `hockey_conferences` ordered by conference rank and `conferences: []`.
+          The `eastern` conference has `atlantic` and `metropolitan`. The `western` conference
+          has `central` and `pacific`. Conference rank does not indicate wild-card position or
+          playoff qualification.
+        - `epl`, `laliga`, `bundesliga` and `seriea` return a league `table` ordered by
+          rank and `conferences: []`. Table points include any adjustments. Passing either
+          filter, including an empty value, returns 400.
+
+        For NFL, NBA and NHL, `conference` and `division` limit the result without changing team
+        ranks or records. You can pass both when the division belongs to the conference.
+        An invalid key or mismatched pair returns 400. See [filter keys and examples](https://statpad.dev/docs/coverage#standings).
+        An accessible league without standings returns 404. Send the response's `ETag` in
+        `If-None-Match` to get a 304 with no body when the view has not changed.
+      parameters:
+        - {$ref: "#/components/parameters/League"}
+        - {$ref: "#/components/parameters/IfNoneMatch"}
+        - name: conference
+          in: query
+          description: An exact lowercase NFL, NBA or NHL conference key from the response, such as `afc` or `eastern`. Omit for soccer.
+          schema: {type: string}
+          example: afc
+        - name: division
+          in: query
+          description: An exact lowercase NFL, NBA or NHL division key from the response, such as `afc-east` or `atlantic`. Omit for soccer.
+          schema: {type: string}
+          example: afc-east
+      responses:
+        "200":
+          description: The league's regular-season standings, optionally limited to one conference or division.
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Standings"}
+              examples:
+                nflStandings:
+                  summary: "NFL standings (excerpt)"
+                  value:
+                    league: nfl
+                    year: 2026
+                    updated_at: "2026-12-20T18:00:00Z"
+                    conferences:
+                      - key: afc
+                        name: American Football Conference
+                        entries:
+                          - team_id: "01a1b987-644f-7459-b8e0-810b314f71da"
+                            alias: BUF
+                            name: Bills
+                            division: AFC East
+                            division_key: afc-east
+                            seed: 1
+                            wins: 10
+                            losses: 3
+                            ties: 1
+                            win_percent: 0.75
+                            division_games_behind: 0
+                nbaStandings:
+                  summary: "NBA standings (excerpt)"
+                  value:
+                    league: nba
+                    year: 2026
+                    updated_at: "2026-12-20T18:00:00Z"
+                    conferences:
+                      - key: eastern
+                        name: Eastern Conference
+                        entries:
+                          - team_id: "01a1b987-644f-7459-b8e0-810b314f71db"
+                            alias: BOS
+                            name: Celtics
+                            division: Atlantic
+                            division_key: atlantic
+                            seed: 1
+                            wins: 20
+                            losses: 6
+                            ties: 0
+                            win_percent: 0.769
+                            division_games_behind: 0
+                nhlStandings:
+                  summary: "NHL standings (excerpt)"
+                  value:
+                    league: nhl
+                    year: 2026
+                    updated_at: "2026-12-20T18:00:00Z"
+                    conferences: []
+                    hockey_conferences:
+                      - key: eastern
+                        name: Eastern Conference
+                        entries:
+                          - team_id: "01a1b987-644f-7459-b8e0-810b314f71dc"
+                            alias: BOS
+                            name: Bruins
+                            division: Atlantic
+                            division_key: atlantic
+                            seed: 1
+                            games_played: 30
+                            wins: 21
+                            losses: 5
+                            overtime_losses: 4
+                            regulation_wins: 17
+                            regulation_overtime_wins: 20
+                            points: 46
+                            goals_for: 115
+                            goals_against: 90
+                            goal_difference: 25
+                soccerTable:
+                  summary: "English Premier League table (excerpt)"
+                  value:
+                    league: epl
+                    year: 2026
+                    updated_at: "2026-12-20T18:00:00Z"
+                    conferences: []
+                    table:
+                      - team_id: "01a1b987-644f-7459-b8e0-810b314f71dd"
+                        alias: ARS
+                        name: Arsenal
+                        rank: 1
+                        games_played: 16
+                        wins: 12
+                        draws: 3
+                        losses: 1
+                        points: 39
+                        goals_for: 34
+                        goals_against: 12
+                        goal_difference: 22
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
   /v1/{league}/games:
     get:
       operationId: listGames
@@ -1826,6 +1969,100 @@ components:
       type: string
       description: Preseason, regular season, postseason, play-in tournament or all-star.
       enum: [PRE, REG, PST, PIT, AST]
+    Standings:
+      type: object
+      description: The latest available regular-season standings for a league.
+      required: [league, year, updated_at, conferences]
+      properties:
+        league: {$ref: "#/components/schemas/LeagueAlias"}
+        year: {type: integer, description: The year the season starts., examples: [2026]}
+        updated_at: {type: string, format: date-time, description: When this version of the standings was recorded.}
+        conferences:
+          type: array
+          description: NFL and NBA conference standings. An empty array for NHL and soccer.
+          items: {$ref: "#/components/schemas/StandingsConference"}
+        hockey_conferences:
+          type: array
+          description: NHL conference standings. Present only for NHL.
+          items: {$ref: "#/components/schemas/HockeyStandingsConference"}
+        table:
+          type: array
+          description: Soccer league table in rank order. Present only for soccer.
+          items: {$ref: "#/components/schemas/SoccerStanding"}
+    StandingsConference:
+      type: object
+      description: A conference's teams in seed order.
+      required: [key, name, entries]
+      properties:
+        key: {type: string, description: The slug to pass as the conference filter., examples: [afc, eastern]}
+        name: {type: string, examples: [American Football Conference, Eastern Conference]}
+        entries:
+          type: array
+          items: {$ref: "#/components/schemas/Standing"}
+    Standing:
+      type: object
+      description: A team's overall regular-season record and conference seed.
+      required: [team_id, alias, name, division, division_key, seed, wins, losses, ties, win_percent, division_games_behind]
+      properties:
+        team_id: {type: string, format: uuid, description: The team's Statpad ID.}
+        alias: {type: string, description: The team's short alias., examples: [BUF]}
+        name: {type: string, description: The team's name as returned by the teams endpoint., examples: [Bills, Celtics]}
+        division: {type: string, description: The team's division., examples: [AFC East]}
+        division_key: {type: string, description: The slug to pass as the division filter., examples: [afc-east, atlantic]}
+        seed: {type: integer, minimum: 1, description: The team's conference rank; not a guarantee of playoff qualification.}
+        wins: {type: integer, minimum: 0}
+        losses: {type: integer, minimum: 0}
+        ties: {type: integer, minimum: 0, description: Ties in the NFL; always zero in the NBA.}
+        win_percent: {type: number, format: double, minimum: 0, maximum: 1, description: Win percentage as a fraction from 0 to 1.}
+        division_games_behind: {type: number, format: double, description: Games behind the division leader.}
+    HockeyStandingsConference:
+      type: object
+      description: An NHL conference's teams in conference rank order.
+      required: [key, name, entries]
+      properties:
+        key: {type: string, description: The slug to pass as the conference filter., examples: [eastern, western]}
+        name: {type: string, examples: [Eastern Conference, Western Conference]}
+        entries:
+          type: array
+          items: {$ref: "#/components/schemas/HockeyStanding"}
+    HockeyStanding:
+      type: object
+      description: An NHL team's regular-season record and conference rank.
+      required: [team_id, alias, name, games_played, wins, losses, points, goals_for, goals_against, goal_difference, division, division_key, seed, overtime_losses, regulation_wins, regulation_overtime_wins]
+      properties:
+        team_id: {type: string, format: uuid, description: The team's Statpad ID.}
+        alias: {type: string, description: The team's short alias., examples: [BOS]}
+        name: {type: string, description: The team's name as returned by the teams endpoint., examples: [Bruins]}
+        games_played: {type: integer, minimum: 0}
+        wins: {type: integer, minimum: 0}
+        losses: {type: integer, minimum: 0, description: Regulation losses.}
+        points: {type: integer, minimum: 0}
+        goals_for: {type: integer, minimum: 0}
+        goals_against: {type: integer, minimum: 0}
+        goal_difference: {type: integer}
+        division: {type: string, description: The team's division., examples: [Atlantic]}
+        division_key: {type: string, description: The slug to pass as the division filter., examples: [atlantic]}
+        seed: {type: integer, minimum: 1, description: Conference rank. Does not indicate playoff qualification or wild-card position.}
+        overtime_losses: {type: integer, minimum: 0, description: Losses in overtime or a shootout.}
+        regulation_wins: {type: integer, minimum: 0}
+        regulation_overtime_wins: {type: integer, minimum: 0, description: Wins in regulation or overtime. Excludes shootout wins.}
+    SoccerStanding:
+      type: object
+      description: A soccer team's regular-season record and league rank.
+      required: [team_id, alias, name, games_played, wins, losses, points, goals_for, goals_against, goal_difference, rank, draws]
+      properties:
+        team_id: {type: string, format: uuid, description: The team's Statpad ID.}
+        alias: {type: string, description: The team's short alias., examples: [ARS]}
+        name: {type: string, description: The team's name as returned by the teams endpoint., examples: [Arsenal]}
+        games_played: {type: integer, minimum: 0}
+        wins: {type: integer, minimum: 0}
+        losses: {type: integer, minimum: 0}
+        points: {type: integer, description: "League table points, including any adjustments."}
+        goals_for: {type: integer, minimum: 0}
+        goals_against: {type: integer, minimum: 0}
+        goal_difference: {type: integer}
+        rank: {type: integer, minimum: 1, description: Position in the league table.}
+        draws: {type: integer, minimum: 0}
     SeasonWeek:
       type: object
       required: [id, season_id, sequence, title, starts_on, ends_on]
