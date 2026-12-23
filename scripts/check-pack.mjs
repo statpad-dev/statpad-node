@@ -9,7 +9,8 @@ const unexpected = files.filter((path) => !allowed.test(path));
 
 console.log(`${pack.filename}: ${files.length} files, ${pack.size} bytes packed`);
 for (const path of files) console.log(`  ${path}`);
-if (unexpected.length > 0 || !files.includes('dist/index.js') || !files.includes('dist/index.d.ts')) {
-  console.error(`unexpected tarball contents: ${unexpected.join(', ') || 'missing dist/index.js or dist/index.d.ts'}`);
+const missing = ['dist/index.js', 'dist/index.d.ts', 'dist/cli.js', 'dist/openapi.json'].filter((path) => !files.includes(path));
+if (unexpected.length > 0 || missing.length > 0) {
+  console.error(`unexpected tarball contents: ${unexpected.join(', ') || `missing ${missing.join(', ')}`}`);
   process.exit(1);
 }
