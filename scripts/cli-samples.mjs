@@ -1,8 +1,12 @@
 // Cuts src/cli/samples.json from the recorded responses on https://statpad.dev/samples. Each list
-// keeps only its fullest item, and nothing else is edited. Run it to refresh the examples.
-import { writeFileSync } from 'node:fs';
+// keeps only its fullest item, and nothing else is edited. Run it to refresh the examples, or pass a
+// directory that holds those files to read them from there: node scripts/cli-samples.mjs <directory>.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const site = 'https://statpad.dev/samples';
+const directory = process.argv[2];
+if (directory && !existsSync(directory)) throw new Error(`${directory}: no such directory`);
 const games = {
   football: 'nfl-bills-at-vikings',
   basketball: 'nba-lakers-at-hawks',
@@ -13,6 +17,10 @@ const games = {
 const files = { getGame: 'game', listPlays: 'plays', listPlayGroups: 'play-groups', getBoxScore: 'boxscore', listGameRoster: 'roster' };
 
 async function read(path) {
+  if (directory) {
+    const file = join(directory, path);
+    return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : undefined;
+  }
   const response = await fetch(`${site}/${path}`);
   if (response.status === 404) return undefined;
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
