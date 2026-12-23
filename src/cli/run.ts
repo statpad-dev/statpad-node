@@ -403,12 +403,16 @@ function compare(spec: Spec, operation: Operation | undefined, method: string, p
   return false;
 }
 
-/** The names of a listed item's fields, in the order the spec gives them. */
+/** The names of a listed item's fields, in the order the spec gives them, or none when it is too broken to say. */
 function fieldOrder(spec: Spec, operation: Operation | undefined, status: number): string[] {
-  const schema = operation && deref(spec.doc, reply(spec, operation, String(status))?.schema);
-  const data = isNode(schema) && isNode(schema.properties) ? deref(spec.doc, schema.properties.data) : undefined;
-  const item = isNode(data) ? deref(spec.doc, data.items) : undefined;
-  return isNode(item) && isNode(item.properties) ? Object.keys(item.properties) : [];
+  try {
+    const schema = operation && deref(spec.doc, reply(spec, operation, String(status))?.schema);
+    const data = isNode(schema) && isNode(schema.properties) ? deref(spec.doc, schema.properties.data) : undefined;
+    const item = isNode(data) ? deref(spec.doc, data.items) : undefined;
+    return isNode(item) && isNode(item.properties) ? Object.keys(item.properties) : [];
+  } catch {
+    return [];
+  }
 }
 
 const ID = 'id';
@@ -445,7 +449,10 @@ function readable(body: Json, columns: number, order: string[]): string {
   let room = columns;
   for (const { key, width } of [...useful].sort((a, b) => rank(a.key) - rank(b.key))) {
     const fits = width <= room ? width : width > PROSE && room >= 20 ? room : undefined;
-    if (fits === undefined && widths.size > 0) continue;
+    if (fits === undefined && widths.size > 0) {
+      if (key === ID) break;
+      continue;
+    }
     widths.set(key, fits ?? width);
     room -= (fits ?? width) + 2;
   }
@@ -462,7 +469,7 @@ function readable(body: Json, columns: number, order: string[]): string {
   const same = all.filter((column) => !useful.includes(column) && !isBookkeeping(column.key));
   const left = all.filter(({ key }) => !widths.has(key) && !same.some((column) => column.key === key));
   const notes = [
-    same.length > 0 ? `Same in every row: ${same.map(({ key, cells }) => `${key} ${cells[0]}`).join(', ')}` : '',
+    same.length > 0 ? `Same in every row: ${same.map(({ key, cells }) => `${key} ${cells[0]!.length > PROSE ? `${cells[0]!.slice(0, PROSE)}…` : cells[0]}`).join(', ')}` : '',
     left.length > 0 ? `Not shown: ${left.map(({ key }) => key).join(', ')}. Pass --json for everything.` : '',
     isNode(body) && typeof body.next_cursor === 'string' ? `Next page: --cursor ${body.next_cursor}` : '',
   ].filter(Boolean);

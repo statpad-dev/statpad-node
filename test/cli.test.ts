@@ -182,6 +182,20 @@ describe('calling an endpoint', () => {
     expect(lines[2]).toHaveLength(60);
   });
 
+  it('leaves out bookkeeping when the id already did not fit', async () => {
+    const teams = [1, 2].map((n) => ({ id: `01a1b987-644f-7459-b8e0-810b314f71d${n}`, market: `Jacksonville ${n}`, name: `Jaguars ${n}`, version: n }));
+    const lines = await table(['nfl', 'teams'], teams, 50);
+    expect(lines[0]).toBe('market          name');
+    expect(lines).toContain('Not shown: id, version. Pass --json for everything.');
+  });
+
+  it('prints the table when the spec is too broken to order it', async () => {
+    const broken = draftSpec.replace('items: {$ref: "./shared.yaml#/components/schemas/Gadget"}', 'items: {$ref: "#/components/schemas/Missing"}').replaceAll('./shared.yaml#/components/schemas/Gadget', '#/components/schemas/GadgetList');
+    const { code, stdout, stderr } = await cli(['get', 'v1/nfl/gadgets', '--spec', 'https://specs.test/x'], { responses: [new Response(broken), json(200, { data: [{ size: 'big' }] })], columns: 80 });
+    expect({ code, stdout }).toEqual({ code: 0, stdout: 'size\nbig\n' });
+    expect(stderr).toContain('the spec is broken');
+  });
+
   it('calls a value the same only when all of it is', async () => {
     const note = 'x'.repeat(60);
     const lines = await table(['nfl', 'games'], [{ note: `${note} ONE` }, { note: `${note} TWO` }], 80);
