@@ -143,6 +143,16 @@ describe('Statpad', () => {
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
+  it.each(['POST', 'PUT', 'PATCH', 'DELETE'] as const)('never retries a %s, whatever failed and whatever maxRetries is', async (method) => {
+    for (const failure of [json(503, problem(503, 'unavailable')), json(500, problem(500, 'internal')), json(429, problem(429, 'rate_limited')), new TypeError('fetch failed')]) {
+      const fetch = mockFetch(failure, json(200, {}));
+      const statpad = new Statpad({ apiKey: 'sk_test', fetch, maxRetries: 5 });
+
+      await expect(statpad.client.request({ method, url: '/v1/webhook-endpoints' })).rejects.toBeInstanceOf(Error);
+      expect(fetch).toHaveBeenCalledTimes(1);
+    }
+  });
+
   it('does not retry other errors', async () => {
     const fetch = mockFetch(json(404, problem(404, 'not_found')), json(200, leagues));
     const statpad = new Statpad({ apiKey: 'sk_test', fetch });

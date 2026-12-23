@@ -25,8 +25,8 @@ export interface StatpadOptions {
   /** @default globalThis.fetch */
   fetch?: typeof fetch;
   /**
-   * Retries after a 429 `rate_limited`, a 500, a 503 or a network error. A 429
-   * `quota_exhausted` is never retried.
+   * Retries of a GET or HEAD after a 429 `rate_limited`, a 500, a 503 or a network error. A 429
+   * `quota_exhausted` is never retried, and neither is a POST, PUT, PATCH or DELETE.
    *
    * @default 2
    */
@@ -187,16 +187,18 @@ function bound<T extends object>(group: T): T {
 function retrying(fetchImpl: typeof fetch, maxRetries: number): typeof fetch {
   return async (input, init) => {
     const request = input instanceof Request && init === undefined ? input : new Request(input, init);
+    // A write that failed may still have happened, so sending it again could do it twice.
+    const retries = request.method === 'GET' || request.method === 'HEAD' ? maxRetries : 0;
     for (let attempt = 0; ; attempt++) {
       let response: Response;
       try {
         response = await fetchImpl(request.clone(), { signal: request.signal });
       } catch (error) {
-        if (attempt >= maxRetries || request.signal.aborted) throw error;
+        if (attempt >= retries || request.signal.aborted) throw error;
         await sleep(backoffMs(attempt), request.signal);
         continue;
       }
-      if (attempt >= maxRetries || !(await isRetryable(response))) return response;
+      if (attempt >= retries || !(await isRetryable(response))) return response;
       await response.body?.cancel();
       const retryAfter = retryAfterSeconds(response);
       await sleep(retryAfter === undefined ? backoffMs(attempt) : retryAfter * 1000, request.signal);

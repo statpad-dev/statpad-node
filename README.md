@@ -63,7 +63,7 @@ With `@statpad/sdk` installed in your project, `npx statpad` runs the same comma
 | `statpad list` | Lists the endpoints. |
 | `statpad get v1/nfl/games` | Calls any path, including one the spec doesn't describe. `post`, `put`, `patch` and `delete` work the same way, with a body in `--data`. |
 
-The response goes to stdout. It is unchanged when you pipe it, and laid out to read in a terminal; `--json` and `--pretty` choose one. Notes go to stderr. A failed command prints problem JSON, from the API or, with the `code` `usage` or `request_failed`, from the command itself. The command compares every response with the API's OpenAPI spec and says where they differ.
+The response goes to stdout. It is unchanged when you pipe it, and laid out to read in a terminal; `--json` and `--pretty` choose one. Notes go to stderr. A failed command prints problem JSON, from the API or, with the `code` `usage`, `request_failed` or `internal`, from the command itself. The command compares every response with the API's OpenAPI spec and says where they differ.
 
 | Exit code | Meaning |
 | --- | --- |
@@ -159,14 +159,14 @@ These are the codes most applications handle:
 | `forbidden` | 403 | The key works, but your plan doesn't include this league or feature. An unknown league alias also returns `forbidden`. |
 | `not_found` | 404 | The game, team or player doesn't exist in that league. |
 | `resync_required` | 410 | The changes feed no longer holds the position you asked for. Read the game again, as shown in [Following a live game](#following-a-live-game). |
-| `rate_limited` | 429 | You sent requests faster than your plan allows. The client retries these and throws only when its retries run out. |
+| `rate_limited` | 429 | You sent requests faster than your plan allows. The client retries a GET and throws only when its retries run out. |
 | `quota_exhausted` | 429 | Your account used this billing period's request allowance. `resetsAt` says when the next period starts. |
 
 The [errors page](https://statpad.dev/docs/errors) lists every code. Include `requestId` when you report a problem to Statpad.
 
 ## Retries and timeouts
 
-The client retries `rate_limited`, `internal` and `unavailable` responses, plus network errors, up to two times. It waits the number of seconds in the `Retry-After` header when the response has one, and otherwise backs off exponentially with random jitter. It never retries `quota_exhausted`, because the allowance comes back only when the billing period renews. Every Statpad endpoint is a read, so a retry never repeats a write.
+The client retries a GET or HEAD after a `rate_limited`, `internal` or `unavailable` response or a network error, up to two times. It waits the number of seconds in the `Retry-After` header when the response has one, and otherwise backs off exponentially with random jitter. It never retries `quota_exhausted`, because the allowance comes back only when the billing period renews. It never retries a POST, PUT, PATCH or DELETE, such as one sent through `statpad.client`, because a write that failed may still have happened.
 
 Set `maxRetries` to change the limit, or to `0` to turn retries off. The client sets no timeout of its own. To bound a request, pass an `AbortSignal`:
 
@@ -230,7 +230,7 @@ The TypeScript type of `data` doesn't include `undefined`, so the compiler won't
 | `apiKey` | Required | Your Statpad API key. The client sends it as `Authorization: Bearer <key>`. |
 | `baseUrl` | `https://api.statpad.dev` | The API's address. |
 | `fetch` | `globalThis.fetch` | The `fetch` function the client calls, for proxies, logging or tests. |
-| `maxRetries` | `2` | How many times to retry a failed request. |
+| `maxRetries` | `2` | How many times to retry a failed GET or HEAD. |
 
 `statpad.client` is the underlying HTTP client, if you need to add request or response interceptors.
 
