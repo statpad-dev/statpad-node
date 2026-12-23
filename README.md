@@ -80,7 +80,7 @@ The spec in the package describes the endpoints open to every account. To use on
 statpad --spec ./openapi.yaml describe nfl games
 ```
 
-`list`, `describe` and the commands then come from that document. A note on stderr names it, and `describe` and `list` report it in their `spec` field. What the document marks `x-unreleased: true` stays out until you add `--preview`. Your key still needs access to the endpoint. `--base-url` or `STATPAD_BASE_URL` sends requests to another server.
+`list`, `describe` and the commands then come from that document. A note on stderr names it, and `describe` and `list` report it in their `spec` field. `list` and `describe` leave out what the document marks `x-unreleased: true` until you add `--preview`. Calling such an endpoint needs no flag, but works only with a key that has access to it. `--base-url` or `STATPAD_BASE_URL` sends requests to another server.
 
 Run `statpad --help` for every option.
 

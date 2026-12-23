@@ -250,7 +250,7 @@ describe('raw calls', () => {
     const { requests } = await cli(['get', 'C:/Program Files/Git/v1/leagues'], { responses: [json(200, leagues)] });
     expect(requests[0]!.url).toBe('https://api.statpad.dev/v1/leagues');
 
-    for (const path of ['https://other.test/v1/leagues', '//other.test/v1/leagues', '\\\\other.test\\v1']) {
+    for (const path of ['https://other.test/v1/leagues', '//other.test/v1/leagues', '\\\\other.test\\v1', '/v1/../admin', 'v1/%2e%2e/admin']) {
       expect(await cli(['get', path])).toMatchObject({ code: 2, requests: [] });
     }
   });
@@ -289,11 +289,65 @@ describe('--spec and --preview', () => {
     expect(JSON.parse(listed.stdout).endpoints.map((endpoint: { operation: string }) => endpoint.operation)).toEqual(['listWidgets']);
     expect(listed.stderr).toContain('left out 2 unreleased endpoints');
 
-    expect(await cli(['nfl', 'gadgets', '--spec', draft])).toMatchObject({ code: 2, requests: [], stderr: expect.stringContaining('is unreleased. Pass --preview') });
+    expect(await cli(['describe', 'nfl', 'gadgets', '--spec', draft])).toMatchObject({ code: 2, stderr: expect.stringContaining('is unreleased. Pass --preview') });
 
     const described = await cli(['describe', 'widgets', '--spec', draft]);
     expect(JSON.parse(described.stdout).hidden_unreleased).toEqual(['Gadget.secret_sauce']);
     expect(described.stdout).not.toContain('"secret_sauce"');
+  });
+
+  it('calls an unreleased endpoint without --preview, and says it is unreleased', async () => {
+    const { code, stderr, requests } = await cli(['nfl', 'gadgets', '--spec', draft], { responses: [json(200, { data: [] })] });
+    expect(code).toBe(0);
+    expect(requests).toHaveLength(1);
+    expect(stderr).toContain('GET /v1/{league}/gadgets is unreleased, so only a key with its preview can use it');
+  });
+
+  it('hides unreleased parameters, schemas behind references, and their values in examples', async () => {
+    const spec = `
+openapi: 3.1.0
+paths:
+  /v1/widgets:
+    get:
+      operationId: listWidgets
+      parameters:
+        - {name: quiet_flag, in: query, x-unreleased: true, schema: {type: string}}
+        - {name: kind, in: query, schema: {type: string}}
+      responses:
+        "200":
+          content:
+            application/json:
+              schema: {type: object, properties: {data: {type: array, items: {$ref: "#/components/schemas/Widget"}}}}
+              example: {data: [{id: 1, quiet_field: 2, quiet_ref: {deep: 3}}]}
+components:
+  schemas:
+    Widget:
+      type: object
+      properties:
+        id: {type: integer}
+        quiet_field: {type: integer, x-unreleased: true}
+        quiet_ref: {oneOf: [{$ref: "#/components/schemas/Quiet"}, {type: "null"}]}
+        next: {$ref: "#/components/schemas/Widget"}
+    Quiet: {type: object, x-unreleased: true, properties: {deep: {type: integer}}}
+`;
+    const argv = ['describe', 'widgets', '--spec', 'https://specs.test/x'];
+    const hidden = JSON.parse((await cli(argv, { responses: [new Response(spec)] })).stdout);
+    expect(hidden.hidden_unreleased.sort()).toEqual(['Widget.quiet_field', 'Widget.quiet_ref', 'quiet_flag']);
+    expect(hidden.response.example).toEqual({ data: [{ id: 1 }] });
+    expect(JSON.stringify({ ...hidden, hidden_unreleased: [] })).not.toMatch(/quiet|deep/i);
+
+    const shown = JSON.parse((await cli([...argv, '--preview'], { responses: [new Response(spec)] })).stdout);
+    expect(shown.hidden_unreleased).toEqual([]);
+    expect(shown.response.example.data[0].quiet_ref).toEqual({ deep: 3 });
+  });
+
+  it('keeps stdout to the response when the spec is too broken to check it', async () => {
+    const broken = draftSpec.replaceAll('./shared.yaml#/components/schemas/Gadget', '#/components/schemas/Missing');
+    const argv = ['get', 'v1/widgets', '--spec', 'https://specs.test/x'];
+    const { code, stdout, stderr } = await cli(argv, { responses: [new Response(broken), json(200, '{"id":1}')] });
+    expect({ code, stdout }).toEqual({ code: 0, stdout: '{"id":1}' });
+    expect(stderr).toContain("couldn't be checked, because the spec is broken");
+    expect((await cli([...argv, '--strict'], { responses: [new Response(broken), json(200, '{"id":1}')] })).code).toBe(3);
   });
 
   it('explains a 404 from an unreleased endpoint', async () => {

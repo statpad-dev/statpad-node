@@ -1,3 +1,4 @@
+import { UsageError } from './args.js';
 import { example, isNode, isTemplate, type Json, list, lookup, type Node, type Operation, reply, type Spec } from './spec.js';
 
 import samples from './samples.json' with { type: 'json' };
@@ -73,7 +74,7 @@ export function describe(spec: Spec, operation: Operation, preview: boolean, lea
     description: text(operation.node.description),
     unreleased: operation.unreleased,
     spec: specInfo(spec),
-    parameters: operation.parameters.map((parameter) => ({
+    parameters: operation.parameters.filter((parameter) => schemas.shows(parameter)).map((parameter) => ({
       name: parameter.name,
       in: parameter.in,
       flag: parameter.in === 'path' ? null : flagFor(parameter.name),
@@ -83,14 +84,14 @@ export function describe(spec: Spec, operation: Operation, preview: boolean, lea
       example: parameter.example ?? null,
     })),
     request: isNode(request) && isNode(media)
-      ? { required: request.required === true, schema: schemas.take(media.schema ?? {}), example: example(spec.doc, media) ?? null }
+      ? { required: request.required === true, schema: schemas.take(media.schema ?? {}), example: schemas.scrub(example(spec.doc, media) ?? null, media.schema ?? {}) }
       : null,
     response: ok && success
       ? {
           status: Number(success),
           description: text(ok.description),
           schema: ok.schema === undefined ? null : schemas.take(ok.schema),
-          example: sample?.value ?? ok.example ?? null,
+          example: sample?.value ?? schemas.scrub(ok.example ?? null, ok.schema ?? {}),
           example_source: sample ? `${sample.source}, with one item kept in each list` : ok.example === undefined ? null : 'spec',
         }
       : null,
@@ -115,7 +116,8 @@ class Schemas {
     if (Array.isArray(value)) return value.map((item) => this.take(item, within));
     if (!isNode(value)) return value;
     const out: Node = {};
-    for (const [key, child] of Object.entries(value)) {
+    for (const [key, all] of Object.entries(value)) {
+      const child = ['oneOf', 'anyOf', 'allOf'].includes(key) ? list(all).filter((option) => !this.#hides(option)) : all;
       if (key === '$ref' && typeof child === 'string') out.$ref = `#/$defs/${this.#define(child)}`;
       else if (key === 'properties' && isNode(child)) out.properties = this.#properties(child, within);
       else if (key === 'example' || key === 'examples' || key === 'enum' || key === 'const' || key === 'default') out[key] = child;
@@ -124,11 +126,49 @@ class Schemas {
     return out;
   }
 
+  shows(parameter: Operation['parameters'][number]): boolean {
+    if (this.preview || (!parameter.unreleased && !this.#hides(parameter.schema))) return true;
+    this.hidden.push(parameter.name);
+    return false;
+  }
+
+  /** Whether the schema is unreleased, or is only a way to reach one that is. */
+  #hides(schema: Json | undefined, seen: string[] = []): boolean {
+    if (this.preview || !isNode(schema)) return false;
+    if (schema['x-unreleased'] === true) return true;
+    if (typeof schema.$ref === 'string') return !seen.includes(schema.$ref) && this.#hides(this.#target(schema.$ref), [...seen, schema.$ref]);
+    if (schema.items !== undefined) return this.#hides(schema.items, seen);
+    const options = [...list(schema.oneOf), ...list(schema.anyOf)].filter((option) => !isNode(option) || option.type !== 'null');
+    return options.length > 0 && options.every((option) => this.#hides(option, seen));
+  }
+
+  #target(ref: string): Json {
+    const target = lookup(this.doc, ref);
+    if (target === undefined) throw new UsageError(`the spec's reference ${ref} leads nowhere`);
+    return target;
+  }
+
+  /** Copies an example without the fields that `schema` hides. */
+  scrub(value: Json, schema: Json): Json {
+    if (this.preview || !isNode(schema)) return value;
+    if (typeof schema.$ref === 'string') return this.scrub(value, this.#target(schema.$ref));
+    let out = value;
+    for (const part of [...list(schema.allOf), ...list(schema.oneOf), ...list(schema.anyOf)]) out = this.scrub(out, part);
+    if (Array.isArray(out)) return out.map((item) => this.scrub(item, schema.items ?? {}));
+    if (!isNode(out)) return out;
+    const properties = isNode(schema.properties) ? schema.properties : {};
+    return Object.fromEntries(
+      Object.entries(out)
+        .filter(([key]) => !this.#hides(properties[key]))
+        .map(([key, child]) => [key, this.scrub(child, properties[key] ?? schema.additionalProperties ?? {})]),
+    );
+  }
+
   #properties(properties: Node, within: string): Node {
     const out: Node = {};
     for (const [name, property] of Object.entries(properties)) {
       const field = within ? `${within}.${name}` : name;
-      if (!this.preview && isNode(property) && property['x-unreleased'] === true) this.hidden.push(field);
+      if (this.#hides(property)) this.hidden.push(field);
       else out[name] = this.take(property, field);
     }
     return out;
@@ -142,7 +182,7 @@ class Schemas {
     for (let n = 2; Object.hasOwn(this.defs, name); n++) name = `${base}${n}`;
     this.#names.set(ref, name);
     this.defs[name] = {};
-    this.defs[name] = this.take(lookup(this.doc, ref) ?? {}, name);
+    this.defs[name] = this.take(this.#target(ref), name);
     return name;
   }
 }

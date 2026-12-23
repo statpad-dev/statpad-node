@@ -15,6 +15,7 @@ export interface Parameter {
   name: string;
   in: string;
   required: boolean;
+  unreleased: boolean;
   description: string | undefined;
   schema: Json;
   example: Json | undefined;
@@ -133,6 +134,7 @@ export function parseSpec(doc: Node, source?: string): Spec {
           name: String(parameter.name),
           in: String(parameter.in),
           required: parameter.required === true,
+          unreleased: parameter['x-unreleased'] === true,
           description: text(parameter.description),
           schema: parameter.schema ?? {},
           example: parameter.example,

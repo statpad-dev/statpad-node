@@ -6,6 +6,7 @@ export interface Args {
   spec: string | undefined;
   baseUrl: string | undefined;
   key: string | undefined;
+  timeout: string | undefined;
   method: string | undefined;
   data: string | undefined;
   /** `-q name=value` pairs. */
@@ -37,6 +38,7 @@ const options = {
   '--spec': 'spec',
   '--base-url': 'baseUrl',
   '--key': 'key',
+  '--timeout': 'timeout',
   '--method': 'method',
   '-X': 'method',
   '--data': 'data',
@@ -49,6 +51,7 @@ export function parseArgs(argv: string[]): Args {
     spec: undefined,
     baseUrl: undefined,
     key: undefined,
+    timeout: undefined,
     method: undefined,
     data: undefined,
     query: [],

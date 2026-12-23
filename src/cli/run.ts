@@ -45,9 +45,10 @@ Name an endpoint to describe by its words (nfl games), its operation (listGames)
 
 Options
   --spec <file|url>    Use another OpenAPI document instead of the bundled one (or set STATPAD_SPEC)
-  --preview            Include what the spec marks x-unreleased
+  --preview            List and describe what the spec marks x-unreleased
   --key <key>          Use this key instead of STATPAD_API_KEY. Other users of the machine may see it
   --base-url <url>     Call another server (or set STATPAD_BASE_URL)
+  --timeout <seconds>  Give up after this long, retries included (30 by default)
   -X, --method <name>  The method, for a path that has several
   -d, --data <json>    A request body: JSON, @file, or @- for stdin
   -q name=value        Add a query parameter, whether or not the spec has it
@@ -85,6 +86,7 @@ export async function run(argv: string[], io: Io): Promise<number> {
       io.stdout(`${HELP}\n`);
       return 0;
     }
+    if (args.json && args.pretty) throw new UsageError('pass --json or --pretty, not both');
     const pretty = args.pretty || (!args.json && io.columns !== undefined);
     const source = args.spec ?? (io.env.STATPAD_SPEC || undefined);
     const spec = source === undefined ? parseSpec(await io.bundled()) : await loadSpec(source, io.fetch);
@@ -115,10 +117,14 @@ export async function run(argv: string[], io: Io): Promise<number> {
       return 2;
     }
     const cause = (error as Error).cause;
-    fail('request_failed', 'No response', `${(error as Error).message}${cause instanceof Error ? `: ${cause.message || (cause as NodeJS.ErrnoException).code}` : ''}`);
+    const [code, title] = error instanceof NoResponse ? ['request_failed', 'No response'] : ['internal', 'The command failed'];
+    fail(code!, title!, `${(error as Error).message}${cause instanceof Error ? `: ${cause.message || (cause as NodeJS.ErrnoException).code}` : ''}`);
     return 1;
   }
 }
+
+/** The request got no response: its message and cause are the ones `fetch` gave. */
+class NoResponse extends Error {}
 
 const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
 
@@ -196,6 +202,8 @@ function unknown(spec: Spec, asked: string, preview: boolean): UsageError {
   );
 }
 
+const hasDots = (segments: string[]) => segments.some((segment) => /^(\.|%2e){1,2}$/i.test(segment));
+
 /**
  * The path to call, from what the shell passed. Git Bash on Windows rewrites an argument such as
  * `/v1/leagues` to `C:/Program Files/Git/v1/leagues`, so that is undone.
@@ -205,6 +213,7 @@ function normalizePath(given: string): string {
   if (/^[a-z][a-z\d+.-]*:/i.test(path) || path.startsWith('//') || path.includes('\\')) {
     throw new UsageError(`"${given}" isn't a path on the API. Pass one such as v1/leagues, and use --base-url to call another server`);
   }
+  if (hasDots(path.split('?')[0]!.split('/'))) throw new UsageError(`"${given}" has a . or .. in its path`);
   return path.startsWith('/') ? path : `/${path}`;
 }
 
@@ -223,10 +232,11 @@ async function call(spec: Spec, args: Args, raw: boolean, pretty: boolean, io: I
     path = normalizePath(given);
     operation = matchPath(spec.operations, path.split('?')[0]!).find((candidate) => candidate.method === method);
   } else {
+    if (hasDots(args.words)) throw new UsageError('. and .. are not part of an endpoint');
     path = pathOf(args.words.map(encodeURIComponent));
     const candidates = matchPath(spec.operations, path);
     if (candidates.length === 0) throw unknown(spec, args.words.join(' '), args.preview);
-    operation = choose(candidates, args.method, args.preview);
+    operation = choose(candidates, args.method, true);
     method = operation.method;
     if (method !== 'GET' && !args.method) throw new UsageError(`${operation.path} is a ${method}. Pass -X ${method} to send it`);
   }
@@ -248,9 +258,12 @@ async function call(spec: Spec, args: Args, raw: boolean, pretty: boolean, io: I
     if (missing) throw new UsageError(`${command(operation)} needs ${flagFor(missing.name)}`);
   }
 
+  if (operation?.unreleased) note(`${method} ${operation.path} is unreleased, so only a key with its preview can use it`);
   const apiKey = args.key ?? io.env.STATPAD_API_KEY;
   if (!apiKey) throw new UsageError('set STATPAD_API_KEY to a key from https://app.statpad.dev, or pass --key');
-  const { response, text } = await send({ apiKey, baseUrl: args.baseUrl ?? (io.env.STATPAD_BASE_URL || DEFAULT_BASE_URL), method, path, query, headers, body, fetch: io.fetch });
+  const seconds = Number(args.timeout ?? 30);
+  if (!(seconds > 0 && seconds <= 86_400)) throw new UsageError('--timeout needs a number of seconds');
+  const { response, text } = await send({ seconds, apiKey, baseUrl: args.baseUrl ?? (io.env.STATPAD_BASE_URL || DEFAULT_BASE_URL), method, path, query, headers, body, fetch: io.fetch });
 
   if (args.include) {
     io.stderr(`HTTP ${response.status}\n${[...response.headers].map(([name, value]) => `${name}: ${value}\n`).join('')}\n`);
@@ -269,7 +282,7 @@ async function call(spec: Spec, args: Args, raw: boolean, pretty: boolean, io: I
   if (!response.ok && response.status !== 304) {
     const problem = isNode(parsed) ? parsed : {};
     note(`${method} ${path.split('?')[0]} failed with ${response.status}${typeof problem.code === 'string' ? ` ${problem.code}` : ''}`);
-    if (response.status === 404 && operation?.unreleased) note("the endpoint is unreleased, and a key without the preview gets the same 404 as for an unknown path");
+    if (response.status === 404 && operation?.unreleased) note('a key without the preview gets the same 404 as for an unknown path');
     return 1;
   }
   return args.strict && !matched ? 3 : 0;
@@ -312,6 +325,7 @@ async function readData(data: string, io: Io): Promise<string> {
 }
 
 interface Request {
+  seconds: number;
   apiKey: string;
   baseUrl: string;
   method: string;
@@ -323,7 +337,7 @@ interface Request {
 }
 
 /** Sends through the SDK's client and returns the last response with its body untouched. */
-async function send({ apiKey, baseUrl, method, path, query, headers, body, fetch: fetchImpl }: Request): Promise<{ response: Response; text: string }> {
+async function send({ seconds, apiKey, baseUrl, method, path, query, headers, body, fetch: fetchImpl }: Request): Promise<{ response: Response; text: string }> {
   let last: { response: Response; text: string } | undefined;
   const statpad = new Statpad({
     apiKey,
@@ -344,16 +358,26 @@ async function send({ apiKey, baseUrl, method, path, query, headers, body, fetch
       query: Object.keys(query).length > 0 ? query : undefined,
       headers: { 'User-Agent': `${USER_AGENT} (cli)`, ...headers, ...(body === undefined ? {} : { 'Content-Type': 'application/json' }) },
       ...(body === undefined ? {} : { body, bodySerializer: null }),
+      signal: AbortSignal.timeout(seconds * 1000),
       security: [{ scheme: 'bearer', type: 'http' }],
     });
   } catch (error) {
-    if (!last) throw error;
+    if (!last) throw new NoResponse((error as Error).message, { cause: (error as Error).cause });
   }
   return last!;
 }
 
 /** Says how the response compares with the spec, and returns whether it was checked and matched. */
-function check(spec: Spec, operation: Operation | undefined, method: string, path: string, response: Response, text: string, parsed: Json | undefined, note: (message: string) => void): boolean {
+function check(...args: Parameters<typeof compare>): boolean {
+  try {
+    return compare(...args);
+  } catch (error) {
+    args[7](`the response couldn't be checked, because the spec is broken: ${(error as Error).message}`);
+    return false;
+  }
+}
+
+function compare(spec: Spec, operation: Operation | undefined, method: string, path: string, response: Response, text: string, parsed: Json | undefined, note: (message: string) => void): boolean {
   const label = spec.source === undefined ? 'the bundled spec' : 'the spec';
   if (!operation) {
     note(`${label} doesn't describe ${method} ${path.split('?')[0]}, so the response wasn't checked`);
