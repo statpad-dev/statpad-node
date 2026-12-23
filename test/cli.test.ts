@@ -143,6 +143,26 @@ describe('calling an endpoint', () => {
     expect(Math.max(...stdout.split('\n').slice(0, 2).map((line) => line.length))).toBeLessThanOrEqual(60);
   });
 
+  it('keeps a game list useful in a narrow terminal', async () => {
+    const game = (id: string, away: string, home: string, away_score: number) => ({
+      away_score, away_team_alias: away, away_team_id: `team-${away}-0000-0000-000000000000`, coverage: 'full',
+      home_team_alias: home, id, updated_at: `2026-12-23T00:00:0${away_score}Z`,
+    });
+    const body = { data: [game('g1', 'JAX', 'BAL', 3), game('g2', 'BUF', 'MIN', 7)], next_cursor: 'c2' };
+    const { stdout } = await cli(['nfl', 'games'], { responses: [json(200, body)], columns: 60 });
+
+    expect(stdout.split('\n')).toEqual([
+      'id  away_score  away_team_alias  home_team_alias',
+      'g1  3           JAX              BAL',
+      'g2  7           BUF              MIN',
+      '',
+      'Same in every row: coverage full',
+      'Not shown: away_team_id, updated_at. Pass --json for everything.',
+      'Next page: --cursor c2',
+      '',
+    ]);
+  });
+
   it('prints an API error and exits 1', async () => {
     const problem = { type: 'about:blank', title: 'Forbidden', status: 403, code: 'forbidden', detail: 'no', request_id: 'r' };
     const { code, stdout, stderr } = await cli(['nfl', 'teams'], { responses: [json(403, problem)] });

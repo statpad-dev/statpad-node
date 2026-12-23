@@ -402,24 +402,35 @@ function compare(spec: Spec, operation: Operation | undefined, method: string, p
   return false;
 }
 
-/** A list response as a table that fits the terminal, and anything else as indented JSON. */
+/**
+ * A list response as a table that fits the terminal: the id, then as many of the narrowest columns
+ * as there is room for, with other ids and bookkeeping last. Columns that never vary go below it.
+ * Anything else is indented JSON.
+ */
 function readable(body: Json, columns: number): string {
   const rows = isNode(body) && Array.isArray(body.data) ? body.data : undefined;
   if (!rows || rows.length === 0 || !rows.every(isNode)) return JSON.stringify(body, null, 2);
   const cell = (value: Json | undefined) => (value === null || value === undefined ? '' : String(value).replace(/\s+/g, ' '));
   const keys = [...new Set(rows.flatMap((row) => Object.keys(row)))].filter((key) => rows.every((row) => typeof row[key] !== 'object' || row[key] === null) && rows.some((row) => cell(row[key]) !== ''));
-  const lines = ['', ...rows.map(() => '')];
-  const left: string[] = [];
-  for (const key of keys) {
+  const columnsOf = keys.map((key) => {
     const cells = [key, ...rows.map((row) => cell(row[key]).slice(0, 60))];
-    const width = Math.max(...cells.map((value) => value.length));
-    if (lines[0]!.length + width > columns && lines[0] !== '') {
-      left.push(key);
-      continue;
-    }
-    cells.forEach((value, i) => (lines[i] += `${value.padEnd(width)}  `));
+    return { key, cells, width: Math.max(...cells.map((value) => value.length)) };
+  });
+  const same = columnsOf.filter(({ key, cells }) => rows.length > 1 && key !== 'id' && new Set(cells.slice(1)).size === 1);
+  const useful = columnsOf.filter((column) => !same.includes(column));
+  const rank = (key: string) => (key === 'id' ? 0 : key === 'version' || key === 'updated_at' ? 3 : key.endsWith('_id') ? 2 : 1);
+  const shown = new Set<string>();
+  let used = 0;
+  for (const { key, width } of [...useful].sort((a, b) => rank(a.key) - rank(b.key) || a.width - b.width)) {
+    if (shown.size > 0 && used + width > columns) continue;
+    shown.add(key);
+    used += width + 2;
   }
+  const table = useful.filter(({ key }) => shown.has(key)).sort((a, b) => Number(b.key === 'id') - Number(a.key === 'id'));
+  const lines = ['', ...rows].map((_, i) => table.map(({ cells, width }) => cells[i]!.padEnd(width)).join('  '));
+  const left = useful.filter(({ key }) => !shown.has(key)).map(({ key }) => key);
   const notes = [
+    same.length > 0 ? `Same in every row: ${same.map(({ key, cells }) => `${key} ${cells[1]}`).join(', ')}` : '',
     left.length > 0 ? `Not shown: ${left.join(', ')}. Pass --json for everything.` : '',
     isNode(body) && typeof body.next_cursor === 'string' ? `Next page: --cursor ${body.next_cursor}` : '',
   ].filter(Boolean);
