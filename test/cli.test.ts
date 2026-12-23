@@ -289,7 +289,7 @@ describe('--spec and --preview', () => {
     expect(JSON.parse(listed.stdout).endpoints.map((endpoint: { operation: string }) => endpoint.operation)).toEqual(['listWidgets']);
     expect(listed.stderr).toContain('left out 2 unreleased endpoints');
 
-    expect(await cli(['describe', 'nfl', 'gadgets', '--spec', draft])).toMatchObject({ code: 2, stderr: expect.stringContaining('is unreleased. Pass --preview') });
+    expect(await cli(['describe', 'nfl', 'gadgets', '--spec', draft])).toMatchObject({ code: 2, stderr: expect.stringContaining('is unreleased. Pass --preview to describe it') });
 
     const described = await cli(['describe', 'widgets', '--spec', draft]);
     expect(JSON.parse(described.stdout).hidden_unreleased).toEqual(['Gadget.secret_sauce']);
@@ -327,14 +327,18 @@ components:
         id: {type: integer}
         quiet_field: {type: integer, x-unreleased: true}
         quiet_ref: {oneOf: [{$ref: "#/components/schemas/Quiet"}, {type: "null"}]}
+        quiet_part: {allOf: [{$ref: "#/components/schemas/Quiet"}]}
         next: {$ref: "#/components/schemas/Widget"}
     Quiet: {type: object, x-unreleased: true, properties: {deep: {type: integer}}}
 `;
     const argv = ['describe', 'widgets', '--spec', 'https://specs.test/x'];
     const hidden = JSON.parse((await cli(argv, { responses: [new Response(spec)] })).stdout);
-    expect(hidden.hidden_unreleased.sort()).toEqual(['Widget.quiet_field', 'Widget.quiet_ref', 'quiet_flag']);
+    expect(hidden.hidden_unreleased.sort()).toEqual(['Widget.quiet_field', 'Widget.quiet_part', 'Widget.quiet_ref', 'quiet_flag']);
     expect(hidden.response.example).toEqual({ data: [{ id: 1 }] });
     expect(JSON.stringify({ ...hidden, hidden_unreleased: [] })).not.toMatch(/quiet|deep/i);
+
+    const refused = await cli(['widgets', '--nope', '1', '--spec', 'https://specs.test/x'], { responses: [new Response(spec)] });
+    expect(refused.stderr).toContain('It has: --kind.');
 
     const shown = JSON.parse((await cli([...argv, '--preview'], { responses: [new Response(spec)] })).stdout);
     expect(shown.hidden_unreleased).toEqual([]);

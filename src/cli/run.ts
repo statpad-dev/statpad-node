@@ -181,7 +181,7 @@ function choose(candidates: Operation[], method: string | undefined, preview: bo
   const wanted = method?.toUpperCase();
   const visible = candidates.filter((operation) => preview || !operation.unreleased);
   if (visible.length === 0) {
-    throw new UsageError(`${candidates[0]!.method} ${candidates[0]!.path} is unreleased. Pass --preview to use it`);
+    throw new UsageError(`${candidates[0]!.method} ${candidates[0]!.path} is unreleased. Pass --preview to describe it`);
   }
   const chosen = wanted ? visible.find((operation) => operation.method === wanted) : visible.find((operation) => operation.method === 'GET') ?? (visible.length === 1 ? visible[0] : undefined);
   if (!chosen) {
@@ -296,7 +296,7 @@ function bindParameters(operation: Operation, path: string, args: Args, add: (na
       if (Object.keys(pathValues(operation, path)).some((key) => flagFor(key) === flagFor(name))) {
         throw new UsageError(`${name} is part of the path: ${command(operation)}`);
       }
-      throw new UsageError(`${command(operation)} has no flag --${name}. It has: ${flags.map((candidate) => flagFor(candidate.name)).join(', ') || 'none'}. To send it anyway, pass -q ${name}=value`);
+      throw new UsageError(`${command(operation)} has no flag --${name}. It has: ${flags.filter((candidate) => args.preview || !candidate.unreleased).map((candidate) => flagFor(candidate.name)).join(', ') || 'none'}. To send it anyway, pass -q ${name}=value`);
     }
     const boolean = isNode(parameter.schema) && parameter.schema.type === 'boolean';
     if (value === undefined && !boolean) throw new UsageError(`--${name} needs a value`);
@@ -342,8 +342,6 @@ async function send({ seconds, apiKey, baseUrl, method, path, query, headers, bo
   const statpad = new Statpad({
     apiKey,
     baseUrl,
-    // The SDK retries whatever the method, and a retried write could happen twice.
-    ...(method === 'GET' ? {} : { maxRetries: 0 }),
     fetch: async (input, init) => {
       last = undefined;
       const response = await fetchImpl(input, init);
