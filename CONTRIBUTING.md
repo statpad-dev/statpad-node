@@ -6,6 +6,7 @@ Most of this package is generated from the Statpad API's OpenAPI spec. Know whic
 
 - `openapi.yaml` is the API's OpenAPI spec. It comes from the private repository that holds the API, which opens a pull request here whenever the spec changes. Don't edit it here, because the next sync overwrites it.
 - `src/generated` is the client that [`@hey-api/openapi-ts`](https://heyapi.dev) writes from `openapi.yaml`. Don't edit it by hand. Run `npm run generate` and commit the result.
+- `src/cli` is the `statpad` command. It reads its endpoints from the spec when it runs, so a spec change needs no change here. `npm run build` bundles it, with the YAML and JSON Schema libraries it uses, into `dist/cli.js`, and writes the spec to `dist/openapi.json`.
 - `src/index.ts` is written by hand. It holds the `Statpad` class, `StatpadError`, the retry logic and `paginate`. Most changes belong here, with tests in `test/`.
 
 `@hey-api/openapi-ts` is pinned to an exact version, because its releases before 1.0 change the generated code. It also needs TypeScript 6 and fails under TypeScript 7.
@@ -17,7 +18,7 @@ npm ci
 npm run check
 ```
 
-`npm run check` regenerates the client and fails if `src/generated` doesn't match `openapi.yaml`. It then type-checks, runs the tests, builds `dist/` and checks that the package contains only `dist/`, the README, the license and `package.json`. CI runs the same command on every pull request.
+`npm run check` regenerates the client and fails if `src/generated` doesn't match `openapi.yaml`. It then type-checks, runs the tests, builds `dist/`, runs the built `statpad` command and checks that the package contains only `dist/`, the README, the license and `package.json`. CI runs the same command on every pull request.
 
 `npm run check:live` builds the package and calls the production API without a key. It passes when the API answers 401 `unauthorized`. CI doesn't run it.
 

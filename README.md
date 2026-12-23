@@ -45,6 +45,45 @@ for (const game of page.data) {
 
 A list response includes the teams or players its items refer to, so one request has everything you need to print the page.
 
+## Command line
+
+The package includes a `statpad` command, so you can call an endpoint or look up its shape without writing code. It reads your key from `STATPAD_API_KEY`.
+
+```sh
+npx @statpad/sdk nfl games --date 2026-12-25
+npx @statpad/sdk describe nfl games
+```
+
+With `@statpad/sdk` installed in your project, `npx statpad` runs the same command. The words after `statpad` are the endpoint's path without `/v1`, and the flags are its parameters:
+
+| Command | What it does |
+| --- | --- |
+| `statpad nfl games --date 2026-12-25` | Calls `GET /v1/nfl/games?date=2026-12-25`. |
+| `statpad describe nfl games` | Shows the parameters, the response's JSON Schema and an example, without a request or a key. `describe listGames` and `describe games` work too. |
+| `statpad list` | Lists the endpoints. |
+| `statpad get v1/nfl/games` | Calls any path, including one the spec doesn't describe. `post`, `put`, `patch` and `delete` work the same way, with a body in `--data`. |
+
+The response goes to stdout. It is unchanged when you pipe it, and laid out to read in a terminal; `--json` and `--pretty` choose one. Notes go to stderr. The command compares every response with the API's OpenAPI spec and says where they differ.
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | The request succeeded. |
+| `1` | The API returned an error, or there was no response. |
+| `2` | The command was wrong, and nothing was sent to the API. |
+| `3` | With `--strict`, the response didn't match the spec or couldn't be checked. |
+
+### Endpoints newer than this package
+
+The spec in the package describes the endpoints open to every account. To use one that isn't in it yet, pass another OpenAPI 3.1 document with `--spec`, or set `STATPAD_SPEC`. It can be a file or a URL, and can refer to other files beside it:
+
+```sh
+statpad --spec ./openapi.yaml describe nfl games
+```
+
+`list`, `describe` and the commands then come from that document. A note on stderr names it, and `describe` and `list` report it in their `spec` field. What the document marks `x-unreleased: true` stays out until you add `--preview`. Your key still needs access to the endpoint. `--base-url` or `STATPAD_BASE_URL` sends requests to another server.
+
+Run `statpad --help` for every option.
+
 ## What the client covers
 
 Each method returns `{ data, request, response }`, where `data` is the parsed body and `response` is the raw `Response`. Methods take `path`, `query` and `headers` objects that match the [API reference](https://statpad.dev/docs).
