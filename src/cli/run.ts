@@ -6,6 +6,7 @@ import { type Args, parseArgs, UsageError } from './args.js';
 import { command, describe, flagFor, render, shows, specInfo } from './describe.js';
 import samples from './samples.json' with { type: 'json' };
 import {
+  deref,
   isNode,
   isTemplate,
   type Json,
@@ -274,7 +275,7 @@ async function call(spec: Spec, args: Args, raw: boolean, pretty: boolean, io: I
   } catch {
     parsed = undefined;
   }
-  io.stdout(pretty && parsed !== undefined ? `${readable(parsed, io.columns ?? 100)}\n` : text);
+  io.stdout(pretty && parsed !== undefined ? `${readable(parsed, io.columns ?? 100, fieldOrder(spec, operation, response.status))}\n` : text);
   if (pretty && parsed === undefined && text && !text.endsWith('\n')) io.stdout('\n');
 
   const matched = check(spec, operation, method, path, response, text, parsed, note);
@@ -402,26 +403,75 @@ function compare(spec: Spec, operation: Operation | undefined, method: string, p
   return false;
 }
 
-/** A list response as a table that fits the terminal, and anything else as indented JSON. */
-function readable(body: Json, columns: number): string {
+/** The names of a listed item's fields, in the order the spec gives them, or none when it is too broken to say. */
+function fieldOrder(spec: Spec, operation: Operation | undefined, status: number): string[] {
+  try {
+    const schema = operation && deref(spec.doc, reply(spec, operation, String(status))?.schema);
+    const data = isNode(schema) && isNode(schema.properties) ? deref(spec.doc, schema.properties.data) : undefined;
+    const item = isNode(data) ? deref(spec.doc, data.items) : undefined;
+    return isNode(item) && isNode(item.properties) ? Object.keys(item.properties) : [];
+  } catch {
+    return [];
+  }
+}
+
+const ID = 'id';
+/** A column with a value longer than this holds prose, which can be cut to fit. */
+const PROSE = 40;
+const isBookkeeping = (key: string) => key.endsWith('_id') || ['version', 'created_at', 'updated_at'].includes(key);
+
+/**
+ * A list response as a table that fits the terminal, with the columns the spec names first. Headers
+ * break at underscores to stay narrow. Anything else is indented JSON.
+ */
+function readable(body: Json, columns: number, order: string[]): string {
   const rows = isNode(body) && Array.isArray(body.data) ? body.data : undefined;
   if (!rows || rows.length === 0 || !rows.every(isNode)) return JSON.stringify(body, null, 2);
   const cell = (value: Json | undefined) => (value === null || value === undefined ? '' : String(value).replace(/\s+/g, ' '));
-  const keys = [...new Set(rows.flatMap((row) => Object.keys(row)))].filter((key) => rows.every((row) => typeof row[key] !== 'object' || row[key] === null) && rows.some((row) => cell(row[key]) !== ''));
-  const lines = ['', ...rows.map(() => '')];
-  const left: string[] = [];
-  for (const key of keys) {
-    const cells = [key, ...rows.map((row) => cell(row[key]).slice(0, 60))];
-    const width = Math.max(...cells.map((value) => value.length));
-    if (lines[0]!.length + width > columns && lines[0] !== '') {
-      left.push(key);
+  const found = [...new Set(rows.flatMap((row) => Object.keys(row)))].filter((key) => rows.every((row) => typeof row[key] !== 'object' || row[key] === null) && rows.some((row) => cell(row[key]) !== ''));
+  const keys = [...order.filter((key) => found.includes(key)), ...found.filter((key) => !order.includes(key))];
+  const all = keys.map((key) => {
+    const cells = rows.map((row) => cell(row[key]));
+    const header = key.split(/(?<=_)/);
+    return { key, header, cells, width: Math.max(...[...header, ...cells].map((value) => value.length)) };
+  });
+  const varying = all.filter(({ key, cells }) => key === ID || rows.length === 1 || new Set(cells).size > 1);
+  const useful = varying.length > 0 ? varying : all;
+
+  // An id is long, so it takes its place first only when that leaves room for the rest.
+  const hasProse = useful.some(({ key, width }) => key !== ID && !isBookkeeping(key) && width > PROSE);
+  const rank = (key: string) => {
+    if (key === ID) return hasProse || columns < 96 ? 1 : -1;
+    if (isBookkeeping(key)) return 3;
+    return keys.includes(key.replace(/_(market|name)$/, '_alias')) && /_(market|name)$/.test(key) ? 2 : 0;
+  };
+  const widths = new Map<string, number>();
+  let room = columns;
+  for (const { key, width } of [...useful].sort((a, b) => rank(a.key) - rank(b.key))) {
+    const fits = width <= room ? width : width > PROSE && room >= 20 ? room : undefined;
+    if (fits === undefined && widths.size > 0) {
+      if (key === ID) break;
       continue;
     }
-    cells.forEach((value, i) => (lines[i] += `${value.padEnd(width)}  `));
+    widths.set(key, fits ?? width);
+    room -= (fits ?? width) + 2;
   }
+  const table = useful.filter(({ key }) => widths.has(key));
+  const height = Math.max(...table.map(({ header }) => header.length));
+  const line = (value: (column: (typeof table)[number]) => string) =>
+    table.map((column) => {
+      const text = value(column);
+      const width = widths.get(column.key)!;
+      return (text.length > width ? `${text.slice(0, width - 1)}…` : text).padEnd(width);
+    }).join('  ').trimEnd();
+  const headers = Array.from({ length: height }, (_, i) => line(({ header }) => header[i - height + header.length] ?? ''));
+
+  const same = all.filter((column) => !useful.includes(column) && !isBookkeeping(column.key));
+  const left = all.filter(({ key }) => !widths.has(key) && !same.some((column) => column.key === key));
   const notes = [
-    left.length > 0 ? `Not shown: ${left.join(', ')}. Pass --json for everything.` : '',
+    same.length > 0 ? `Same in every row: ${same.map(({ key, cells }) => `${key} ${cells[0]!.length > PROSE ? `${cells[0]!.slice(0, PROSE)}…` : cells[0]}`).join(', ')}` : '',
+    left.length > 0 ? `Not shown: ${left.map(({ key }) => key).join(', ')}. Pass --json for everything.` : '',
     isNode(body) && typeof body.next_cursor === 'string' ? `Next page: --cursor ${body.next_cursor}` : '',
   ].filter(Boolean);
-  return [...lines.map((line) => line.trimEnd()), ...(notes.length > 0 ? ['', ...notes] : [])].join('\n');
+  return [...headers, ...rows.map((_, i) => line(({ cells }) => cells[i]!)), ...(notes.length > 0 ? ['', ...notes] : [])].join('\n');
 }

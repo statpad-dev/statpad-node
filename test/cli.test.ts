@@ -138,9 +138,69 @@ describe('calling an endpoint', () => {
   it('prints a list as a table that fits the terminal', async () => {
     const { stdout } = await cli(['leagues'], { responses: [json(200, leagues)], columns: 60 });
 
-    expect(stdout.split('\n')[1]).toMatch(/nfl {3}/);
+    expect(stdout.split('\n').slice(0, 3)).toEqual([
+      '                                                  period_',
+      'alias  name                      sport     level  kind',
+      'nfl    National Football League  football  pro    quarter',
+    ]);
     expect(stdout).toContain('Not shown: ');
-    expect(Math.max(...stdout.split('\n').slice(0, 2).map((line) => line.length))).toBeLessThanOrEqual(60);
+    expect(Math.max(...stdout.split('\n').slice(0, 3).map((line) => line.length))).toBeLessThanOrEqual(60);
+  });
+
+  const table = async (words: string[], data: unknown[], columns: number) =>
+    (await cli(words, { responses: [json(200, { data, next_cursor: null })], columns })).stdout.split('\n');
+
+  const game = (n: number, status: string, score: number | null) => ({
+    away_score: score, away_team_alias: 'JAX', away_team_id: `team-${n}`, away_team_market: `Jacksonville ${n}`, away_team_name: `Jaguars ${n}`, coverage: 'full',
+    home_score: score, home_team_alias: `BA${n}`, home_team_market: `Baltimore ${n}`, home_team_name: `Ravens ${n}`, id: `01a1b987-644f-7459-b8e0-810b314f71d${n}`,
+    scheduled_at: `2026-11-06T01:15:0${n}Z`, status, updated_at: `2026-11-08T05:00:0${n}Z`, version: n,
+  });
+
+  it('shows who plays, when and the score in a game list', async () => {
+    const games = [game(1, 'complete', 10), game(2, 'scheduled', null)];
+
+    expect(await table(['nfl', 'games'], games, 100)).toEqual([
+      '                                                                       home_  home_',
+      '                                                 scheduled_            team_  team_     home_  away_',
+      'id                                    status     at                    alias  name      score  score',
+      '01a1b987-644f-7459-b8e0-810b314f71d1  complete   2026-11-06T01:15:01Z  BA1    Ravens 1  10     10',
+      '01a1b987-644f-7459-b8e0-810b314f71d2  scheduled  2026-11-06T01:15:02Z  BA2    Ravens 2',
+      '',
+      'Same in every row: coverage full, away_team_alias JAX',
+      'Not shown: away_team_id, home_team_market, away_team_market, away_team_name, version, updated_at. Pass --json for everything.',
+      '',
+    ]);
+    const narrow = await table(['nfl', 'games'], [games[0], { ...games[1], away_team_alias: 'NE' }], 64);
+    expect(narrow[3]).toBe('complete   2026-11-06T01:15:01Z  BA1    JAX    10     10');
+  });
+
+  it('cuts a long description to fit instead of leaving it out', async () => {
+    const play = (n: number) => ({ clock_seconds: 900 - n, description: `${n} ${'long '.repeat(20)}`, id: `01a1b987-644f-7459-b8e0-810b314f71d${n}`, sequence: n, type: `type ${n}` });
+    const lines = await table(['nfl', 'games', 'x', 'plays'], [play(1), play(2)], 60);
+
+    expect(lines[2]).toMatch(/^1 {9}899 {5} type 1 {2}1 long long .*…$/);
+    expect(lines[2]).toHaveLength(60);
+  });
+
+  it('leaves out bookkeeping when the id already did not fit', async () => {
+    const teams = [1, 2].map((n) => ({ id: `01a1b987-644f-7459-b8e0-810b314f71d${n}`, market: `Jacksonville ${n}`, name: `Jaguars ${n}`, version: n }));
+    const lines = await table(['nfl', 'teams'], teams, 50);
+    expect(lines[0]).toBe('market          name');
+    expect(lines).toContain('Not shown: id, version. Pass --json for everything.');
+  });
+
+  it('prints the table when the spec is too broken to order it', async () => {
+    const broken = draftSpec.replace('items: {$ref: "./shared.yaml#/components/schemas/Gadget"}', 'items: {$ref: "#/components/schemas/Missing"}').replaceAll('./shared.yaml#/components/schemas/Gadget', '#/components/schemas/GadgetList');
+    const { code, stdout, stderr } = await cli(['get', 'v1/nfl/gadgets', '--spec', 'https://specs.test/x'], { responses: [new Response(broken), json(200, { data: [{ size: 'big' }] })], columns: 80 });
+    expect({ code, stdout }).toEqual({ code: 0, stdout: 'size\nbig\n' });
+    expect(stderr).toContain('the spec is broken');
+  });
+
+  it('calls a value the same only when all of it is', async () => {
+    const note = 'x'.repeat(60);
+    const lines = await table(['nfl', 'games'], [{ note: `${note} ONE` }, { note: `${note} TWO` }], 80);
+    expect(lines.slice(0, 3)).toEqual(['note', `${note} ONE`, `${note} TWO`]);
+    expect((await table(['nfl', 'games'], [{ a: 1 }, { a: 1 }], 80)).slice(0, 3)).toEqual(['a', '1', '1']);
   });
 
   it('prints an API error and exits 1', async () => {
