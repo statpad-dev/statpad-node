@@ -25,7 +25,7 @@ export interface StatpadOptions {
   /** @default globalThis.fetch */
   fetch?: typeof fetch;
   /**
-   * Retries of a GET after a 429 `rate_limited`, a 500, a 503 or a network error. A 429
+   * Retries of a GET or HEAD after a 429 `rate_limited`, a 500, a 503 or a network error. A 429
    * `quota_exhausted` is never retried, and neither is a POST, PUT, PATCH or DELETE.
    *
    * @default 2

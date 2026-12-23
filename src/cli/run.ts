@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { DEFAULT_BASE_URL, Statpad } from '../index.js';
 import { USER_AGENT, VERSION } from '../version.js';
 import { type Args, parseArgs, UsageError } from './args.js';
-import { command, describe, flagFor, render, specInfo } from './describe.js';
+import { command, describe, flagFor, render, shows, specInfo } from './describe.js';
 import samples from './samples.json' with { type: 'json' };
 import {
   isNode,
@@ -252,9 +252,9 @@ async function call(spec: Spec, args: Args, raw: boolean, pretty: boolean, io: I
     query[name] = before === undefined ? value : [before, value].flat();
   };
   for (const [name, value] of args.query) add(name, value);
-  if (operation && !raw) bindParameters(operation, path, args, add, headers);
+  if (operation && !raw) bindParameters(spec, operation, path, args, add, headers);
   if (operation && !raw) {
-    const missing = operation.parameters.find((parameter) => parameter.required && parameter.in === 'query' && query[parameter.name] === undefined);
+    const missing = operation.parameters.find((parameter) => parameter.required && parameter.in === 'query' && query[parameter.name] === undefined && shows(spec, parameter, args.preview));
     if (missing) throw new UsageError(`${command(operation)} needs ${flagFor(missing.name)}`);
   }
 
@@ -288,7 +288,7 @@ async function call(spec: Spec, args: Args, raw: boolean, pretty: boolean, io: I
   return args.strict && !matched ? 3 : 0;
 }
 
-function bindParameters(operation: Operation, path: string, args: Args, add: (name: string, value: string) => void, headers: Record<string, string>): void {
+function bindParameters(spec: Spec, operation: Operation, path: string, args: Args, add: (name: string, value: string) => void, headers: Record<string, string>): void {
   const flags = operation.parameters.filter((parameter) => parameter.in === 'query' || parameter.in === 'header');
   for (const { name, value } of args.params) {
     const parameter = flags.find((candidate) => flagFor(candidate.name) === flagFor(name));
@@ -296,7 +296,7 @@ function bindParameters(operation: Operation, path: string, args: Args, add: (na
       if (Object.keys(pathValues(operation, path)).some((key) => flagFor(key) === flagFor(name))) {
         throw new UsageError(`${name} is part of the path: ${command(operation)}`);
       }
-      throw new UsageError(`${command(operation)} has no flag --${name}. It has: ${flags.filter((candidate) => args.preview || !candidate.unreleased).map((candidate) => flagFor(candidate.name)).join(', ') || 'none'}. To send it anyway, pass -q ${name}=value`);
+      throw new UsageError(`${command(operation)} has no flag --${name}. It has: ${flags.filter((candidate) => shows(spec, candidate, args.preview)).map((candidate) => flagFor(candidate.name)).join(', ') || 'none'}. To send it anyway, pass -q ${name}=value`);
     }
     const boolean = isNode(parameter.schema) && parameter.schema.type === 'boolean';
     if (value === undefined && !boolean) throw new UsageError(`--${name} needs a value`);

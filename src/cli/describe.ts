@@ -101,6 +101,9 @@ export function describe(spec: Spec, operation: Operation, preview: boolean, lea
   };
 }
 
+/** Whether `describe` shows the parameter. */
+export const shows = (spec: Spec, parameter: Operation['parameters'][number], preview: boolean) => new Schemas(spec.doc, preview).shows(parameter);
+
 /** Copies schemas out of the spec so that they stand alone, with what they refer to in `defs`. */
 class Schemas {
   readonly defs: Node = {};
@@ -137,7 +140,8 @@ class Schemas {
     if (this.preview || !isNode(schema)) return false;
     if (schema['x-unreleased'] === true) return true;
     if (typeof schema.$ref === 'string') return !seen.includes(schema.$ref) && this.#hides(this.#target(schema.$ref), [...seen, schema.$ref]);
-    if (list(schema.allOf).some((part) => this.#hides(part, seen))) return true;
+    const parts = list(schema.allOf);
+    if (parts.length > 0 && parts.every((part) => this.#hides(part, seen))) return true;
     if (schema.items !== undefined) return this.#hides(schema.items, seen);
     const options = [...list(schema.oneOf), ...list(schema.anyOf)].filter((option) => !isNode(option) || option.type !== 'null');
     return options.length > 0 && options.every((option) => this.#hides(option, seen));

@@ -312,6 +312,7 @@ paths:
       operationId: listWidgets
       parameters:
         - {name: quiet_flag, in: query, x-unreleased: true, schema: {type: string}}
+        - {name: quiet_shape, in: query, required: true, schema: {$ref: "#/components/schemas/Quiet"}}
         - {name: kind, in: query, schema: {type: string}}
       responses:
         "200":
@@ -328,17 +329,22 @@ components:
         quiet_field: {type: integer, x-unreleased: true}
         quiet_ref: {oneOf: [{$ref: "#/components/schemas/Quiet"}, {type: "null"}]}
         quiet_part: {allOf: [{$ref: "#/components/schemas/Quiet"}]}
+        mixed: {allOf: [{type: object}, {$ref: "#/components/schemas/Quiet"}]}
         next: {$ref: "#/components/schemas/Widget"}
     Quiet: {type: object, x-unreleased: true, properties: {deep: {type: integer}}}
 `;
     const argv = ['describe', 'widgets', '--spec', 'https://specs.test/x'];
     const hidden = JSON.parse((await cli(argv, { responses: [new Response(spec)] })).stdout);
-    expect(hidden.hidden_unreleased.sort()).toEqual(['Widget.quiet_field', 'Widget.quiet_part', 'Widget.quiet_ref', 'quiet_flag']);
+    expect(hidden.hidden_unreleased.sort()).toEqual(['Widget.quiet_field', 'Widget.quiet_part', 'Widget.quiet_ref', 'quiet_flag', 'quiet_shape']);
     expect(hidden.response.example).toEqual({ data: [{ id: 1 }] });
     expect(JSON.stringify({ ...hidden, hidden_unreleased: [] })).not.toMatch(/quiet|deep/i);
 
+    expect(hidden.$defs.Widget.properties.mixed).toEqual({ allOf: [{ type: 'object' }] });
+
     const refused = await cli(['widgets', '--nope', '1', '--spec', 'https://specs.test/x'], { responses: [new Response(spec)] });
     expect(refused.stderr).toContain('It has: --kind.');
+    const called = await cli(['widgets', '--spec', 'https://specs.test/x'], { responses: [new Response(spec), json(200, {})] });
+    expect(called.stderr).not.toContain('quiet');
 
     const shown = JSON.parse((await cli([...argv, '--preview'], { responses: [new Response(spec)] })).stdout);
     expect(shown.hidden_unreleased).toEqual([]);

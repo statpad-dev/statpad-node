@@ -166,7 +166,7 @@ The [errors page](https://statpad.dev/docs/errors) lists every code. Include `re
 
 ## Retries and timeouts
 
-The client retries a GET after a `rate_limited`, `internal` or `unavailable` response or a network error, up to two times. It waits the number of seconds in the `Retry-After` header when the response has one, and otherwise backs off exponentially with random jitter. It never retries `quota_exhausted`, because the allowance comes back only when the billing period renews. It never retries a POST, PUT, PATCH or DELETE, such as one sent through `statpad.client`, because a write that failed may still have happened.
+The client retries a GET or HEAD after a `rate_limited`, `internal` or `unavailable` response or a network error, up to two times. It waits the number of seconds in the `Retry-After` header when the response has one, and otherwise backs off exponentially with random jitter. It never retries `quota_exhausted`, because the allowance comes back only when the billing period renews. It never retries a POST, PUT, PATCH or DELETE, such as one sent through `statpad.client`, because a write that failed may still have happened.
 
 Set `maxRetries` to change the limit, or to `0` to turn retries off. The client sets no timeout of its own. To bound a request, pass an `AbortSignal`:
 
@@ -230,7 +230,7 @@ The TypeScript type of `data` doesn't include `undefined`, so the compiler won't
 | `apiKey` | Required | Your Statpad API key. The client sends it as `Authorization: Bearer <key>`. |
 | `baseUrl` | `https://api.statpad.dev` | The API's address. |
 | `fetch` | `globalThis.fetch` | The `fetch` function the client calls, for proxies, logging or tests. |
-| `maxRetries` | `2` | How many times to retry a failed GET. |
+| `maxRetries` | `2` | How many times to retry a failed GET or HEAD. |
 
 `statpad.client` is the underlying HTTP client, if you need to add request or response interceptors.
 
