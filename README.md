@@ -47,7 +47,7 @@ A list response includes the teams or players its items refer to, so one request
 
 ## Command line
 
-The package includes a `statpad` command, so you can call an endpoint or look up its shape without writing code. It reads your key from `STATPAD_API_KEY`.
+The package includes a `statpad` command, so you can call an endpoint or look up its shape without writing code. It reads your key from `STATPAD_API_KEY`, or from `--key`.
 
 ```sh
 npx @statpad/sdk nfl games --date 2026-12-25
@@ -59,11 +59,11 @@ With `@statpad/sdk` installed in your project, `npx statpad` runs the same comma
 | Command | What it does |
 | --- | --- |
 | `statpad nfl games --date 2026-12-25` | Calls `GET /v1/nfl/games?date=2026-12-25`. |
-| `statpad describe nfl games` | Shows the parameters, the response's JSON Schema and an example, without a request or a key. `describe listGames` and `describe games` work too. |
+| `statpad describe nfl games` | Shows the parameters, the response's JSON Schema and an example, recorded from a real game where there is one, without a request or a key. `describe listGames` and `describe games` work too. |
 | `statpad list` | Lists the endpoints. |
 | `statpad get v1/nfl/games` | Calls any path, including one the spec doesn't describe. `post`, `put`, `patch` and `delete` work the same way, with a body in `--data`. |
 
-The response goes to stdout. It is unchanged when you pipe it, and laid out to read in a terminal; `--json` and `--pretty` choose one. Notes go to stderr. The command compares every response with the API's OpenAPI spec and says where they differ.
+The response goes to stdout. It is unchanged when you pipe it, and laid out to read in a terminal; `--json` and `--pretty` choose one. Notes go to stderr. A failed command prints problem JSON, from the API or, with the `code` `usage` or `request_failed`, from the command itself. The command compares every response with the API's OpenAPI spec and says where they differ.
 
 | Exit code | Meaning |
 | --- | --- |

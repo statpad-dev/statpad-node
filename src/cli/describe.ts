@@ -1,5 +1,20 @@
 import { example, isNode, isTemplate, type Json, list, lookup, type Node, type Operation, reply, type Spec } from './spec.js';
 
+import samples from './samples.json' with { type: 'json' };
+
+interface Samples {
+  /** Each league's sport. */
+  leagues: Record<string, string>;
+  /** By sport, then operation. */
+  examples: Record<string, Record<string, { source: string; value: Json }>>;
+}
+
+/** A recorded response from the operation in the sport of `league`. */
+function recorded(operation: Operation, league: string | undefined) {
+  const { leagues, examples } = samples as Samples;
+  return league && operation.id ? examples[leagues[league] ?? '']?.[operation.id] : undefined;
+}
+
 export interface Description {
   operation: string | null;
   method: string;
@@ -11,7 +26,7 @@ export interface Description {
   spec: SpecInfo;
   parameters: Array<{ name: string; in: string; flag: string | null; required: boolean; description: string | null; schema: Json; example: Json }>;
   request: { required: boolean; schema: Json; example: Json } | null;
-  response: { status: number; description: string | null; schema: Json; example: Json } | null;
+  response: { status: number; description: string | null; schema: Json; example: Json; example_source: string | null } | null;
   other_statuses: number[];
   /** Every schema the ones above refer to as `#/$defs/<name>`. */
   $defs: Node;
@@ -39,12 +54,13 @@ export function command(operation: Operation): string {
   return ['statpad', ...words, ...(operation.method === 'GET' ? [] : ['-X', operation.method])].join(' ');
 }
 
-export function describe(spec: Spec, operation: Operation, preview: boolean): Description {
+export function describe(spec: Spec, operation: Operation, preview: boolean, league?: string): Description {
   const schemas = new Schemas(spec.doc, preview);
   const text = (value: Json | undefined) => (typeof value === 'string' ? value.trim() : null);
   const statuses = isNode(operation.node.responses) ? Object.keys(operation.node.responses) : [];
   const success = statuses.find((status) => status.startsWith('2'));
   const ok = success === undefined ? undefined : reply(spec, operation, success);
+  const sample = spec.source !== undefined && ok?.example !== undefined ? undefined : recorded(operation, league);
   const body = isNode(operation.node.requestBody) ? operation.node.requestBody : undefined;
   const request = body && typeof body.$ref === 'string' ? lookup(spec.doc, body.$ref) : body;
   const media = isNode(request) && isNode(request.content) ? Object.values(request.content)[0] : undefined;
@@ -74,7 +90,8 @@ export function describe(spec: Spec, operation: Operation, preview: boolean): De
           status: Number(success),
           description: text(ok.description),
           schema: ok.schema === undefined ? null : schemas.take(ok.schema),
-          example: ok.example ?? null,
+          example: sample?.value ?? ok.example ?? null,
+          example_source: sample ? `${sample.source}, with one item kept in each list` : ok.example === undefined ? null : 'spec',
         }
       : null,
     other_statuses: statuses.filter((status) => status !== success).map(Number).filter(Number.isInteger),
@@ -153,7 +170,7 @@ export function render(it: Description): string {
   for (const [name, schema] of Object.entries(it.$defs)) lines.push('', `${name} = ${type(schema, 0)}`);
   if (it.other_statuses.length > 0) lines.push('', `Other statuses: ${it.other_statuses.join(', ')}`);
   if (it.response && it.response.schema !== null) {
-    lines.push('', ...(it.response.example === null ? ['The spec has no example response.'] : ['Example response', JSON.stringify(it.response.example, null, 2)]));
+    lines.push('', ...(it.response.example === null ? ['The spec has no example response.'] : [`Example response (${it.response.example_source})`, JSON.stringify(it.response.example, null, 2)]));
   }
   return lines.join('\n');
 }

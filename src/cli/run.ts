@@ -4,6 +4,7 @@ import { DEFAULT_BASE_URL, Statpad } from '../index.js';
 import { USER_AGENT, VERSION } from '../version.js';
 import { type Args, parseArgs, UsageError } from './args.js';
 import { command, describe, flagFor, render, specInfo } from './describe.js';
+import samples from './samples.json' with { type: 'json' };
 import {
   isNode,
   isTemplate,
@@ -45,6 +46,7 @@ Name an endpoint to describe by its words (nfl games), its operation (listGames)
 Options
   --spec <file|url>    Use another OpenAPI document instead of the bundled one (or set STATPAD_SPEC)
   --preview            Include what the spec marks x-unreleased
+  --key <key>          Use this key instead of STATPAD_API_KEY. Other users of the machine may see it
   --base-url <url>     Call another server (or set STATPAD_BASE_URL)
   -X, --method <name>  The method, for a path that has several
   -d, --data <json>    A request body: JSON, @file, or @- for stdin
@@ -54,21 +56,34 @@ Options
   --json, --pretty     Choose JSON or readable output (JSON unless stdout is a terminal)
   --version, --help
 
-The key comes from STATPAD_API_KEY. The response goes to stdout and notes go to stderr.
+"statpad <path words> --help" describes that endpoint. The key comes from STATPAD_API_KEY.
+The response goes to stdout and notes go to stderr. A failure prints problem JSON (RFC 9457).
 Exit codes: 0 success, 1 the request failed, 2 wrong usage, 3 a --strict mismatch.`;
 
 export async function run(argv: string[], io: Io): Promise<number> {
-  const note = (message: string) => io.stderr(`statpad: ${message}\n`);
+  let args: Args | undefined;
+  const note = (message: string) => {
+    const key = args?.key ?? io.env.STATPAD_API_KEY;
+    io.stderr(`statpad: ${key ? message.replaceAll(key, '[key]') : message}\n`);
+  };
+  const fail = (code: string, title: string, detail: string) => {
+    const key = args?.key ?? io.env.STATPAD_API_KEY;
+    if (args?.json || (!args?.pretty && io.columns === undefined)) {
+      io.stdout(`${JSON.stringify({ type: 'about:blank', title, code, detail: key ? detail.replaceAll(key, '[key]') : detail })}\n`);
+    }
+    note(detail);
+  };
   try {
-    const args = parseArgs(argv);
+    args = parseArgs(argv);
     if (args.version) {
       io.stdout(`${VERSION}\n`);
       return 0;
     }
     const [first, ...rest] = args.words;
-    if (args.help || first === undefined || first === 'help') {
+    if (first === undefined && !args.help) throw new UsageError('name an endpoint, or run "statpad --help"');
+    if (first === undefined || first === 'help' || (args.help && [...RAW, 'list', 'describe'].includes(first))) {
       io.stdout(`${HELP}\n`);
-      return args.help || first === 'help' ? 0 : 2;
+      return 0;
     }
     const pretty = args.pretty || (!args.json && io.columns !== undefined);
     const source = args.spec ?? (io.env.STATPAD_SPEC || undefined);
@@ -81,12 +96,14 @@ export async function run(argv: string[], io: Io): Promise<number> {
           : `${source} marks nothing x-unreleased`,
       );
     }
-    if (first === 'list' || first === 'describe') {
+    if (first === 'list' || first === 'describe' || args.help) {
       const stray = args.params[0];
       if (stray) throw new UsageError(`${first} has no flag --${stray.name}`);
       if (first === 'list') return printList(spec, args, pretty, io);
-      const operation = find(spec, rest, args);
-      const description = describe(spec, operation, args.preview);
+      const words = first === 'describe' ? rest : args.words;
+      const operation = find(spec, words, args);
+      const league = words.flatMap((word) => word.split('/')).find((word) => Object.hasOwn(samples.leagues, word));
+      const description = describe(spec, operation, args.preview, league);
       if (description.hidden_unreleased.length > 0) note(`left out ${count(description.hidden_unreleased.length, 'unreleased field')}. Pass --preview to include them`);
       io.stdout(`${pretty ? render(description) : JSON.stringify(description, null, 2)}\n`);
       return 0;
@@ -94,11 +111,11 @@ export async function run(argv: string[], io: Io): Promise<number> {
     return await call(spec, args, RAW.includes(first.toLowerCase()), pretty, io, note);
   } catch (error) {
     if (error instanceof UsageError) {
-      note(error.message);
+      fail('usage', 'Wrong usage', error.message);
       return 2;
     }
     const cause = (error as Error).cause;
-    note(`${(error as Error).message}${cause instanceof Error ? `: ${cause.message || (cause as NodeJS.ErrnoException).code}` : ''}`);
+    fail('request_failed', 'No response', `${(error as Error).message}${cause instanceof Error ? `: ${cause.message || (cause as NodeJS.ErrnoException).code}` : ''}`);
     return 1;
   }
 }
@@ -231,8 +248,8 @@ async function call(spec: Spec, args: Args, raw: boolean, pretty: boolean, io: I
     if (missing) throw new UsageError(`${command(operation)} needs ${flagFor(missing.name)}`);
   }
 
-  const apiKey = io.env.STATPAD_API_KEY;
-  if (!apiKey) throw new UsageError('set STATPAD_API_KEY to a key from https://app.statpad.dev');
+  const apiKey = args.key ?? io.env.STATPAD_API_KEY;
+  if (!apiKey) throw new UsageError('set STATPAD_API_KEY to a key from https://app.statpad.dev, or pass --key');
   const { response, text } = await send({ apiKey, baseUrl: args.baseUrl ?? (io.env.STATPAD_BASE_URL || DEFAULT_BASE_URL), method, path, query, headers, body, fetch: io.fetch });
 
   if (args.include) {

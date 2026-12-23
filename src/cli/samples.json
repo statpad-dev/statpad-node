@@ -1,0 +1,1247 @@
+{
+ "leagues": {
+  "bundesliga": "soccer",
+  "epl": "soccer",
+  "laliga": "soccer",
+  "ligamx": "soccer",
+  "ligue1": "soccer",
+  "mlb": "baseball",
+  "mls": "soccer",
+  "nba": "basketball",
+  "ncaab": "basketball",
+  "ncaaf": "football",
+  "nfl": "football",
+  "nhl": "hockey",
+  "nwsl": "soccer",
+  "seriea": "soccer",
+  "ucl": "soccer",
+  "uel": "soccer",
+  "wnba": "basketball"
+ },
+ "examples": {
+  "football": {
+   "getGame": {
+    "source": "https://statpad.dev/samples/nfl-bills-at-vikings/game.json",
+    "value": {
+     "away_team": {
+      "active": true,
+      "alias": "BUF",
+      "id": "01a1d60f-67be-7bdf-ac2f-bcdeeac1da68",
+      "league": "nfl",
+      "market": "Buffalo",
+      "name": "Bills",
+      "updated_at": "2026-11-13T17:58:16.253761Z",
+      "venue_id": null,
+      "version": 1
+     },
+     "game": {
+      "attendance": null,
+      "away_score": 23,
+      "away_team_alias": "BUF",
+      "away_team_id": "01a1d60f-67be-7bdf-ac2f-bcdeeac1da68",
+      "away_team_market": "Buffalo",
+      "away_team_name": "Bills",
+      "coverage": "full",
+      "ended_at": "2026-11-10T04:27:11Z",
+      "game_type": "regular",
+      "home_score": 6,
+      "home_team_alias": "MIN",
+      "home_team_id": "01a1d60f-67be-7bde-8a86-89128cd484ca",
+      "home_team_market": "Minnesota",
+      "home_team_name": "Vikings",
+      "id": "01a1d60f-67be-7bdd-83f4-53286521d9bb",
+      "league": "nfl",
+      "neutral_site": false,
+      "rescheduled_from_id": null,
+      "scheduled_at": "2026-11-10T01:15:00Z",
+      "season_id": "01a1d60f-67c4-76a3-8b39-1ab19df834d8",
+      "started_at": "2026-11-10T01:16:32Z",
+      "status": "complete",
+      "title": null,
+      "updated_at": "2026-11-13T17:58:35.189728Z",
+      "venue_id": "01a1d60f-67bf-7820-ac06-ae78a8121b7a",
+      "version": 15,
+      "week_id": "01a1d60f-67c5-7e56-abbe-e3720430d11c"
+     },
+     "home_team": {
+      "active": true,
+      "alias": "MIN",
+      "id": "01a1d60f-67be-7bde-8a86-89128cd484ca",
+      "league": "nfl",
+      "market": "Minnesota",
+      "name": "Vikings",
+      "updated_at": "2026-11-13T17:58:16.253761Z",
+      "venue_id": null,
+      "version": 1
+     },
+     "live_state": {
+      "away_score": 23,
+      "basketball": null,
+      "clock_running": null,
+      "clock_seconds": 0,
+      "football": {
+       "away_timeouts": null,
+       "down": 4,
+       "home_timeouts": null,
+       "yardline": 11,
+       "yards_to_go": 12
+      },
+      "game_id": "01a1d60f-67be-7bdd-83f4-53286521d9bb",
+      "home_score": 6,
+      "last_play_id": "01a1d60f-b1b5-784e-a220-6c004724fd03",
+      "period": 4,
+      "period_half": null,
+      "possession_team_id": null,
+      "soccer": null,
+      "updated_at": "2026-11-13T17:58:35.189728Z",
+      "version": 306
+     },
+     "period_scores": [],
+     "seq": 1277,
+     "venue": {
+      "capacity": null,
+      "city": "Minneapolis",
+      "country": null,
+      "id": "01a1d60f-67bf-7820-ac06-ae78a8121b7a",
+      "name": "U.S. Bank Stadium",
+      "roof_type": null,
+      "state": "MN",
+      "surface": null,
+      "timezone": null,
+      "version": 1
+     }
+    }
+   },
+   "listPlays": {
+    "source": "https://statpad.dev/samples/nfl-bills-at-vikings/plays.json",
+    "value": {
+     "data": [
+      {
+       "away_score": 3,
+       "basketball": null,
+       "clock_seconds": 360,
+       "description": "(Shotgun) J.Allen sacked at BUF 2 for -8 yards (A.Van Ginkel). FUMBLES (A.Van Ginkel) [A.Van Ginkel], RECOVERED by MIN-A.Van Ginkel at BUF 1.The Replay Official reviewed the passer was not down by contact ruling, and the play was REVERSED.(Shotgun) J.Allen sacked at BUF 2 for -8 yards (A.Van Ginkel).",
+       "football": {
+        "air_yards": null,
+        "down": 3,
+        "end_yardline": 2,
+        "is_first_down": false,
+        "is_penalty": false,
+        "is_touchdown": false,
+        "is_turnover": false,
+        "penalty_yards": null,
+        "play_action": null,
+        "play_type": "pass",
+        "run_pass_option": null,
+        "screen_pass": null,
+        "start_yardline": 10,
+        "yards_gained": -8,
+        "yards_to_go": 15
+       },
+       "game_id": "01a1d60f-67be-7bdd-83f4-53286521d9bb",
+       "group_id": "01a1d60f-739e-7bfd-95e8-8545ee3b058d",
+       "home_score": 0,
+       "id": "01a1d60f-7437-7d24-b979-9380e6e37398",
+       "is_official": true,
+       "is_scoring": false,
+       "participants": [],
+       "period": 2,
+       "period_half": null,
+       "points": 0,
+       "sequence": 160900000,
+       "soccer": null,
+       "team_id": "01a1d60f-67be-7bdf-ac2f-bcdeeac1da68",
+       "type": "pass",
+       "updated_at": "2026-11-13T17:58:19.557027Z",
+       "version": 2,
+       "wall_clock": "2026-11-10T02:23:08Z"
+      }
+     ],
+     "next_cursor": null,
+     "seq": 1277
+    }
+   },
+   "listPlayGroups": {
+    "source": "https://statpad.dev/samples/nfl-bills-at-vikings/play-groups.json",
+    "value": {
+     "data": [
+      {
+       "football": {
+        "duration_seconds": 363,
+        "end_clock": 330,
+        "end_yardline": 64,
+        "first_downs": 3,
+        "play_count": 12,
+        "points": 0,
+        "start_clock": 693,
+        "start_yardline": 33,
+        "yards": 31
+       },
+       "game_id": "01a1d60f-67be-7bdd-83f4-53286521d9bb",
+       "id": "01a1d60f-6b1c-7d67-980d-ca97a1b131cd",
+       "kind": "drive",
+       "period": 1,
+       "period_half": null,
+       "result": "Interception",
+       "sequence": 3,
+       "team_id": "01a1d60f-67be-7bdf-ac2f-bcdeeac1da68",
+       "updated_at": "2026-11-13T17:58:17.371628Z",
+       "version": 13
+      }
+     ],
+     "next_cursor": null,
+     "seq": 1277
+    }
+   },
+   "getBoxScore": {
+    "source": "https://statpad.dev/samples/nfl-bills-at-vikings/boxscore.json",
+    "value": {
+     "game_id": "01a1d60f-67be-7bdd-83f4-53286521d9bb",
+     "period_scores": [],
+     "players": [
+      {
+       "game_id": "01a1d60f-67be-7bdd-83f4-53286521d9bb",
+       "player_id": "01a1d60f-6e2d-7454-bc46-43ce9e182d72",
+       "stats": {
+        "fumbles": {
+         "lost": 0,
+         "fumbles": 1,
+         "recovered": 0
+        },
+        "kick_returns": {
+         "yards": 124,
+         "longest": 35,
+         "returns": 4,
+         "touchdowns": 0,
+         "yards_per_return": 31
+        },
+        "punt_returns": {
+         "yards": 12,
+         "longest": 12,
+         "returns": 1,
+         "touchdowns": 0,
+         "yards_per_return": 12
+        },
+        "receiving": {
+         "yards": 6,
+         "longest": 6,
+         "targets": 4,
+         "receptions": 1,
+         "touchdowns": 0,
+         "yards_per_reception": 6
+        }
+       },
+       "team_id": "01a1d60f-67be-7bde-8a86-89128cd484ca",
+       "version": 11
+      }
+     ],
+     "seq": 1277,
+     "teams": []
+    }
+   },
+   "listGameRoster": {
+    "source": "https://statpad.dev/samples/nfl-bills-at-vikings/roster.json",
+    "value": {
+     "data": [
+      {
+       "game_id": "01a1d60f-67be-7bdd-83f4-53286521d9bb",
+       "jersey": "15",
+       "player_id": "01a1d60f-6a50-7074-8734-c62ca093a817",
+       "position": null,
+       "starter": false,
+       "status": "active",
+       "team_id": "01a1d60f-67be-7bde-8a86-89128cd484ca",
+       "version": 1
+      }
+     ],
+     "next_cursor": null,
+     "players": [
+      {
+       "abbr_name": null,
+       "bats": null,
+       "birth_date": null,
+       "birth_place": null,
+       "college": null,
+       "draft": null,
+       "first_name": "Tyrion",
+       "full_name": "Tyrion Ingram-Dawkins",
+       "height_in": null,
+       "id": "01a1d60f-6df0-72ec-a39e-d82a4ab261fd",
+       "last_name": "Ingram-Dawkins",
+       "primary_position": null,
+       "rookie_year": null,
+       "throws": null,
+       "updated_at": "2026-11-13T17:58:17.840449Z",
+       "version": 1,
+       "weight_lb": null
+      }
+     ],
+     "seq": 1277
+    }
+   }
+  },
+  "basketball": {
+   "getGame": {
+    "source": "https://statpad.dev/samples/nba-lakers-at-hawks/game.json",
+    "value": {
+     "away_team": {
+      "active": true,
+      "alias": "LAL",
+      "id": "01a1e5f6-6d6c-7317-aa8c-05b49e4d6cc0",
+      "league": "nba",
+      "market": "Los Angeles",
+      "name": "Lakers",
+      "updated_at": "2026-11-16T20:04:54.762239Z",
+      "venue_id": null,
+      "version": 1
+     },
+     "game": {
+      "attendance": null,
+      "away_score": 124,
+      "away_team_alias": "LAL",
+      "away_team_id": "01a1e5f6-6d6c-7317-aa8c-05b49e4d6cc0",
+      "away_team_market": "Los Angeles",
+      "away_team_name": "Lakers",
+      "coverage": "full",
+      "ended_at": "2026-11-10T02:22:13Z",
+      "game_type": "regular",
+      "home_score": 114,
+      "home_team_alias": "ATL",
+      "home_team_id": "01a1e5f6-6d6c-7312-8095-49b16b3b06a5",
+      "home_team_market": "Atlanta",
+      "home_team_name": "Hawks",
+      "id": "01a1e5f6-6d6c-730b-995a-c3fd2a14a9a2",
+      "league": "nba",
+      "neutral_site": false,
+      "rescheduled_from_id": null,
+      "scheduled_at": "2026-11-10T00:00:00Z",
+      "season_id": "01a1e5f6-6d74-7392-af9e-3835c222f10c",
+      "started_at": "2026-11-10T00:10:27Z",
+      "status": "complete",
+      "title": null,
+      "updated_at": "2026-11-16T20:04:54.762239Z",
+      "venue_id": "01a1e5f6-6d6c-731c-8a12-317317317923",
+      "version": 1,
+      "week_id": null
+     },
+     "home_team": {
+      "active": true,
+      "alias": "ATL",
+      "id": "01a1e5f6-6d6c-7312-8095-49b16b3b06a5",
+      "league": "nba",
+      "market": "Atlanta",
+      "name": "Hawks",
+      "updated_at": "2026-11-16T20:04:54.762239Z",
+      "venue_id": null,
+      "version": 1
+     },
+     "live_state": {
+      "away_score": 124,
+      "basketball": null,
+      "clock_running": null,
+      "clock_seconds": 0,
+      "football": null,
+      "game_id": "01a1e5f6-6d6c-730b-995a-c3fd2a14a9a2",
+      "hockey": null,
+      "home_score": 114,
+      "last_play_id": "01a1e5f6-6d6c-7aca-a33c-bec4106e1422",
+      "period": 4,
+      "period_half": null,
+      "possession_team_id": null,
+      "soccer": null,
+      "updated_at": "2026-11-16T20:04:54.762239Z",
+      "version": 1
+     },
+     "period_scores": [],
+     "seq": 515,
+     "venue": {
+      "capacity": null,
+      "city": "Atlanta",
+      "country": null,
+      "id": "01a1e5f6-6d6c-731c-8a12-317317317923",
+      "name": "State Farm Arena",
+      "roof_type": null,
+      "state": "GA",
+      "surface": null,
+      "timezone": null,
+      "version": 1
+     }
+    }
+   },
+   "listPlays": {
+    "source": "https://statpad.dev/samples/nba-lakers-at-hawks/plays.json",
+    "value": {
+     "data": [
+      {
+       "away_score": 0,
+       "basketball": {
+        "court_x": null,
+        "court_y": null,
+        "free_throw": null,
+        "free_throws": null,
+        "is_made": false,
+        "play_type": "jump_ball",
+        "points_attempted": 0,
+        "shot_type": null
+       },
+       "clock_seconds": 720,
+       "description": "Walker Kessler vs. Onyeka Okongwu (Luka Doncic gains possession)",
+       "football": null,
+       "game_id": "01a1e5f6-6d6c-730b-995a-c3fd2a14a9a2",
+       "group_id": null,
+       "hockey": null,
+       "home_score": 0,
+       "id": "01a1e5f6-6d6c-7389-8d5d-72715797c2f6",
+       "is_official": true,
+       "is_scoring": false,
+       "participants": [
+        {
+         "player_id": "01a1e5f6-6d6c-7328-806a-7ad583f7b8d1",
+         "role": "player",
+         "team_id": "01a1e5f6-6d6c-7317-aa8c-05b49e4d6cc0"
+        },
+        {
+         "player_id": "01a1e5f6-6d6c-7330-88c4-2601c03382e7",
+         "role": "player",
+         "team_id": "01a1e5f6-6d6c-7317-aa8c-05b49e4d6cc0"
+        },
+        {
+         "player_id": "01a1e5f6-6d6c-735a-80b8-5687fdb6155d",
+         "role": "player",
+         "team_id": "01a1e5f6-6d6c-7312-8095-49b16b3b06a5"
+        }
+       ],
+       "period": 1,
+       "period_half": null,
+       "points": 0,
+       "sequence": 10000000000004,
+       "soccer": null,
+       "team_id": "01a1e5f6-6d6c-7317-aa8c-05b49e4d6cc0",
+       "type": "jump_ball",
+       "updated_at": "2026-11-16T20:04:54.762239Z",
+       "version": 1,
+       "wall_clock": "2026-11-10T00:10:27Z"
+      }
+     ],
+     "next_cursor": null,
+     "seq": 515
+    }
+   },
+   "getBoxScore": {
+    "source": "https://statpad.dev/samples/nba-lakers-at-hawks/boxscore.json",
+    "value": {
+     "game_id": "01a1e5f6-6d6c-730b-995a-c3fd2a14a9a2",
+     "period_scores": [],
+     "players": [
+      {
+       "game_id": "01a1e5f6-6d6c-730b-995a-c3fd2a14a9a2",
+       "player_id": "01a1e5f6-6d6c-7330-88c4-2601c03382e7",
+       "stats": {
+        "basketball": {
+         "blocks": 2,
+         "points": 32,
+         "steals": 5,
+         "assists": 10,
+         "minutes": 39,
+         "rebounds": 8,
+         "turnovers": 6,
+         "plus_minus": 4,
+         "personal_fouls": 2,
+         "field_goals_att": 22,
+         "free_throws_att": 7,
+         "field_goals_made": 11,
+         "free_throws_made": 7,
+         "three_points_att": 11,
+         "three_points_made": 3,
+         "defensive_rebounds": 8,
+         "offensive_rebounds": 0
+        }
+       },
+       "team_id": "01a1e5f6-6d6c-7317-aa8c-05b49e4d6cc0",
+       "version": 1
+      }
+     ],
+     "seq": 515,
+     "teams": []
+    }
+   },
+   "listGameRoster": {
+    "source": "https://statpad.dev/samples/nba-lakers-at-hawks/roster.json",
+    "value": {
+     "data": [
+      {
+       "game_id": "01a1e5f6-6d6c-730b-995a-c3fd2a14a9a2",
+       "jersey": "20",
+       "player_id": "01a1e5f6-6d6c-736e-97f8-8d2d78c8aee4",
+       "position": "F",
+       "starter": false,
+       "status": "active",
+       "team_id": "01a1e5f6-6d6c-7312-8095-49b16b3b06a5",
+       "version": 1
+      }
+     ],
+     "next_cursor": null,
+     "players": [
+      {
+       "abbr_name": null,
+       "bats": null,
+       "birth_date": null,
+       "birth_place": null,
+       "college": null,
+       "draft": null,
+       "first_name": "",
+       "full_name": "Nickeil Alexander-Walker",
+       "height_in": null,
+       "id": "01a1e5f6-6d6c-7362-b790-a9e20906cd96",
+       "last_name": "",
+       "primary_position": "G",
+       "rookie_year": null,
+       "throws": null,
+       "updated_at": "2026-11-16T20:04:54.762239Z",
+       "version": 1,
+       "weight_lb": null
+      }
+     ],
+     "seq": 515
+    }
+   }
+  },
+  "hockey": {
+   "getGame": {
+    "source": "https://statpad.dev/samples/nhl-panthers-at-capitals/game.json",
+    "value": {
+     "away_team": {
+      "active": true,
+      "alias": "FLA",
+      "id": "01a1e5f6-713e-7a52-920b-26f20525ffbc",
+      "league": "nhl",
+      "market": "Florida",
+      "name": "Panthers",
+      "updated_at": "2026-11-16T20:04:55.740953Z",
+      "venue_id": null,
+      "version": 1
+     },
+     "game": {
+      "attendance": null,
+      "away_score": 3,
+      "away_team_alias": "FLA",
+      "away_team_id": "01a1e5f6-713e-7a52-920b-26f20525ffbc",
+      "away_team_market": "Florida",
+      "away_team_name": "Panthers",
+      "coverage": "full",
+      "ended_at": "2026-11-07T20:12:01Z",
+      "game_type": "regular",
+      "home_score": 4,
+      "home_team_alias": "WSH",
+      "home_team_id": "01a1e5f6-713e-7a4d-9388-212f2351fc48",
+      "home_team_market": "Washington",
+      "home_team_name": "Capitals",
+      "id": "01a1e5f6-713e-7a47-b1d5-dbb74e828b61",
+      "league": "nhl",
+      "neutral_site": false,
+      "rescheduled_from_id": null,
+      "scheduled_at": "2026-11-07T17:30:00Z",
+      "season_id": "01a1e5f6-7145-797b-a472-d88f0c7134cd",
+      "started_at": "2026-11-07T17:38:23Z",
+      "status": "complete",
+      "title": null,
+      "updated_at": "2026-11-16T20:04:55.740953Z",
+      "venue_id": "01a1e5f6-713e-7a56-b8dc-c9891bc26159",
+      "version": 1,
+      "week_id": null
+     },
+     "home_team": {
+      "active": true,
+      "alias": "WSH",
+      "id": "01a1e5f6-713e-7a4d-9388-212f2351fc48",
+      "league": "nhl",
+      "market": "Washington",
+      "name": "Capitals",
+      "updated_at": "2026-11-16T20:04:55.740953Z",
+      "venue_id": null,
+      "version": 1
+     },
+     "live_state": {
+      "away_score": 3,
+      "basketball": null,
+      "clock_running": null,
+      "clock_seconds": 0,
+      "football": null,
+      "game_id": "01a1e5f6-713e-7a47-b1d5-dbb74e828b61",
+      "hockey": {
+       "away_shootout": null,
+       "home_shootout": null
+      },
+      "home_score": 4,
+      "last_play_id": "01a1e5f6-713f-70f3-8b86-a09877b26e1d",
+      "period": 3,
+      "period_half": null,
+      "possession_team_id": null,
+      "soccer": null,
+      "updated_at": "2026-11-16T20:04:55.740953Z",
+      "version": 1
+     },
+     "period_scores": [],
+     "seq": 411,
+     "venue": {
+      "capacity": null,
+      "city": "Washington",
+      "country": null,
+      "id": "01a1e5f6-713e-7a56-b8dc-c9891bc26159",
+      "name": "Capital One Arena",
+      "roof_type": null,
+      "state": "DC",
+      "surface": null,
+      "timezone": null,
+      "version": 1
+     }
+    }
+   },
+   "listPlays": {
+    "source": "https://statpad.dev/samples/nhl-panthers-at-capitals/plays.json",
+    "value": {
+     "data": [
+      {
+       "away_score": 2,
+       "basketball": null,
+       "clock_seconds": 600,
+       "description": "Brady Tkachuk Goal (10) Snap Shot, assists: Matthew Tkachuk (20), Seth Jones (17)",
+       "football": null,
+       "game_id": "01a1e5f6-713e-7a47-b1d5-dbb74e828b61",
+       "group_id": null,
+       "hockey": {
+        "is_empty_net": false,
+        "is_shootout": false,
+        "penalty_minutes": null,
+        "penalty_severity": null,
+        "play_type": "goal",
+        "rink_x": 88,
+        "rink_y": -4,
+        "shot_type": "snap",
+        "strength": "power_play"
+       },
+       "home_score": 1,
+       "id": "01a1e5f6-713e-7bfc-b8b7-a1a44802e38e",
+       "is_official": true,
+       "is_scoring": true,
+       "participants": [
+        {
+         "player_id": "01a1e5f6-713e-7a7c-9d19-62cfca700356",
+         "role": "assist",
+         "team_id": "01a1e5f6-713e-7a52-920b-26f20525ffbc"
+        },
+        {
+         "player_id": "01a1e5f6-713e-7a98-a3f0-5befc2db1da5",
+         "role": "assist",
+         "team_id": "01a1e5f6-713e-7a52-920b-26f20525ffbc"
+        },
+        {
+         "player_id": "01a1e5f6-713e-7a80-8ad5-9ba4f7e298d0",
+         "role": "scorer",
+         "team_id": "01a1e5f6-713e-7a52-920b-26f20525ffbc"
+        }
+       ],
+       "period": 1,
+       "period_half": null,
+       "points": 1,
+       "sequence": 10600000000063,
+       "soccer": null,
+       "team_id": "01a1e5f6-713e-7a52-920b-26f20525ffbc",
+       "type": "goal",
+       "updated_at": "2026-11-16T20:04:55.740953Z",
+       "version": 1,
+       "wall_clock": "2026-11-07T18:00:55Z"
+      }
+     ],
+     "next_cursor": null,
+     "seq": 411
+    }
+   },
+   "getBoxScore": {
+    "source": "https://statpad.dev/samples/nhl-panthers-at-capitals/boxscore.json",
+    "value": {
+     "game_id": "01a1e5f6-713e-7a47-b1d5-dbb74e828b61",
+     "period_scores": [],
+     "players": [
+      {
+       "game_id": "01a1e5f6-713e-7a47-b1d5-dbb74e828b61",
+       "player_id": "01a1e5f6-713e-7ad2-850c-82f129e7ee93",
+       "stats": {
+        "skaters": {
+         "hits": 0,
+         "goals": 1,
+         "shifts": 27,
+         "assists": 0,
+         "giveaways": 2,
+         "penalties": 0,
+         "takeaways": 1,
+         "plus_minus": -1,
+         "faceoff_pct": 66.7,
+         "time_on_ice": 1441,
+         "faceoffs_won": 2,
+         "missed_shots": 2,
+         "blocked_shots": 1,
+         "faceoffs_lost": 1,
+         "shots_on_goal": 3,
+         "shootout_goals": 0,
+         "penalty_minutes": 0,
+         "power_play_time_on_ice": 136,
+         "short_handed_time_on_ice": 350,
+         "even_strength_time_on_ice": 955
+        }
+       },
+       "team_id": "01a1e5f6-713e-7a4d-9388-212f2351fc48",
+       "version": 1
+      }
+     ],
+     "seq": 411,
+     "teams": []
+    }
+   },
+   "listGameRoster": {
+    "source": "https://statpad.dev/samples/nhl-panthers-at-capitals/roster.json",
+    "value": {
+     "data": [
+      {
+       "game_id": "01a1e5f6-713e-7a47-b1d5-dbb74e828b61",
+       "jersey": "72",
+       "player_id": "01a1e5f6-713e-7aa8-aee8-da5164c17c3a",
+       "position": "LW",
+       "starter": false,
+       "status": "active",
+       "team_id": "01a1e5f6-713e-7a4d-9388-212f2351fc48",
+       "version": 1
+      }
+     ],
+     "next_cursor": null,
+     "players": [
+      {
+       "abbr_name": null,
+       "bats": null,
+       "birth_date": null,
+       "birth_place": null,
+       "college": null,
+       "draft": null,
+       "first_name": "",
+       "full_name": "Anthony Beauvillier",
+       "height_in": null,
+       "id": "01a1e5f6-713e-7aa8-aee8-da5164c17c3a",
+       "last_name": "Beauvillier",
+       "primary_position": "LW",
+       "rookie_year": null,
+       "throws": null,
+       "updated_at": "2026-11-16T20:04:55.740953Z",
+       "version": 1,
+       "weight_lb": null
+      }
+     ],
+     "seq": 411
+    }
+   }
+  },
+  "baseball": {
+   "getGame": {
+    "source": "https://statpad.dev/samples/mlb-brewers-at-rays/game.json",
+    "value": {
+     "away_team": {
+      "active": true,
+      "alias": "MIL",
+      "alternate_color": "#FFC72C",
+      "color": "#13294B",
+      "id": "01a2335a-41d3-7c67-bed9-e33b8a82eb20",
+      "league": "mlb",
+      "market": "Milwaukee",
+      "name": "Brewers",
+      "updated_at": "2026-12-01T20:44:42.833906Z",
+      "venue_id": null,
+      "version": 1
+     },
+     "game": {
+      "attendance": null,
+      "away_score": 4,
+      "away_team_alias": "MIL",
+      "away_team_id": "01a2335a-41d3-7c67-bed9-e33b8a82eb20",
+      "away_team_market": "Milwaukee",
+      "away_team_name": "Brewers",
+      "coverage": "full",
+      "ended_at": "2026-10-29T03:13:13Z",
+      "game_type": "playoff",
+      "home_score": 1,
+      "home_team_alias": "TB",
+      "home_team_id": "01a2335a-41d3-7c62-9dbf-7ea42cec4a87",
+      "home_team_market": "Tampa Bay",
+      "home_team_name": "Rays",
+      "id": "01a2335a-41d3-7c5c-9a0b-5c565b0b6f26",
+      "league": "mlb",
+      "neutral_site": false,
+      "rescheduled_from_id": null,
+      "scheduled_at": "2026-10-29T00:00:00Z",
+      "season_id": "01a2335a-41de-78fa-8a63-0b071c215f92",
+      "started_at": "2026-10-29T00:08:58Z",
+      "status": "complete",
+      "title": "World Series - Game 5",
+      "updated_at": "2026-12-01T20:44:42.833906Z",
+      "venue_id": "01a2335a-41d3-7c6d-bdef-bcb0b7f9fe1c",
+      "version": 1,
+      "week_id": null
+     },
+     "home_team": {
+      "active": true,
+      "alias": "TB",
+      "alternate_color": "#8FBCE6",
+      "color": "#092C5C",
+      "id": "01a2335a-41d3-7c62-9dbf-7ea42cec4a87",
+      "league": "mlb",
+      "market": "Tampa Bay",
+      "name": "Rays",
+      "updated_at": "2026-12-01T20:44:42.833906Z",
+      "venue_id": null,
+      "version": 1
+     },
+     "live_state": {
+      "away_score": 4,
+      "baseball": {
+       "balls": 0,
+       "on_first": null,
+       "on_second": null,
+       "on_third": null,
+       "outs": 3,
+       "strikes": 0
+      },
+      "basketball": null,
+      "clock_running": null,
+      "clock_seconds": null,
+      "football": null,
+      "game_id": "01a2335a-41d3-7c5c-9a0b-5c565b0b6f26",
+      "hockey": null,
+      "home_score": 1,
+      "last_play_id": "01a2335a-41d4-7490-b6bf-993463e056af",
+      "period": 9,
+      "period_half": "bottom",
+      "possession_team_id": null,
+      "soccer": null,
+      "updated_at": "2026-12-01T20:44:42.833906Z",
+      "version": 1
+     },
+     "period_scores": [],
+     "seq": 579,
+     "venue": {
+      "capacity": null,
+      "city": "St. Petersburg",
+      "country": null,
+      "id": "01a2335a-41d3-7c6d-bdef-bcb0b7f9fe1c",
+      "name": "Tropicana Field",
+      "roof_type": null,
+      "state": "Florida",
+      "surface": null,
+      "timezone": null,
+      "version": 1
+     }
+    }
+   },
+   "listPlays": {
+    "source": "https://statpad.dev/samples/mlb-brewers-at-rays/plays.json",
+    "value": {
+     "data": [
+      {
+       "away_score": 1,
+       "baseball": {
+        "pitch": {
+         "balls": 2,
+         "batted_ball": null,
+         "challenge": null,
+         "outcome": "swinging_strike",
+         "outs": 2,
+         "pitch_number": 4,
+         "pitch_type": "four_seam",
+         "speed": 100,
+         "strikes": 1
+        },
+        "play_type": "pitch"
+       },
+       "basketball": null,
+       "clock_seconds": null,
+       "description": "Pitch 4 : Strike 2 Swinging",
+       "football": null,
+       "game_id": "01a2335a-41d3-7c5c-9a0b-5c565b0b6f26",
+       "group_id": "01a2335a-41d3-7d57-8271-cdb4aa25956c",
+       "hockey": null,
+       "home_score": 0,
+       "id": "01a2335a-41d4-7135-a81c-f0c2fca2d068",
+       "is_official": true,
+       "is_scoring": false,
+       "participants": [
+        {
+         "player_id": "01a2335a-41d3-7cb9-9ef1-f478d6089b94",
+         "role": "batter",
+         "team_id": "01a2335a-41d3-7c62-9dbf-7ea42cec4a87"
+        },
+        {
+         "player_id": "01a2335a-41d3-7cb6-a5d8-fe38bce3559f",
+         "role": "on_second",
+         "team_id": "01a2335a-41d3-7c62-9dbf-7ea42cec4a87"
+        },
+        {
+         "player_id": "01a2335a-41d3-7caf-9769-2958806bd0e9",
+         "role": "on_third",
+         "team_id": "01a2335a-41d3-7c62-9dbf-7ea42cec4a87"
+        },
+        {
+         "player_id": "01a2335a-41d3-7c91-a20d-eb3fc72c8fe5",
+         "role": "pitcher",
+         "team_id": "01a2335a-41d3-7c67-bed9-e33b8a82eb20"
+        }
+       ],
+       "period": 4,
+       "period_half": "bottom",
+       "points": 0,
+       "sequence": 705050037,
+       "soccer": null,
+       "team_id": "01a2335a-41d3-7c67-bed9-e33b8a82eb20",
+       "type": "pitch",
+       "updated_at": "2026-12-01T20:44:42.833906Z",
+       "version": 1,
+       "wall_clock": "2026-10-29T01:19:17Z"
+      }
+     ],
+     "next_cursor": null,
+     "seq": 579
+    }
+   },
+   "listPlayGroups": {
+    "source": "https://statpad.dev/samples/mlb-brewers-at-rays/play-groups.json",
+    "value": {
+     "data": [
+      {
+       "baseball": {
+        "balls": 1,
+        "batter_id": "01a2335a-41d3-7cb6-a5d8-fe38bce3559f",
+        "is_complete": true,
+        "outs_after": 1,
+        "outs_before": 1,
+        "pitcher_id": "01a2335a-41d3-7c95-a4a8-ff8c7c62981a",
+        "rbi": 0,
+        "result": "reached_on_error",
+        "strikes": 2
+       },
+       "football": null,
+       "game_id": "01a2335a-41d3-7c5c-9a0b-5c565b0b6f26",
+       "id": "01a2335a-41d3-7db2-a80e-c748e42421cb",
+       "kind": "at_bat",
+       "period": 7,
+       "period_half": "bottom",
+       "result": "Reached on Error",
+       "sequence": 54,
+       "team_id": "01a2335a-41d3-7c62-9dbf-7ea42cec4a87",
+       "updated_at": "2026-12-01T20:44:42.833906Z",
+       "version": 1
+      }
+     ],
+     "next_cursor": null,
+     "seq": 579
+    }
+   },
+   "getBoxScore": {
+    "source": "https://statpad.dev/samples/mlb-brewers-at-rays/boxscore.json",
+    "value": {
+     "game_id": "01a2335a-41d3-7c5c-9a0b-5c565b0b6f26",
+     "period_scores": [],
+     "players": [
+      {
+       "game_id": "01a2335a-41d3-7c5c-9a0b-5c565b0b6f26",
+       "player_id": "01a2335a-41d3-7c91-a20d-eb3fc72c8fe5",
+       "stats": {
+        "pitching": {
+         "hits": 2,
+         "runs": 0,
+         "walks": 1,
+         "pitches": 86,
+         "strikes": 58,
+         "home_runs": 0,
+         "strikeouts": 2,
+         "earned_runs": 0,
+         "outs_pitched": 17
+        }
+       },
+       "team_id": "01a2335a-41d3-7c67-bed9-e33b8a82eb20",
+       "version": 1
+      }
+     ],
+     "seq": 579,
+     "teams": []
+    }
+   },
+   "listGameRoster": {
+    "source": "https://statpad.dev/samples/mlb-brewers-at-rays/roster.json",
+    "value": {
+     "data": [
+      {
+       "game_id": "01a2335a-41d3-7c5c-9a0b-5c565b0b6f26",
+       "jersey": null,
+       "player_id": "01a2335a-41d3-7cbb-b962-1d8fae7788d8",
+       "position": "2B",
+       "starter": false,
+       "status": "active",
+       "team_id": "01a2335a-41d3-7c62-9dbf-7ea42cec4a87",
+       "version": 1
+      }
+     ],
+     "next_cursor": null,
+     "players": [
+      {
+       "abbr_name": null,
+       "bats": null,
+       "birth_date": null,
+       "birth_place": null,
+       "college": null,
+       "draft": null,
+       "first_name": "",
+       "full_name": "Garrett Cleavinger",
+       "height_in": null,
+       "id": "01a2335a-41d3-7cd0-bd8c-f209e8d94eb8",
+       "last_name": "",
+       "primary_position": "RP",
+       "rookie_year": null,
+       "throws": null,
+       "updated_at": "2026-12-01T20:44:42.833906Z",
+       "version": 1,
+       "weight_lb": null
+      }
+     ],
+     "seq": 579
+    }
+   }
+  },
+  "soccer": {
+   "getGame": {
+    "source": "https://statpad.dev/samples/epl-man-utd-aston-villa/game.json",
+    "value": {
+     "away_team": {
+      "active": true,
+      "alias": "AVL",
+      "id": "01a1eee7-199e-7dd0-b3af-8a700fc30fee",
+      "league": "epl",
+      "market": "Aston Villa",
+      "name": "Aston Villa",
+      "updated_at": "2026-11-18T13:44:45.213136Z",
+      "venue_id": null,
+      "version": 1
+     },
+     "game": {
+      "attendance": null,
+      "away_score": 4,
+      "away_team_alias": "AVL",
+      "away_team_id": "01a1eee7-199e-7dd0-b3af-8a700fc30fee",
+      "away_team_market": "Aston Villa",
+      "away_team_name": "Aston Villa",
+      "coverage": "full",
+      "ended_at": "2026-11-08T18:30:04Z",
+      "game_type": "regular",
+      "home_score": 4,
+      "home_team_alias": "MAN",
+      "home_team_id": "01a1eee7-199e-7dc0-8334-59d669371c01",
+      "home_team_market": "Manchester United",
+      "home_team_name": "Manchester United",
+      "id": "01a1eee7-199e-7db2-99d7-b07cfeb058aa",
+      "league": "epl",
+      "neutral_site": false,
+      "rescheduled_from_id": null,
+      "scheduled_at": "2026-11-08T16:30:00Z",
+      "season_id": "01a1eee7-19a5-7107-9f1a-8af5e9b06681",
+      "started_at": "2026-11-08T16:31:55Z",
+      "status": "complete",
+      "title": null,
+      "updated_at": "2026-11-18T13:44:45.213136Z",
+      "venue_id": "01a1eee7-199e-7de8-ad95-93a69e970152",
+      "version": 1,
+      "week_id": null
+     },
+     "home_team": {
+      "active": true,
+      "alias": "MAN",
+      "id": "01a1eee7-199e-7dc0-8334-59d669371c01",
+      "league": "epl",
+      "market": "Manchester United",
+      "name": "Manchester United",
+      "updated_at": "2026-11-18T13:44:45.213136Z",
+      "venue_id": null,
+      "version": 1
+     },
+     "live_state": {
+      "away_score": 4,
+      "baseball": null,
+      "basketball": null,
+      "clock_running": false,
+      "clock_seconds": null,
+      "football": null,
+      "game_id": "01a1eee7-199e-7db2-99d7-b07cfeb058aa",
+      "hockey": null,
+      "home_score": 4,
+      "last_play_id": "01a1eee7-199f-726c-9773-827460257d82",
+      "period": 2,
+      "period_half": null,
+      "possession_team_id": null,
+      "soccer": {
+       "added_minute": null,
+       "added_time_announced": null,
+       "away_formation": "4-2-3-1",
+       "away_red_cards": 0,
+       "away_shootout": null,
+       "home_formation": "4-2-3-1",
+       "home_red_cards": 0,
+       "home_shootout": null,
+       "minute": null
+      },
+      "updated_at": "2026-11-18T13:44:45.213136Z",
+      "version": 1
+     },
+     "period_scores": [],
+     "seq": 188,
+     "venue": {
+      "capacity": null,
+      "city": "Manchester",
+      "country": "England",
+      "id": "01a1eee7-199e-7de8-ad95-93a69e970152",
+      "name": "Old Trafford",
+      "roof_type": null,
+      "state": null,
+      "surface": null,
+      "timezone": null,
+      "version": 1
+     }
+    }
+   },
+   "listPlays": {
+    "source": "https://statpad.dev/samples/epl-man-utd-aston-villa/plays.json",
+    "value": {
+     "data": [
+      {
+       "away_score": 2,
+       "baseball": null,
+       "basketball": null,
+       "clock_seconds": null,
+       "description": "Goal: Youri Tielemans (Manchester United), left foot, assisted by Noussair Mazraoui. Manchester United 2, Aston Villa 2.",
+       "football": null,
+       "game_id": "01a1eee7-199e-7db2-99d7-b07cfeb058aa",
+       "group_id": null,
+       "hockey": null,
+       "home_score": 2,
+       "id": "01a1eee7-199f-70e1-9d75-52dffdb5434b",
+       "is_official": true,
+       "is_scoring": true,
+       "participants": [
+        {
+         "player_id": "01a1eee7-199e-7e11-ba09-2e3dce5f14ee",
+         "role": "assist",
+         "team_id": "01a1eee7-199e-7dc0-8334-59d669371c01"
+        },
+        {
+         "player_id": "01a1eee7-199e-7e2b-baf1-27884adbba4f",
+         "role": "scorer",
+         "team_id": "01a1eee7-199e-7dc0-8334-59d669371c01"
+        }
+       ],
+       "period": 1,
+       "period_half": null,
+       "points": 1,
+       "sequence": 1794158135000,
+       "soccer": {
+        "added_minute": null,
+        "body_part": "left_foot",
+        "end_x": 100,
+        "end_y": 48.7,
+        "field_x": 84.6,
+        "field_y": 49,
+        "is_shootout": false,
+        "minute": 44,
+        "play_type": "goal"
+       },
+       "team_id": "01a1eee7-199e-7dc0-8334-59d669371c01",
+       "type": "goal",
+       "updated_at": "2026-11-18T13:44:45.213136Z",
+       "version": 1,
+       "wall_clock": "2026-11-08T17:15:35Z"
+      }
+     ],
+     "next_cursor": null,
+     "seq": 188
+    }
+   },
+   "getBoxScore": {
+    "source": "https://statpad.dev/samples/epl-man-utd-aston-villa/boxscore.json",
+    "value": {
+     "game_id": "01a1eee7-199e-7db2-99d7-b07cfeb058aa",
+     "period_scores": [],
+     "players": [
+      {
+       "game_id": "01a1eee7-199e-7db2-99d7-b07cfeb058aa",
+       "player_id": "01a1eee7-199e-7dfb-8b98-5ad701b55c04",
+       "stats": {
+        "soccer": {
+         "sub_ins": 0,
+         "offsides": 0,
+         "own_goals": 0,
+         "red_cards": 0,
+         "appearances": 1,
+         "shots_faced": 0,
+         "total_goals": 0,
+         "total_shots": 0,
+         "goal_assists": 0,
+         "yellow_cards": 0,
+         "fouls_suffered": 0,
+         "goals_conceded": 2,
+         "fouls_committed": 0,
+         "shots_on_target": 0
+        }
+       },
+       "team_id": "01a1eee7-199e-7dc0-8334-59d669371c01",
+       "version": 1
+      }
+     ],
+     "seq": 188,
+     "teams": []
+    }
+   },
+   "listGameRoster": {
+    "source": "https://statpad.dev/samples/epl-man-utd-aston-villa/roster.json",
+    "value": {
+     "data": [
+      {
+       "game_id": "01a1eee7-199e-7db2-99d7-b07cfeb058aa",
+       "jersey": "15",
+       "player_id": "01a1eee7-199e-7e02-b6b7-e818c58fee68",
+       "position": "CD-R",
+       "starter": true,
+       "status": "active",
+       "team_id": "01a1eee7-199e-7dc0-8334-59d669371c01",
+       "version": 1
+      }
+     ],
+     "next_cursor": null,
+     "players": [
+      {
+       "abbr_name": null,
+       "bats": null,
+       "birth_date": null,
+       "birth_place": null,
+       "college": null,
+       "draft": null,
+       "first_name": "Taylor",
+       "full_name": "Taylor Harwood-Bellis",
+       "height_in": null,
+       "id": "01a1eee7-199e-7ec4-9432-fb0fb9dd5638",
+       "last_name": "Harwood-Bellis",
+       "primary_position": "RB",
+       "rookie_year": null,
+       "throws": null,
+       "updated_at": "2026-11-18T13:44:45.213136Z",
+       "version": 1,
+       "weight_lb": null
+      }
+     ],
+     "seq": 188
+    }
+   }
+  }
+ }
+}

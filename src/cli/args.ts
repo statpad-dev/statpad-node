@@ -5,6 +5,7 @@ export interface Args {
   words: string[];
   spec: string | undefined;
   baseUrl: string | undefined;
+  key: string | undefined;
   method: string | undefined;
   data: string | undefined;
   /** `-q name=value` pairs. */
@@ -35,6 +36,7 @@ const switches = {
 const options = {
   '--spec': 'spec',
   '--base-url': 'baseUrl',
+  '--key': 'key',
   '--method': 'method',
   '-X': 'method',
   '--data': 'data',
@@ -46,6 +48,7 @@ export function parseArgs(argv: string[]): Args {
     words: [],
     spec: undefined,
     baseUrl: undefined,
+    key: undefined,
     method: undefined,
     data: undefined,
     query: [],

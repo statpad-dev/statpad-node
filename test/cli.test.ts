@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 
 import { run } from '../src/cli/run.js';
+import samples from '../src/cli/samples.json' with { type: 'json' };
 import type { Node } from '../src/cli/spec.js';
 
 const json = (status: number, body: unknown, headers: Record<string, string> = {}) =>
@@ -151,6 +152,22 @@ describe('calling an endpoint', () => {
     expect(code).toBe(1);
   });
 
+  it('takes the key from --key first, and never prints it', async () => {
+    const { requests } = await cli(['leagues', '--key', 'sk_flag'], { responses: [json(200, leagues)] });
+    expect(requests[0]!.headers.get('Authorization')).toBe('Bearer sk_flag');
+
+    const bad = await cli(['leagues', '--key', 'sk_se\ncret']);
+    expect(bad.code).toBe(1);
+    expect(bad.stdout + bad.stderr).not.toContain('cret');
+  });
+
+  it('prints its own failures as problem JSON too, except in a terminal', async () => {
+    const piped = await cli(['nope']);
+    expect(JSON.parse(piped.stdout)).toMatchObject({ code: 'usage', detail: expect.stringContaining('has no endpoint "nope"') });
+    expect((await cli(['nope'], { columns: 80 })).stdout).toBe('');
+    expect(JSON.parse((await cli(['leagues', '--key', 'a\nb'])).stdout).code).toBe('request_failed');
+  });
+
   it('refuses an unknown endpoint, flag, or missing key without a request', async () => {
     for (const [argv, env, message] of [
       [['nfl', 'boxscore'], {}, 'statpad <league> games <game_id> boxscore'],
@@ -176,6 +193,19 @@ describe('calling an endpoint', () => {
 
 describe('checking a response against the spec', () => {
   const wrong = { data: [{ ...leagues.data[0], alias: 7 }] };
+
+  it('accepts the recorded responses', async () => {
+    const paths = { getGame: [], listPlays: ['plays'], listPlayGroups: ['play-groups'], getBoxScore: ['boxscore'], listGameRoster: ['roster'] };
+    const alias = { football: 'nfl', basketball: 'nba', hockey: 'nhl', baseball: 'mlb', soccer: 'epl' };
+    for (const [sport, examples] of Object.entries(samples.examples)) {
+      for (const [operation, { value }] of Object.entries(examples)) {
+        const words = [alias[sport as keyof typeof alias], 'games', 'id', ...paths[operation as keyof typeof paths]];
+        const { code, stdout, stderr } = await cli([...words, '--strict'], { responses: [json(200, value)] });
+        expect({ code, stderr }, `${sport} ${operation}`).toEqual({ code: 0, stderr: '' });
+        expect(JSON.parse(stdout)).toEqual(value);
+      }
+    }
+  });
 
   it('says where the response differs, and exits 3 with --strict', async () => {
     const loose = await cli(['leagues'], { responses: [json(200, wrong)] });
@@ -299,6 +329,19 @@ describe('describe', () => {
     }
     expect(JSON.parse((await cli(['describe', 'boxscore'])).stdout).operation).toBe('getBoxScore');
     expect(await cli(['describe', 'roster'])).toMatchObject({ code: 2, stderr: expect.stringContaining('fits several endpoints') });
+  });
+
+  it("shows a recorded example from the league's sport, or else the spec's", async () => {
+    const nba = JSON.parse((await cli(['describe', 'nba', 'games', 'id', 'plays'])).stdout).response;
+    expect(nba.example.data[0].basketball).not.toBeNull();
+    expect(nba.example_source).toContain('https://statpad.dev/samples/nba-lakers-at-hawks/plays.json');
+    expect(JSON.parse((await cli(['describe', 'listPlays'])).stdout).response.example_source).toBe('spec');
+  });
+
+  it('describes an endpoint for --help, and keeps an unreleased one hidden', async () => {
+    expect(JSON.parse((await cli(['nfl', 'games', '--help'])).stdout).operation).toBe('listGames');
+    expect(await cli(['nfl', 'gadgets', '--help', '--spec', draft])).toMatchObject({ code: 2 });
+    expect((await cli(['--help'])).stdout).toContain('Exit codes: 0 success');
   });
 
   it('describes every operation in the bundled spec, with references that resolve', async () => {
