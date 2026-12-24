@@ -236,7 +236,7 @@ The TypeScript type of `data` doesn't include `undefined`, so the compiler won't
 
 ## Versioning
 
-The SDK follows [semantic versioning](https://semver.org). Until 1.0, a minor release can include breaking changes, so pin a minor version, such as `~0.2.0`.
+The SDK follows [semantic versioning](https://semver.org). Until 1.0, a minor release can include breaking changes, so pin a minor version, such as `~0.3.0`.
 
 ## Support
 
