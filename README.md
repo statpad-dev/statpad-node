@@ -54,14 +54,14 @@ npx @statpad/sdk nfl games --date 2026-12-25
 npx @statpad/sdk describe nfl games
 ```
 
-With `@statpad/sdk` installed in your project, `npx statpad` runs the same command. The words after `statpad` are the endpoint's path without `/v1`, and the flags are its parameters:
+With `@statpad/sdk` installed in your project, `npx @statpad/sdk` runs the installed version. The words after `@statpad/sdk` are the endpoint's path without `/v1`, and the flags are its parameters:
 
 | Command | What it does |
 | --- | --- |
-| `statpad nfl games --date 2026-12-25` | Calls `GET /v1/nfl/games?date=2026-12-25`. |
-| `statpad describe nfl games` | Shows the parameters, the response's JSON Schema and an example, recorded from a real game where there is one, without a request or a key. `describe listGames` and `describe games` work too. |
-| `statpad list` | Lists the endpoints. |
-| `statpad get v1/nfl/games` | Calls any path, including one the spec doesn't describe. `post`, `put`, `patch` and `delete` work the same way, with a body in `--data`. |
+| `npx @statpad/sdk nfl games --date 2026-12-25` | Calls `GET /v1/nfl/games?date=2026-12-25`. |
+| `npx @statpad/sdk describe nfl games` | Shows the parameters, the response's JSON Schema and an example, recorded from a real game where there is one, without a request or a key. `describe listGames` and `describe games` work too. |
+| `npx @statpad/sdk list` | Lists the endpoints. |
+| `npx @statpad/sdk get v1/nfl/games` | Calls any path, including one the spec doesn't describe. `post`, `put`, `patch` and `delete` work the same way, with a body in `--data`. |
 
 The response goes to stdout. It is unchanged when you pipe it, and laid out to read in a terminal; `--json` and `--pretty` choose one. Notes go to stderr. A failed command prints problem JSON, from the API or, with the `code` `usage`, `request_failed` or `internal`, from the command itself. The command compares every response with the API's OpenAPI spec and says where they differ.
 
@@ -77,12 +77,12 @@ The response goes to stdout. It is unchanged when you pipe it, and laid out to r
 The spec in the package describes the endpoints open to every account. To use one that isn't in it yet, pass another OpenAPI 3.1 document with `--spec`, or set `STATPAD_SPEC`. It can be a file or a URL, and can refer to other files beside it:
 
 ```sh
-statpad --spec ./openapi.yaml describe nfl games
+npx @statpad/sdk --spec ./openapi.yaml describe nfl games
 ```
 
 `list`, `describe` and the commands then come from that document. A note on stderr names it, and `describe` and `list` report it in their `spec` field. `list` and `describe` leave out what the document marks `x-unreleased: true` until you add `--preview`. Calling such an endpoint needs no flag, but works only with a key that has access to it. `--base-url` or `STATPAD_BASE_URL` sends requests to another server.
 
-Run `statpad --help` for every option.
+Run `npx @statpad/sdk --help` for every option.
 
 ## What the client covers
 
@@ -236,7 +236,7 @@ The TypeScript type of `data` doesn't include `undefined`, so the compiler won't
 
 ## Versioning
 
-The SDK follows [semantic versioning](https://semver.org). Until 1.0, a minor release can include breaking changes, so pin a minor version, such as `~0.3.0`.
+The SDK follows [semantic versioning](https://semver.org). Until 1.0, a minor release can include breaking changes, so pin a minor version, such as `~0.4.0`.
 
 ## Support
 
