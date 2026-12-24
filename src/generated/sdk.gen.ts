@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client/index.js';
-import type { CreateWebhookEndpointData, CreateWebhookEndpointErrors, CreateWebhookEndpointResponses, DeleteWebhookEndpointData, DeleteWebhookEndpointErrors, DeleteWebhookEndpointResponses, GetBoxScoreData, GetBoxScoreErrors, GetBoxScoreResponses, GetDepthChartData, GetDepthChartErrors, GetDepthChartResponses, GetGameData, GetGameErrors, GetGameResponses, GetPlayerData, GetPlayerErrors, GetPlayerResponses, GetStandingsData, GetStandingsErrors, GetStandingsResponses, GetTeamData, GetTeamErrors, GetTeamResponses, GetTeamRosterData, GetTeamRosterErrors, GetTeamRosterResponses, GetWebhookDeliveryData, GetWebhookDeliveryErrors, GetWebhookDeliveryResponses, GetWebhookEndpointData, GetWebhookEndpointErrors, GetWebhookEndpointResponses, ListChangedEntitiesData, ListChangedEntitiesErrors, ListChangedEntitiesResponses, ListGameChangesData, ListGameChangesErrors, ListGameChangesResponses, ListGameRosterData, ListGameRosterErrors, ListGameRosterResponses, ListGamesData, ListGamesErrors, ListGamesResponses, ListInjuriesData, ListInjuriesErrors, ListInjuriesResponses, ListLeadersData, ListLeadersErrors, ListLeadersResponses, ListLeaguesData, ListLeaguesErrors, ListLeaguesResponses, ListPlayerStatsData, ListPlayerStatsErrors, ListPlayerStatsResponses, ListPlayGroupsData, ListPlayGroupsErrors, ListPlayGroupsResponses, ListPlaysData, ListPlaysErrors, ListPlaysResponses, ListTeamsData, ListTeamsErrors, ListTeamsResponses, ListTransactionsData, ListTransactionsErrors, ListTransactionsResponses, ListWebhookDeliveriesData, ListWebhookDeliveriesErrors, ListWebhookDeliveriesResponses, ListWebhookEndpointsData, ListWebhookEndpointsErrors, ListWebhookEndpointsResponses, ListWeeksData, ListWeeksErrors, ListWeeksResponses, ResendWebhookDeliveryData, ResendWebhookDeliveryErrors, ResendWebhookDeliveryResponses, RotateWebhookEndpointSecretData, RotateWebhookEndpointSecretErrors, RotateWebhookEndpointSecretResponses, SendWebhookTestEventData, SendWebhookTestEventErrors, SendWebhookTestEventResponses, UpdateWebhookEndpointData, UpdateWebhookEndpointErrors, UpdateWebhookEndpointResponses } from './types.gen.js';
+import type { CreateWebhookEndpointData, CreateWebhookEndpointErrors, CreateWebhookEndpointResponses, DeleteWebhookEndpointData, DeleteWebhookEndpointErrors, DeleteWebhookEndpointResponses, GetBoxScoreData, GetBoxScoreErrors, GetBoxScoreResponses, GetDepthChartData, GetDepthChartErrors, GetDepthChartResponses, GetGameData, GetGameErrors, GetGameResponses, GetPlayerData, GetPlayerErrors, GetPlayerResponses, GetStandingsData, GetStandingsErrors, GetStandingsResponses, GetTeamData, GetTeamErrors, GetTeamResponses, GetTeamRosterData, GetTeamRosterErrors, GetTeamRosterResponses, GetWebhookDeliveryData, GetWebhookDeliveryErrors, GetWebhookDeliveryResponses, GetWebhookEndpointData, GetWebhookEndpointErrors, GetWebhookEndpointResponses, ListChangedEntitiesData, ListChangedEntitiesErrors, ListChangedEntitiesResponses, ListGameChangesData, ListGameChangesErrors, ListGameChangesResponses, ListGameRosterData, ListGameRosterErrors, ListGameRosterResponses, ListGamesData, ListGamesErrors, ListGamesResponses, ListInjuriesData, ListInjuriesErrors, ListInjuriesResponses, ListLeadersData, ListLeadersErrors, ListLeadersResponses, ListLeaguesData, ListLeaguesErrors, ListLeaguesResponses, ListPlayersData, ListPlayersErrors, ListPlayersResponses, ListPlayerStatsData, ListPlayerStatsErrors, ListPlayerStatsResponses, ListPlayGroupsData, ListPlayGroupsErrors, ListPlayGroupsResponses, ListPlaysData, ListPlaysErrors, ListPlaysResponses, ListTeamsData, ListTeamsErrors, ListTeamsResponses, ListTransactionsData, ListTransactionsErrors, ListTransactionsResponses, ListWebhookDeliveriesData, ListWebhookDeliveriesErrors, ListWebhookDeliveriesResponses, ListWebhookEndpointsData, ListWebhookEndpointsErrors, ListWebhookEndpointsResponses, ListWeeksData, ListWeeksErrors, ListWeeksResponses, ResendWebhookDeliveryData, ResendWebhookDeliveryErrors, ResendWebhookDeliveryResponses, RotateWebhookEndpointSecretData, RotateWebhookEndpointSecretErrors, RotateWebhookEndpointSecretResponses, SendWebhookTestEventData, SendWebhookTestEventErrors, SendWebhookTestEventResponses, UpdateWebhookEndpointData, UpdateWebhookEndpointErrors, UpdateWebhookEndpointResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -603,6 +603,25 @@ export class Players extends HeyApiClient {
     }) {
         super(args);
         Players.__registry.set(this, args?.key);
+    }
+    
+    /**
+     * List players or search them by name
+     *
+     * Every player the league's game rosters, team rosters, depth charts, injury reports or season
+     * stats hold, or with `search` only those whose name matches.
+     *
+     * Team rosters are kept all year, so MLB and the WNBA list the players on their clubs' rosters
+     * now, while their games and season stats start with their 2027 seasons. When a league's
+     * players can't be read, the answer is a 503 whose `Retry-After` says when to try again.
+     *
+     */
+    public listPlayers<ThrowOnError extends boolean = true>(options: Options<ListPlayersData, ThrowOnError>): RequestResult<ListPlayersResponses, ListPlayersErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ListPlayersResponses, ListPlayersErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/{league}/players',
+            ...options
+        });
     }
     
     /**

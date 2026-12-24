@@ -703,6 +703,70 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/{league}/players:
+    get:
+      operationId: listPlayers
+      tags: [Players]
+      summary: List players or search them by name
+      description: |
+        Every player the league's game rosters, team rosters, depth charts, injury reports or season
+        stats hold, or with `search` only those whose name matches.
+
+        Team rosters are kept all year, so MLB and the WNBA list the players on their clubs' rosters
+        now, while their games and season stats start with their 2027 seasons. When a league's
+        players can't be read, the answer is a 503 whose `Retry-After` says when to try again.
+      parameters:
+        - {$ref: "#/components/parameters/League"}
+        - name: search
+          in: query
+          description: |
+            A name or part of one, from 2 letters to 100 characters and at most 8 words. Case, accents
+            and punctuation don't matter, and words match in any order from their start, so `mahomes`,
+            `pat mah` and `Mahomes, Patrick` all find Patrick Mahomes. One word of three letters or
+            more by itself is also found inside a name, after the names that start with it. Well-known
+            nicknames work too.
+
+            Add a team, position or jersey number to tell players apart, as in `Allen BUF`,
+            `Smith Eagles WR`, `Gabriel center back` or `Judge 99`. Only players it is true of are
+            returned. Other words, as in `that receiver Smith on the Eagles` or `Mahomes stats`, are left
+            out when nobody is found with them.
+
+            When no name fits well, players with one much like it are returned with `match` set to
+            `suggestion`: one or two words are a letter or two off, or spelled the way the name sounds,
+            as in `Drew Dowdy` for Drew Doughty.
+
+            Send the same `search` with every `cursor`. A cursor from another search or league is a
+            400, and so is one from before the league's players last changed.
+          schema: {type: string}
+          example: mahomes
+        - {$ref: "#/components/parameters/IfNoneMatch"}
+        - {$ref: "#/components/parameters/Cursor"}
+        - {$ref: "#/components/parameters/Limit"}
+      responses:
+        "200":
+          description: |
+            A page of players with their current teams, ordered by last name, then first name. With
+            `search`, the closest matches come first, and those that match equally well are ordered by
+            how much they have played or produced lately.
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/PlayerList"}
+              examples:
+                listPlayers:
+                  summary: "Two NHL players the search may mean"
+                  value: {"ambiguous": true, "data": [{"id": "01a1e75f-91e4-77fc-b673-2230ba7f430d", "full_name": "Elias Pettersson", "first_name": "Elias", "last_name": "Pettersson", "primary_position": "C", "team_id": "01a1e5b0-8f12-7720-b5c4-4ab96a0de5bc", "match": "exact"}, {"id": "01a1e761-8b50-705a-bf1a-bff7b7382a3c", "full_name": "Elias N. Pettersson", "first_name": "Elias N.", "last_name": "Pettersson", "primary_position": "D", "team_id": "01a1e5b0-8f12-7720-b5c4-4ab96a0de5bc", "match": "partial"}], "teams": [{"id": "01a1e5b0-8f12-7720-b5c4-4ab96a0de5bc", "league": "nhl", "alias": "VAN", "market": "Vancouver", "name": "Canucks", "active": true, "color": "#003E7E", "alternate_color": "#008752", "venue_id": null, "version": 2, "updated_at": "2026-11-18T16:53:55.075489Z"}], "next_cursor": null}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
   /v1/{league}/players/{player_id}:
     get:
       operationId: getPlayer
@@ -1713,6 +1777,47 @@ components:
       required: [team]
       properties:
         team: {$ref: "#/components/schemas/Team"}
+    PlayerListing:
+      type: object
+      description: What tells one player from another. Read the player by `id` for the rest.
+      required: [id, full_name, first_name, last_name, primary_position, team_id, match]
+      properties:
+        id: {type: string, format: uuid}
+        full_name: {type: string}
+        first_name: {type: string}
+        last_name: {type: string}
+        primary_position: {type: [string, "null"], examples: [QB]}
+        team_id: {type: [string, "null"], format: uuid, description: "The team in this league whose roster the player is on today, or null when Statpad has none."}
+        match:
+          description: How the player matches `search`, or null without one.
+          oneOf:
+            - {$ref: "#/components/schemas/PlayerMatch"}
+            - {type: "null"}
+    PlayerMatch:
+      type: string
+      enum: [exact, nickname, partial, suggestion]
+      description: |
+        - `exact`: the search has the player's whole name, in any order.
+        - `nickname`: the search is a nickname on Statpad's list, such as `SGA`.
+        - `partial`: the search has part of the name, such as the last name, or the whole name when
+          only one of them has a suffix such as Jr. Check that it is who you mean.
+        - `suggestion`: nobody has the name searched for, and this one is spelled or sounds much like it. Confirm
+          it before you use the player.
+    PlayerList:
+      type: object
+      required: [data, teams, ambiguous, next_cursor]
+      properties:
+        data: {type: array, items: {$ref: "#/components/schemas/PlayerListing"}}
+        teams: {type: array, items: {$ref: "#/components/schemas/Team"}}
+        ambiguous:
+          type: [boolean, "null"]
+          description: |
+            True when `search` may mean another player as well as the first one, even if `limit`
+            leaves the other out. That includes a first player with exactly the name searched for, when
+            the name is most of another's: `Elias Pettersson` may also be Elias N. Pettersson, and
+            `Josh Williams` Joshua Williams. Tell them apart by team and position, or search with more
+            of the name. Null without `search`.
+        next_cursor: {$ref: "#/components/schemas/NextCursor"}
     PlayerDetail:
       type: object
       required: [player]

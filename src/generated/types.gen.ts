@@ -108,6 +108,51 @@ export type TeamDetail = {
     team: Team;
 };
 
+/**
+ * What tells one player from another. Read the player by `id` for the rest.
+ */
+export type PlayerListing = {
+    id: string;
+    full_name: string;
+    first_name: string;
+    last_name: string;
+    primary_position: string | null;
+    /**
+     * The team in this league whose roster the player is on today, or null when Statpad has none.
+     */
+    team_id: string | null;
+    /**
+     * How the player matches `search`, or null without one.
+     */
+    match: PlayerMatch | null;
+};
+
+/**
+ * - `exact`: the search has the player's whole name, in any order.
+ * - `nickname`: the search is a nickname on Statpad's list, such as `SGA`.
+ * - `partial`: the search has part of the name, such as the last name, or the whole name when
+ * only one of them has a suffix such as Jr. Check that it is who you mean.
+ * - `suggestion`: nobody has the name searched for, and this one is spelled or sounds much like it. Confirm
+ * it before you use the player.
+ *
+ */
+export type PlayerMatch = 'exact' | 'nickname' | 'partial' | 'suggestion';
+
+export type PlayerList = {
+    data: Array<PlayerListing>;
+    teams: Array<Team>;
+    /**
+     * True when `search` may mean another player as well as the first one, even if `limit`
+     * leaves the other out. That includes a first player with exactly the name searched for, when
+     * the name is most of another's: `Elias Pettersson` may also be Elias N. Pettersson, and
+     * `Josh Williams` Joshua Williams. Tell them apart by team and position, or search with more
+     * of the name. Null without `search`.
+     *
+     */
+    ambiguous: boolean | null;
+    next_cursor: NextCursor;
+};
+
 export type PlayerDetail = {
     player: Player;
 };
@@ -2982,6 +3027,108 @@ export type GetDepthChartResponses = {
 };
 
 export type GetDepthChartResponse = GetDepthChartResponses[keyof GetDepthChartResponses];
+
+export type ListPlayersData = {
+    body?: never;
+    headers?: {
+        /**
+         * An `ETag` from an earlier response. When it still matches, the response is 304 with no body.
+         */
+        'If-None-Match'?: string;
+    };
+    path: {
+        /**
+         * The league's alias.
+         */
+        league: LeagueAlias;
+    };
+    query?: {
+        /**
+         * A name or part of one, from 2 letters to 100 characters and at most 8 words. Case, accents
+         * and punctuation don't matter, and words match in any order from their start, so `mahomes`,
+         * `pat mah` and `Mahomes, Patrick` all find Patrick Mahomes. One word of three letters or
+         * more by itself is also found inside a name, after the names that start with it. Well-known
+         * nicknames work too.
+         *
+         * Add a team, position or jersey number to tell players apart, as in `Allen BUF`,
+         * `Smith Eagles WR`, `Gabriel center back` or `Judge 99`. Only players it is true of are
+         * returned. Other words, as in `that receiver Smith on the Eagles` or `Mahomes stats`, are left
+         * out when nobody is found with them.
+         *
+         * When no name fits well, players with one much like it are returned with `match` set to
+         * `suggestion`: one or two words are a letter or two off, or spelled the way the name sounds,
+         * as in `Drew Dowdy` for Drew Doughty.
+         *
+         * Send the same `search` with every `cursor`. A cursor from another search or league is a
+         * 400, and so is one from before the league's players last changed.
+         *
+         */
+        search?: string;
+        /**
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
+         */
+        cursor?: string;
+        /**
+         * Page size.
+         */
+        limit?: number;
+    };
+    url: '/v1/{league}/players';
+};
+
+export type ListPlayersErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such game, team, player or season in this league, or the team has no depth chart
+     * (`not_found`).
+     *
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type ListPlayersError = ListPlayersErrors[keyof ListPlayersErrors];
+
+export type ListPlayersResponses = {
+    /**
+     * A page of players with their current teams, ordered by last name, then first name. With
+     * `search`, the closest matches come first, and those that match equally well are ordered by
+     * how much they have played or produced lately.
+     *
+     */
+    200: PlayerList;
+};
+
+export type ListPlayersResponse = ListPlayersResponses[keyof ListPlayersResponses];
 
 export type GetPlayerData = {
     body?: never;
