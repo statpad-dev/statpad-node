@@ -621,6 +621,27 @@ export type Game = {
     game_type: 'regular' | 'playoff' | 'preseason' | 'exhibition' | 'allstar';
     status: GameStatus;
     /**
+     * How to show the game. `pregame`: it hasn't begun, so show the start time. `live`: it is
+     * on, including halftime and a delay, so show the score. `final`: it is over and has a
+     * result. `off`: it is postponed, suspended or cancelled, and isn't being played now. It
+     * follows from `status` alone and is a layout, not a label: read `status` for the words,
+     * such as halftime, delayed or postponed. A game whose start is delayed is `live` before
+     * its first play, with `started` false.
+     *
+     */
+    phase: 'pregame' | 'live' | 'final' | 'off';
+    /**
+     * Whether play has begun, as far as the feed shows. Always false when `phase` is `pregame`
+     * and true when it is `final`. It tells a game postponed or cancelled partway from one that
+     * never began, and a delay during play from a delayed start. For those games, true needs a
+     * play with a time, or a score (above 0-0 for a delay), so false means no sign of play, not
+     * proof there was none. A postponed game scheduled again under the same id goes back to
+     * false while `started_at` keeps the first attempt's time, so don't work one out from the
+     * other.
+     *
+     */
+    started: boolean;
+    /**
      * How much the feed covers. `full` has play-by-play; `score_only` has the score alone.
      */
     coverage: 'full' | 'basic' | 'score_only';
@@ -911,8 +932,9 @@ export type HockeySituation = {
     away_shootout: number | null;
     /**
      * Skaters the home team has on the ice, not counting its goalie, so 6 with the goalie pulled for an
-     * extra attacker. Null when unknown, between periods and until a period's opening faceoff, in a
-     * shootout and after the game, and for a goalie pulled while short-handed. Changes journaled before the field existed leave it out.
+     * extra attacker. During a stoppage it keeps the last count seen in play. Null when unknown, between
+     * periods and until play is under way in a period, in a shootout and after the game, and for a goalie
+     * pulled while short-handed. Changes journaled before the field existed leave it out.
      *
      */
     home_skaters?: number | null;
@@ -1402,9 +1424,18 @@ export type TeamGameStats = {
 
 /**
  * A player's totals for one season and category. `team_id` null is the total across teams.
+ *
+ * College football has one line for the whole season, bowls and playoff included, whose
+ * `season_type` is `REG`.
+ *
  */
 export type PlayerSeasonStats = {
     season_id: string;
+    /**
+     * The year the season starts, so the 2026-27 NBA season is 2026.
+     */
+    season_year: number;
+    season_type: SeasonType;
     player_id: string;
     team_id: string | null;
     category: string;
@@ -1856,7 +1887,7 @@ export type EndpointId = string;
 export type DeliveryId = string;
 
 /**
- * `next_cursor` from the previous page. Omit it for the first page.
+ * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
  */
 export type Cursor = string;
 
@@ -2053,7 +2084,7 @@ export type ListGamesData = {
          */
         week?: 'current';
         /**
-         * `next_cursor` from the previous page. Omit it for the first page.
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
          */
         cursor?: string;
         /**
@@ -2282,7 +2313,7 @@ export type ListPlaysData = {
     };
     query?: {
         /**
-         * `next_cursor` from the previous page. Omit it for the first page.
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
          */
         cursor?: string;
         /**
@@ -2361,7 +2392,7 @@ export type ListPlayGroupsData = {
     };
     query?: {
         /**
-         * `next_cursor` from the previous page. Omit it for the first page.
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
          */
         cursor?: string;
         /**
@@ -2510,7 +2541,7 @@ export type ListGameRosterData = {
     };
     query?: {
         /**
-         * `next_cursor` from the previous page. Omit it for the first page.
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
          */
         cursor?: string;
         /**
@@ -2667,7 +2698,7 @@ export type ListTeamsData = {
     };
     query?: {
         /**
-         * `next_cursor` from the previous page. Omit it for the first page.
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
          */
         cursor?: string;
         /**
@@ -2820,7 +2851,7 @@ export type GetTeamRosterData = {
          */
         date?: string;
         /**
-         * `next_cursor` from the previous page. Omit it for the first page.
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
          */
         cursor?: string;
         /**
@@ -3041,7 +3072,7 @@ export type ListPlayerStatsData = {
          */
         season_type?: SeasonType;
         /**
-         * `next_cursor` from the previous page. Omit it for the first page.
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
          */
         cursor?: string;
         /**
@@ -3123,7 +3154,7 @@ export type ListInjuriesData = {
          */
         team_id?: string;
         /**
-         * `next_cursor` from the previous page. Omit it for the first page.
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
          */
         cursor?: string;
         /**
@@ -3199,7 +3230,7 @@ export type ListTransactionsData = {
          */
         since: string;
         /**
-         * `next_cursor` from the previous page. Omit it for the first page.
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
          */
         cursor?: string;
         /**
@@ -3302,7 +3333,7 @@ export type ListLeadersData = {
          */
         qualifier_min?: number;
         /**
-         * `next_cursor` from the previous page. Omit it for the first page.
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
          */
         cursor?: string;
         /**
@@ -3382,7 +3413,7 @@ export type ListChangedEntitiesData = {
          */
         to?: string;
         /**
-         * `next_cursor` from the previous page. Omit it for the first page.
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
          */
         cursor?: string;
         /**

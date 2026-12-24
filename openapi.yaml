@@ -25,7 +25,7 @@ info:
     and values you don't know. The stream and the changes feed replay an old change as it was
     stored, without fields added after it. Treat a missing field as null.
 
-    **Pagination.** Pass `next_cursor` back as `cursor` until it's null. Cursors don't expire.
+    **Pagination.** Pass `next_cursor` back as `cursor`, with the same path and filters, until it's null. Cursors don't expire.
     Each page is read when you request it, so an entity that changes while you page can move
     between pages.
 
@@ -316,7 +316,7 @@ paths:
               examples:
                 listGames:
                   summary: "Jacksonville at Baltimore, NFL week 9, after the final"
-                  value: {"data": [{"id": "01a1b987-644f-7459-b8e0-810b314f71da", "title": null, "league": "nfl", "status": "complete", "version": 1, "week_id": "01a1b987-6455-7bc9-a76a-fb7382f87aa5", "coverage": "full", "ended_at": null, "venue_id": "01a1b987-6457-74b4-84be-105aa41bda9b", "game_type": "regular", "season_id": "01a1b987-6453-7f24-8b50-864e0733cdcd", "attendance": null, "away_score": 33, "home_score": 10, "started_at": null, "updated_at": "2026-11-08T05:00:20.428452Z", "away_team_id": "01a1b987-6452-7f29-ac56-aab66006a3f5", "home_team_id": "01a1b987-6450-7c2a-898a-4dfae5a45300", "neutral_site": false, "scheduled_at": "2026-11-06T01:15:00Z", "away_team_name": "Jaguars", "home_team_name": "Ravens", "away_team_alias": "JAX", "home_team_alias": "BAL", "away_team_market": "Jacksonville", "home_team_market": "Baltimore", "rescheduled_from_id": null}], "live_states": [{"period": 4, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "01a1b987-644f-7459-b8e0-810b314f71da", "version": 1, "football": {"down": null, "yardline": null, "yards_to_go": null, "away_timeouts": null, "home_timeouts": null}, "away_score": 33, "home_score": 10, "updated_at": "2026-11-08T05:00:20.428452Z", "period_half": null, "last_play_id": null, "clock_running": null, "clock_seconds": 0, "possession_team_id": null}], "teams": [{"id": "01a1b987-6450-7c2a-898a-4dfae5a45300", "name": "Ravens", "alias": "BAL", "active": true, "league": "nfl", "market": "Baltimore", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.428452Z"}, {"id": "01a1b987-6452-7f29-ac56-aab66006a3f5", "name": "Jaguars", "alias": "JAX", "active": true, "league": "nfl", "market": "Jacksonville", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.428452Z"}], "next_cursor": null}
+                  value: {"data": [{"id": "01a1b987-644f-7459-b8e0-810b314f71da", "title": null, "league": "nfl", "status": "complete", "phase": "final", "started": true, "version": 1, "week_id": "01a1b987-6455-7bc9-a76a-fb7382f87aa5", "coverage": "full", "ended_at": null, "venue_id": "01a1b987-6457-74b4-84be-105aa41bda9b", "game_type": "regular", "season_id": "01a1b987-6453-7f24-8b50-864e0733cdcd", "attendance": null, "away_score": 33, "home_score": 10, "started_at": null, "updated_at": "2026-11-08T05:00:20.428452Z", "away_team_id": "01a1b987-6452-7f29-ac56-aab66006a3f5", "home_team_id": "01a1b987-6450-7c2a-898a-4dfae5a45300", "neutral_site": false, "scheduled_at": "2026-11-06T01:15:00Z", "away_team_name": "Jaguars", "home_team_name": "Ravens", "away_team_alias": "JAX", "home_team_alias": "BAL", "away_team_market": "Jacksonville", "home_team_market": "Baltimore", "rescheduled_from_id": null}], "live_states": [{"period": 4, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "01a1b987-644f-7459-b8e0-810b314f71da", "version": 1, "football": {"down": null, "yardline": null, "yards_to_go": null, "away_timeouts": null, "home_timeouts": null}, "away_score": 33, "home_score": 10, "updated_at": "2026-11-08T05:00:20.428452Z", "period_half": null, "last_play_id": null, "clock_running": null, "clock_seconds": 0, "possession_team_id": null}], "teams": [{"id": "01a1b987-6450-7c2a-898a-4dfae5a45300", "name": "Ravens", "alias": "BAL", "active": true, "league": "nfl", "market": "Baltimore", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.428452Z"}, {"id": "01a1b987-6452-7f29-ac56-aab66006a3f5", "name": "Jaguars", "alias": "JAX", "active": true, "league": "nfl", "market": "Jacksonville", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.428452Z"}], "next_cursor": null}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -390,7 +390,7 @@ paths:
               examples:
                 getGame:
                   summary: "Boise State at Colorado State in the fourth quarter"
-                  value: {"game": {"id": "01a1b987-64e7-74e3-8db1-b939d352190d", "title": null, "league": "ncaaf", "status": "inprogress", "version": 1, "week_id": "01a1b987-64e8-7837-beb6-a5d9ddf093e8", "coverage": "full", "ended_at": null, "venue_id": "01a1b987-64e8-760f-bf21-c366949b2be9", "game_type": "regular", "season_id": "01a1b987-64e8-7612-9fdf-7bb93b23171e", "attendance": null, "away_score": 43, "home_score": 24, "started_at": null, "updated_at": "2026-11-08T05:00:20.583197Z", "away_team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "home_team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "neutral_site": false, "scheduled_at": "2026-11-07T23:00:00Z", "away_team_name": "Broncos", "home_team_name": "Rams", "away_team_alias": "BOIS", "home_team_alias": "CSU", "away_team_market": "Boise State", "home_team_market": "Colorado State", "rescheduled_from_id": null}, "live_state": {"period": 4, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "01a1b987-64e7-74e3-8db1-b939d352190d", "version": 1, "football": {"down": 3, "yardline": 99, "yards_to_go": 1, "away_timeouts": 0, "home_timeouts": 2}, "away_score": 43, "home_score": 24, "updated_at": "2026-11-08T05:00:20.583197Z", "period_half": null, "last_play_id": null, "clock_running": null, "clock_seconds": 778, "possession_team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216"}, "home_team": {"id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "name": "Rams", "alias": "CSU", "active": true, "league": "ncaaf", "market": "Colorado State", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.583197Z"}, "away_team": {"id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "name": "Broncos", "alias": "BOIS", "active": true, "league": "ncaaf", "market": "Boise State", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.583197Z"}, "venue": {"id": "01a1b987-64e8-760f-bf21-c366949b2be9", "city": "Fort Collins", "name": "Canvas Stadium", "state": "CO", "country": null, "surface": null, "version": 1, "capacity": null, "timezone": null, "roof_type": null}, "period_scores": [{"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 1, "period_type": "regular", "points": 7}, {"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 2, "period_type": "regular", "points": 3}, {"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 3, "period_type": "regular", "points": 14}, {"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 4, "period_type": "regular", "points": 0}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 1, "period_type": "regular", "points": 22}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 2, "period_type": "regular", "points": 7}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 3, "period_type": "regular", "points": 14}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 4, "period_type": "regular", "points": 0}], "seq": 283}
+                  value: {"game": {"id": "01a1b987-64e7-74e3-8db1-b939d352190d", "title": null, "league": "ncaaf", "status": "inprogress", "phase": "live", "started": true, "version": 1, "week_id": "01a1b987-64e8-7837-beb6-a5d9ddf093e8", "coverage": "full", "ended_at": null, "venue_id": "01a1b987-64e8-760f-bf21-c366949b2be9", "game_type": "regular", "season_id": "01a1b987-64e8-7612-9fdf-7bb93b23171e", "attendance": null, "away_score": 43, "home_score": 24, "started_at": null, "updated_at": "2026-11-08T05:00:20.583197Z", "away_team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "home_team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "neutral_site": false, "scheduled_at": "2026-11-07T23:00:00Z", "away_team_name": "Broncos", "home_team_name": "Rams", "away_team_alias": "BOIS", "home_team_alias": "CSU", "away_team_market": "Boise State", "home_team_market": "Colorado State", "rescheduled_from_id": null}, "live_state": {"period": 4, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "01a1b987-64e7-74e3-8db1-b939d352190d", "version": 1, "football": {"down": 3, "yardline": 99, "yards_to_go": 1, "away_timeouts": 0, "home_timeouts": 2}, "away_score": 43, "home_score": 24, "updated_at": "2026-11-08T05:00:20.583197Z", "period_half": null, "last_play_id": null, "clock_running": null, "clock_seconds": 778, "possession_team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216"}, "home_team": {"id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "name": "Rams", "alias": "CSU", "active": true, "league": "ncaaf", "market": "Colorado State", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.583197Z"}, "away_team": {"id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "name": "Broncos", "alias": "BOIS", "active": true, "league": "ncaaf", "market": "Boise State", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.583197Z"}, "venue": {"id": "01a1b987-64e8-760f-bf21-c366949b2be9", "city": "Fort Collins", "name": "Canvas Stadium", "state": "CO", "country": null, "surface": null, "version": 1, "capacity": null, "timezone": null, "roof_type": null}, "period_scores": [{"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 1, "period_type": "regular", "points": 7}, {"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 2, "period_type": "regular", "points": 3}, {"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 3, "period_type": "regular", "points": 14}, {"team_id": "01a1b987-64e7-74e4-8cf6-9f7b3bdea67d", "period": 4, "period_type": "regular", "points": 0}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 1, "period_type": "regular", "points": 22}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 2, "period_type": "regular", "points": 7}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 3, "period_type": "regular", "points": 14}, {"team_id": "01a1b987-64e7-7d57-bdf8-52aecf5e4216", "period": 4, "period_type": "regular", "points": 0}], "seq": 283}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -773,7 +773,7 @@ paths:
       operationId: listInjuries
       tags: [League news]
       summary: List current injuries
-      description: Open injuries, each with its latest report. Filled for the NFL, NHL, MLB, NBA and WNBA. Other leagues return an empty list.
+      description: Open injuries, each with its latest report. The NFL, NHL, MLB, NBA, WNBA, MLS and NWSL have injury reports, and NCAAF and NCAAB have game availability reports. Other leagues return an empty list.
       parameters:
         - {$ref: "#/components/parameters/League"}
         - name: team_id
@@ -845,6 +845,9 @@ paths:
         Players ranked by one stat of their season totals across teams. Ties are broken by player
         id, so pages are stable. An unknown `category` or `stat` returns an empty list, and a
         season Statpad doesn't hold returns 404.
+
+        College football totals cover the whole season, bowls and playoff included, so rank them
+        with `REG`. `PST` returns an empty list there.
       parameters:
         - {$ref: "#/components/parameters/League"}
         - name: year
@@ -1495,7 +1498,7 @@ components:
     Cursor:
       name: cursor
       in: query
-      description: "`next_cursor` from the previous page. Omit it for the first page."
+      description: "`next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page."
       schema: {type: string}
     Limit:
       name: limit
@@ -2175,7 +2178,7 @@ components:
     # ---------------------------------------------------------------- games
     Game:
       type: object
-      required: [id, league, season_id, week_id, title, game_type, status, coverage, scheduled_at, venue_id, neutral_site, home_team_id, away_team_id, home_score, away_score, attendance, started_at, ended_at, rescheduled_from_id, version, updated_at]
+      required: [id, league, season_id, week_id, title, game_type, status, phase, started, coverage, scheduled_at, venue_id, neutral_site, home_team_id, away_team_id, home_score, away_score, attendance, started_at, ended_at, rescheduled_from_id, version, updated_at]
       properties:
         id: {type: string, format: uuid}
         league: {$ref: "#/components/schemas/LeagueAlias"}
@@ -2186,6 +2189,26 @@ components:
           type: string
           enum: [regular, playoff, preseason, exhibition, allstar]
         status: {$ref: "#/components/schemas/GameStatus"}
+        phase:
+          type: string
+          description: |
+            How to show the game. `pregame`: it hasn't begun, so show the start time. `live`: it is
+            on, including halftime and a delay, so show the score. `final`: it is over and has a
+            result. `off`: it is postponed, suspended or cancelled, and isn't being played now. It
+            follows from `status` alone and is a layout, not a label: read `status` for the words,
+            such as halftime, delayed or postponed. A game whose start is delayed is `live` before
+            its first play, with `started` false.
+          enum: [pregame, live, final, "off"]
+        started:
+          type: boolean
+          description: |
+            Whether play has begun, as far as the feed shows. Always false when `phase` is `pregame`
+            and true when it is `final`. It tells a game postponed or cancelled partway from one that
+            never began, and a delay during play from a delayed start. For those games, true needs a
+            play with a time, or a score (above 0-0 for a delay), so false means no sign of play, not
+            proof there was none. A postponed game scheduled again under the same id goes back to
+            false while `started_at` keeps the first attempt's time, so don't work one out from the
+            other.
         coverage:
           type: string
           description: How much the feed covers. `full` has play-by-play; `score_only` has the score alone.
@@ -2451,8 +2474,9 @@ components:
           maximum: 6
           description: |
             Skaters the home team has on the ice, not counting its goalie, so 6 with the goalie pulled for an
-            extra attacker. Null when unknown, between periods and until a period's opening faceoff, in a
-            shootout and after the game, and for a goalie pulled while short-handed. Changes journaled before the field existed leave it out.
+            extra attacker. During a stoppage it keeps the last count seen in play. Null when unknown, between
+            periods and until play is under way in a period, in a shootout and after the game, and for a goalie
+            pulled while short-handed. Changes journaled before the field existed leave it out.
           x-omitempty: false
         away_skaters:
           type: [integer, "null"]
@@ -2951,10 +2975,20 @@ components:
         version: {$ref: "#/components/schemas/Version"}
     PlayerSeasonStats:
       type: object
-      description: A player's totals for one season and category. `team_id` null is the total across teams.
-      required: [season_id, player_id, team_id, category, games, stats]
+      description: |
+        A player's totals for one season and category. `team_id` null is the total across teams.
+
+        College football has one line for the whole season, bowls and playoff included, whose
+        `season_type` is `REG`.
+      required: [season_id, season_year, season_type, player_id, team_id, category, games, stats]
       properties:
         season_id: {type: string, format: uuid}
+        season_year:
+          type: integer
+          format: int32
+          description: The year the season starts, so the 2026-27 NBA season is 2026.
+          examples: [2026]
+        season_type: {$ref: "#/components/schemas/SeasonType"}
         player_id: {type: string, format: uuid}
         team_id: {type: [string, "null"], format: uuid}
         category: {type: string, examples: [passing]}
