@@ -474,6 +474,9 @@ export class Statistics extends HeyApiClient {
      * id, so pages are stable. An unknown `category` or `stat` returns an empty list, and a
      * season Statpad doesn't hold returns 404.
      *
+     * College football totals cover the whole season, bowls and playoff included, so rank them
+     * with `REG`. `PST` returns an empty list there.
+     *
      */
     public listLeaders<ThrowOnError extends boolean = true>(options: Options<ListLeadersData, ThrowOnError>): RequestResult<ListLeadersResponses, ListLeadersErrors, ThrowOnError> {
         return (options.client ?? this.client).get<ListLeadersResponses, ListLeadersErrors, ThrowOnError>({
@@ -639,7 +642,7 @@ export class LeagueNews extends HeyApiClient {
     /**
      * List current injuries
      *
-     * Open injuries, each with its latest report. Filled for the NFL, NHL, MLB, NBA and WNBA. Other leagues return an empty list.
+     * Open injuries, each with its latest report. The NFL, NHL, MLB, NBA, WNBA, MLS and NWSL have injury reports, and NCAAF and NCAAB have game availability reports. Other leagues return an empty list.
      */
     public listInjuries<ThrowOnError extends boolean = true>(options: Options<ListInjuriesData, ThrowOnError>): RequestResult<ListInjuriesResponses, ListInjuriesErrors, ThrowOnError> {
         return (options.client ?? this.client).get<ListInjuriesResponses, ListInjuriesErrors, ThrowOnError>({
