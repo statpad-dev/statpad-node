@@ -95,7 +95,7 @@ Each method returns `{ data, request, response }`, where `data` is the parsed bo
 | `playByPlay` | `listPlays`, `listPlayGroups` |
 | `statistics` | `getBoxScore`, `listPlayerStats`, `listLeaders` |
 | `teams` | `listTeams`, `getTeam`, `getTeamRoster`, `getDepthChart` |
-| `players` | `getPlayer`, `listPlayerStats` |
+| `players` | `listPlayers`, `getPlayer`, `listPlayerStats` |
 | `leagueNews` | `listInjuries`, `listTransactions` |
 | `changes` | `listGameChanges`, `listChangedEntities` |
 
