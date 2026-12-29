@@ -1361,8 +1361,10 @@ export type FootballPlay = {
      */
     air_yards: number | null;
     /**
-     * Net yards penalties moved the ball, for (+) or against (-) the offense, so that
-     * start_yardline + yards_gained + penalty_yards = end_yardline. Null without a penalty.
+     * Net yards penalties moved the ball, for (+) or against (-) the offense. On a run, a pass or
+     * another scrimmage play whose start, end and gain are all known, start_yardline + yards_gained +
+     * penalty_yards = end_yardline. Otherwise, as on a kick or a turnover, it is the foul's stated
+     * yardage, so the sum doesn't hold. Null without a penalty.
      *
      */
     penalty_yards: number | null;
@@ -1534,7 +1536,7 @@ export type BaseballBattedBall = 'ground_ball' | 'line_drive' | 'fly_ball' | 'po
 export type BaseballChallenge = 'upheld' | 'overturned';
 
 /**
- * Stat values keyed by stat code (`yards`, `att`, `td`). Values are numbers, except stats
+ * Stat values keyed by stat code, such as `yards`, `att` and `touchdowns`. Values are numbers, except stats
  * whose definition says text.
  *
  */
@@ -1543,7 +1545,7 @@ export type StatLine = {
 };
 
 /**
- * Stat lines keyed by category (`passing`, `rushing`, `defense`).
+ * Stat lines keyed by category (`passing`, `rushing`, `defensive`).
  */
 export type StatsByCategory = {
     [key: string]: StatLine;
@@ -1601,6 +1603,11 @@ export type RosterEntry = {
     league: LeagueAlias;
     player_id: string;
     team_id: string;
+    /**
+     * `active`, `practice_squad` (football), `injured_reserve` (football and hockey), `injured_list`
+     * (MLB) or `suspended`. Statpad doesn't set the other values today.
+     *
+     */
     status: 'active' | 'injured_reserve' | 'practice_squad' | 'suspended' | 'reserve' | 'pup' | 'nfi' | 'injured_list' | 'minors' | 'restricted' | 'redshirt';
     position: string | null;
     jersey: string | null;
@@ -1641,7 +1648,7 @@ export type DepthChartEntry = {
 };
 
 /**
- * One injury episode with its latest report. Reports are kept as history; this is the current one.
+ * One injury episode with its latest report.
  */
 export type Injury = {
     id: string;
@@ -1845,7 +1852,7 @@ export type WebhookEventData = {
      */
     play: Play | null;
     /**
-     * What the game showed in the event before this one, or null on the first.
+     * What the game showed just before the update this event came from, whichever events your endpoint received.
      */
     previous: WebhookPrevious | null;
 };
@@ -1859,7 +1866,7 @@ export type WebhookPrevious = {
 
 /**
  * The body an endpoint is sent. `statpad` is the `WebhookEvent` JSON. `discord` and `slack` send
- * one line of text, such as `BUF 24, MIN 21, Q3 4:12`, in the body a Discord or Slack incoming
+ * one line of text, such as `BUF 20, MIN 6, Q4 6:17`, in the body a Discord or Slack incoming
  * webhook accepts. Every format is signed the same way.
  *
  */
