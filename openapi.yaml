@@ -152,93 +152,19 @@ paths:
               examples:
                 nflStandings:
                   summary: "NFL standings (excerpt)"
-                  value:
-                    league: nfl
-                    year: 2026
-                    updated_at: "2026-12-20T18:00:00Z"
-                    conferences:
-                      - key: afc
-                        name: American Football Conference
-                        entries:
-                          - team_id: "01a1c389-7854-71fe-9294-c0fa25caeb41"
-                            alias: BUF
-                            name: Bills
-                            division: AFC East
-                            division_key: afc-east
-                            seed: 1
-                            wins: 10
-                            losses: 3
-                            ties: 1
-                            win_percent: 0.75
-                            division_games_behind: 0
+                  value: &nflStandings {"conferences": [{"entries": [{"alias": "BUF", "division": "AFC East", "division_games_behind": 0, "division_key": "afc-east", "losses": 2, "name": "Bills", "seed": 1, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "ties": 0, "win_percent": 0.85714287, "wins": 12}, {"alias": "DEN", "division": "AFC West", "division_games_behind": 0, "division_key": "afc-west", "losses": 3, "name": "Broncos", "seed": 2, "team_id": "01a1cd8e-d21e-7495-b9a6-0a880a0a3617", "ties": 0, "win_percent": 0.78571427, "wins": 11}], "key": "afc", "name": "American Football Conference"}], "league": "nfl", "updated_at": "2026-12-21T16:38:23.780317Z", "year": 2026}
                 nbaStandings:
                   summary: "NBA standings (excerpt)"
-                  value:
-                    league: nba
-                    year: 2026
-                    updated_at: "2026-12-20T18:00:00Z"
-                    conferences:
-                      - key: eastern
-                        name: Eastern Conference
-                        entries:
-                          - team_id: "01a1cdbb-c04e-7196-b6cd-e9338260e0cc"
-                            alias: BOS
-                            name: Celtics
-                            division: Atlantic
-                            division_key: atlantic
-                            seed: 1
-                            wins: 20
-                            losses: 6
-                            ties: 0
-                            win_percent: 0.769
-                            division_games_behind: 0
+                  value: &nbaStandings {"conferences": [{"entries": [{"alias": "BOS", "division": "Atlantic", "division_games_behind": 0, "division_key": "atlantic", "losses": 8, "name": "Celtics", "seed": 1, "team_id": "01a1cdbb-c04e-7196-b6cd-e9338260e0cc", "ties": 0, "win_percent": 0.7241379, "wins": 21}, {"alias": "PHI", "division": "Atlantic", "division_games_behind": 1.5, "division_key": "atlantic", "losses": 9, "name": "76ers", "seed": 2, "team_id": "01a1cdbc-437c-797c-8a14-a2f0a3b7c1b3", "ties": 0, "win_percent": 0.6785714, "wins": 19}], "key": "eastern", "name": "Eastern Conference"}], "league": "nba", "updated_at": "2026-12-21T16:38:23.837743Z", "year": 2026}
                 nhlStandings:
                   summary: "NHL standings (excerpt)"
-                  value:
-                    league: nhl
-                    year: 2026
-                    updated_at: "2026-12-20T18:00:00Z"
-                    conferences: []
-                    hockey_conferences:
-                      - key: eastern
-                        name: Eastern Conference
-                        entries:
-                          - team_id: "01a1e5b0-9581-756d-9aa6-75af48aefafd"
-                            alias: BOS
-                            name: Bruins
-                            division: Atlantic
-                            division_key: atlantic
-                            seed: 1
-                            games_played: 30
-                            wins: 21
-                            losses: 5
-                            overtime_losses: 4
-                            regulation_wins: 17
-                            regulation_overtime_wins: 20
-                            points: 46
-                            goals_for: 115
-                            goals_against: 90
-                            goal_difference: 25
+                  value: &nhlStandings {"conferences": [], "hockey_conferences": [{"entries": [{"alias": "CAR", "division": "Metropolitan Division", "division_key": "metropolitan", "games_played": 35, "goal_difference": 69, "goals_against": 73, "goals_for": 142, "losses": 5, "name": "Hurricanes", "overtime_losses": 3, "points": 57, "regulation_overtime_wins": 27, "regulation_wins": 23, "seed": 1, "team_id": "01a1e5b0-a9b7-721e-b4f2-dbebcfb23e56", "wins": 27}, {"alias": "NJ", "division": "Metropolitan Division", "division_key": "metropolitan", "games_played": 37, "goal_difference": 47, "goals_against": 103, "goals_for": 150, "losses": 10, "name": "Devils", "overtime_losses": 0, "points": 54, "regulation_overtime_wins": 25, "regulation_wins": 21, "seed": 2, "team_id": "01a1e5b0-9f64-7b5a-b116-b860522253ae", "wins": 27}], "key": "eastern", "name": "Eastern Conference"}], "league": "nhl", "updated_at": "2026-12-21T16:38:23.295902Z", "year": 2026}
+                ncaafStandings:
+                  summary: "College football standings (excerpt)"
+                  value: &ncaafStandings {"conference_tables": [{"entries": [{"alias": "UTSA", "conference_losses": 1, "conference_wins": 7, "losses": 2, "name": "Roadrunners", "rank": 1, "team_id": "01a1cd8e-c685-7224-b939-7efe68229c40", "win_percent": 0.8461538461538461, "wins": 11}, {"alias": "UNT", "conference_losses": 2, "conference_wins": 6, "losses": 5, "name": "Mean Green", "rank": 2, "team_id": "01a1cd8e-c65a-787e-a3ba-96bdba7710c0", "win_percent": 0.6153846153846154, "wins": 8}], "key": "american", "name": "American Conference"}], "conferences": [], "league": "ncaaf", "updated_at": "2026-12-28T08:46:28.752529Z", "year": 2026}
                 soccerTable:
                   summary: "English Premier League table (excerpt)"
-                  value:
-                    league: epl
-                    year: 2026
-                    updated_at: "2026-12-20T18:00:00Z"
-                    conferences: []
-                    table:
-                      - team_id: "01a1cd8e-b1e0-7240-bcc2-3f12b6d742fe"
-                        alias: ARS
-                        name: Arsenal
-                        rank: 1
-                        games_played: 16
-                        wins: 12
-                        draws: 3
-                        losses: 1
-                        points: 39
-                        goals_for: 34
-                        goals_against: 12
-                        goal_difference: 22
+                  value: &soccerTable {"conferences": [], "league": "epl", "table": [{"alias": "ARS", "draws": 4, "games_played": 16, "goal_difference": 14, "goals_against": 14, "goals_for": 28, "losses": 1, "name": "Arsenal", "points": 37, "rank": 1, "team_id": "01a1cd8e-b1e0-7240-bcc2-3f12b6d742fe", "wins": 11}, {"alias": "MNC", "draws": 4, "games_played": 16, "goal_difference": 11, "goals_against": 21, "goals_for": 32, "losses": 3, "name": "Manchester City", "points": 31, "rank": 2, "team_id": "01a1cd8e-aa2e-716f-adda-1bec17f0edbb", "wins": 9}], "updated_at": "2026-12-21T16:38:23.609703Z", "year": 2026}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -247,6 +173,22 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "NFL standings (excerpt)"
+          path-parameters: {league: nfl}
+          response: {body: *nflStandings}
+        - name: "NBA standings (excerpt)"
+          path-parameters: {league: nba}
+          response: {body: *nbaStandings}
+        - name: "NHL standings (excerpt)"
+          path-parameters: {league: nhl}
+          response: {body: *nhlStandings}
+        - name: "College football standings (excerpt)"
+          path-parameters: {league: ncaaf}
+          response: {body: *ncaafStandings}
+        - name: "English Premier League table (excerpt)"
+          path-parameters: {league: epl}
+          response: {body: *soccerTable}
   /v1/{league}/games:
     get:
       operationId: listGames
@@ -321,7 +263,7 @@ paths:
               examples:
                 listGames:
                   summary: "Jacksonville at Baltimore, NFL week 9, after the final"
-                  value: {"data": [{"id": "00000000-0000-7000-8000-000000000001", "title": null, "league": "nfl", "status": "complete", "phase": "final", "started": true, "version": 1, "week_id": "00000000-0000-7000-8000-000000000002", "coverage": "full", "ended_at": null, "venue_id": "00000000-0000-7000-8000-000000000003", "game_type": "regular", "season_id": "00000000-0000-7000-8000-000000000004", "attendance": null, "away_score": 33, "home_score": 10, "started_at": null, "updated_at": "2026-11-08T05:00:20.428452Z", "away_team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "home_team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "neutral_site": false, "scheduled_at": "2026-11-06T01:15:00Z", "away_team_name": "Jaguars", "home_team_name": "Ravens", "away_team_alias": "JAX", "home_team_alias": "BAL", "away_team_market": "Jacksonville", "home_team_market": "Baltimore", "rescheduled_from_id": null}], "live_states": [{"period": 4, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "00000000-0000-7000-8000-000000000001", "version": 1, "football": {"down": null, "yardline": null, "yards_to_go": null, "away_timeouts": null, "home_timeouts": null}, "away_score": 33, "home_score": 10, "updated_at": "2026-11-08T05:00:20.428452Z", "period_half": null, "last_play_id": null, "clock_running": null, "clock_seconds": 0, "possession_team_id": null}], "teams": [{"id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "name": "Ravens", "alias": "BAL", "active": true, "league": "nfl", "market": "Baltimore", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.428452Z"}, {"id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "name": "Jaguars", "alias": "JAX", "active": true, "league": "nfl", "market": "Jacksonville", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.428452Z"}], "next_cursor": null}
+                  value: &listGames {"data": [{"attendance": null, "away_score": 33, "away_team_alias": "JAX", "away_team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "away_team_market": "Jacksonville", "away_team_name": "Jaguars", "coverage": "full", "ended_at": "2026-11-06T04:05:29Z", "game_type": "regular", "home_score": 10, "home_team_alias": "BAL", "home_team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "home_team_market": "Baltimore", "home_team_name": "Ravens", "id": "00000000-0000-7000-8000-000000000001", "league": "nfl", "neutral_site": false, "period_scores": [{"period": 1, "period_type": "regular", "points": 10, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"period": 2, "period_type": "regular", "points": 7, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"period": 3, "period_type": "regular", "points": 3, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"period": 4, "period_type": "regular", "points": 13, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"period": 1, "period_type": "regular", "points": 3, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}, {"period": 2, "period_type": "regular", "points": 0, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}, {"period": 3, "period_type": "regular", "points": 0, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}, {"period": 4, "period_type": "regular", "points": 7, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}], "phase": "final", "rescheduled_from_id": null, "scheduled_at": "2026-11-06T01:15:00Z", "season_id": "01a1c389-7874-78dc-9a53-92bee16903b9", "started": true, "started_at": "2026-11-06T01:16:48Z", "status": "complete", "title": null, "updated_at": "2026-11-06T04:05:31.428452Z", "venue_id": "00000000-0000-7000-8000-000000000003", "version": 1, "weather": null, "week_id": "00000000-0000-7000-8000-000000000002"}], "live_states": [{"away_score": 33, "baseball": null, "basketball": null, "clock_running": null, "clock_seconds": 0, "football": {"away_timeouts": null, "down": 4, "home_timeouts": null, "yardline": 49, "yards_to_go": 2}, "game_id": "00000000-0000-7000-8000-000000000001", "hockey": null, "home_score": 10, "last_play_id": "00000000-0000-7000-8000-000000000040", "period": 4, "period_half": null, "possession_team_id": null, "soccer": null, "updated_at": "2026-11-06T04:05:31.428452Z", "version": 1}], "next_cursor": null, "teams": [{"active": true, "alias": "JAX", "alternate_color": "#D7A22A", "color": "#006778", "id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "league": "nfl", "market": "Jacksonville", "name": "Jaguars", "updated_at": "2026-11-06T04:05:31.428452Z", "venue_id": null, "version": 1}, {"active": true, "alias": "BAL", "alternate_color": "#9E7C0C", "color": "#241773", "id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "league": "nfl", "market": "Baltimore", "name": "Ravens", "updated_at": "2026-11-06T04:05:31.428452Z", "venue_id": null, "version": 1}]}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -330,6 +272,11 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Jacksonville at Baltimore, NFL week 9, after the final"
+          path-parameters: {league: nfl}
+          query-parameters: {date: "2026-11-05"}
+          response: {body: *listGames}
   /v1/{league}/weeks:
     get:
       operationId: listWeeks
@@ -365,6 +312,10 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/WeekList"}
+              examples:
+                listWeeks:
+                  summary: "The last two weeks of the 2026 NFL regular season (excerpt)"
+                  value: &listWeeks {"current_week_id": "00000000-0000-7000-8000-000000000041", "data": [{"ends_on": null, "id": "00000000-0000-7000-8000-000000000041", "season_id": "01a1c389-7874-78dc-9a53-92bee16903b9", "sequence": 17, "starts_on": null, "title": "Week 17"}, {"ends_on": null, "id": "00000000-0000-7000-8000-000000000042", "season_id": "01a1c389-7874-78dc-9a53-92bee16903b9", "sequence": 18, "starts_on": null, "title": "Week 18"}], "schedules": [{"first_game_at": "2027-01-01T01:15:00Z", "games": 16, "last_game_at": "2027-01-05T01:15:00Z", "week_id": "00000000-0000-7000-8000-000000000041"}, {"first_game_at": "2027-01-10T05:00:00Z", "games": 16, "last_game_at": "2027-01-10T05:00:00Z", "week_id": "00000000-0000-7000-8000-000000000042"}], "seasons": [{"ends_on": null, "id": "01a1c389-7874-78dc-9a53-92bee16903b9", "league": "nfl", "name": "2026 REG", "starts_on": null, "type": "REG", "year": 2026}]}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -373,6 +324,11 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "The last two weeks of the 2026 NFL regular season (excerpt)"
+          path-parameters: {league: nfl}
+          query-parameters: {year: 2026, season_type: REG}
+          response: {body: *listWeeks}
   /v1/{league}/games/{game_id}:
     get:
       operationId: getGame
@@ -395,7 +351,7 @@ paths:
               examples:
                 getGame:
                   summary: "Boise State at Colorado State in the fourth quarter"
-                  value: {"game": {"id": "00000000-0000-7000-8000-000000000005", "title": null, "league": "ncaaf", "status": "inprogress", "phase": "live", "started": true, "version": 1, "week_id": "00000000-0000-7000-8000-000000000006", "coverage": "full", "ended_at": null, "venue_id": "00000000-0000-7000-8000-000000000007", "game_type": "regular", "season_id": "00000000-0000-7000-8000-000000000008", "attendance": null, "away_score": 43, "home_score": 24, "started_at": null, "updated_at": "2026-11-08T05:00:20.583197Z", "away_team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "home_team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366", "neutral_site": false, "scheduled_at": "2026-11-07T23:00:00Z", "away_team_name": "Broncos", "home_team_name": "Rams", "away_team_alias": "BOIS", "home_team_alias": "CSU", "away_team_market": "Boise State", "home_team_market": "Colorado State", "rescheduled_from_id": null}, "live_state": {"period": 4, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "00000000-0000-7000-8000-000000000005", "version": 1, "football": {"down": 3, "yardline": 99, "yards_to_go": 1, "away_timeouts": 0, "home_timeouts": 2}, "away_score": 43, "home_score": 24, "updated_at": "2026-11-08T05:00:20.583197Z", "period_half": null, "last_play_id": null, "clock_running": null, "clock_seconds": 778, "possession_team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe"}, "home_team": {"id": "01a1cd8e-cbac-734e-879e-0d41824cb366", "name": "Rams", "alias": "CSU", "active": true, "league": "ncaaf", "market": "Colorado State", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.583197Z"}, "away_team": {"id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "name": "Broncos", "alias": "BOIS", "active": true, "league": "ncaaf", "market": "Boise State", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.583197Z"}, "venue": {"id": "00000000-0000-7000-8000-000000000007", "city": "Fort Collins", "name": "Canvas Stadium", "state": "CO", "country": null, "surface": null, "version": 1, "capacity": null, "timezone": null, "roof_type": null}, "period_scores": [{"team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366", "period": 1, "period_type": "regular", "points": 7}, {"team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366", "period": 2, "period_type": "regular", "points": 3}, {"team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366", "period": 3, "period_type": "regular", "points": 14}, {"team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366", "period": 4, "period_type": "regular", "points": 0}, {"team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "period": 1, "period_type": "regular", "points": 22}, {"team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "period": 2, "period_type": "regular", "points": 7}, {"team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "period": 3, "period_type": "regular", "points": 14}, {"team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "period": 4, "period_type": "regular", "points": 0}], "seq": 283}
+                  value: &getGame {"away_team": {"active": true, "alias": "BOIS", "alternate_color": "#D64309", "color": "#0033A0", "id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "league": "ncaaf", "market": "Boise State", "name": "Broncos", "updated_at": "2026-11-08T01:40:33.583197Z", "venue_id": null, "version": 1}, "game": {"attendance": null, "away_score": 43, "away_team_alias": "BOIS", "away_team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "away_team_market": "Boise State", "away_team_name": "Broncos", "coverage": "full", "ended_at": null, "game_type": "regular", "home_score": 24, "home_team_alias": "CSU", "home_team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366", "home_team_market": "Colorado State", "home_team_name": "Rams", "id": "00000000-0000-7000-8000-000000000005", "league": "ncaaf", "neutral_site": false, "period_scores": [{"period": 1, "period_type": "regular", "points": 7, "team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366"}, {"period": 2, "period_type": "regular", "points": 3, "team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366"}, {"period": 3, "period_type": "regular", "points": 14, "team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366"}, {"period": 4, "period_type": "regular", "points": 0, "team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366"}, {"period": 1, "period_type": "regular", "points": 22, "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe"}, {"period": 2, "period_type": "regular", "points": 7, "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe"}, {"period": 3, "period_type": "regular", "points": 14, "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe"}, {"period": 4, "period_type": "regular", "points": 0, "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe"}], "phase": "live", "rescheduled_from_id": null, "scheduled_at": "2026-11-07T23:00:00Z", "season_id": "00000000-0000-7000-8000-000000000008", "started": true, "started_at": "2026-11-07T23:05:45Z", "status": "inprogress", "title": null, "updated_at": "2026-11-08T01:40:33.583197Z", "venue_id": "00000000-0000-7000-8000-000000000007", "version": 1, "weather": null, "week_id": "00000000-0000-7000-8000-000000000006"}, "home_team": {"active": true, "alias": "CSU", "alternate_color": "#C8C372", "color": "#004C23", "id": "01a1cd8e-cbac-734e-879e-0d41824cb366", "league": "ncaaf", "market": "Colorado State", "name": "Rams", "updated_at": "2026-11-08T01:40:33.583197Z", "venue_id": null, "version": 1}, "live_state": {"away_score": 43, "baseball": null, "basketball": null, "clock_running": null, "clock_seconds": 778, "football": {"away_timeouts": 0, "down": 3, "home_timeouts": 2, "yardline": 99, "yards_to_go": 1}, "game_id": "00000000-0000-7000-8000-000000000005", "hockey": null, "home_score": 24, "last_play_id": "00000000-0000-7000-8000-000000000025", "period": 4, "period_half": null, "possession_team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "soccer": null, "updated_at": "2026-11-08T01:40:33.583197Z", "version": 1}, "period_scores": [{"period": 1, "period_type": "regular", "points": 7, "team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366"}, {"period": 2, "period_type": "regular", "points": 3, "team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366"}, {"period": 3, "period_type": "regular", "points": 14, "team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366"}, {"period": 4, "period_type": "regular", "points": 0, "team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366"}, {"period": 1, "period_type": "regular", "points": 22, "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe"}, {"period": 2, "period_type": "regular", "points": 7, "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe"}, {"period": 3, "period_type": "regular", "points": 14, "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe"}, {"period": 4, "period_type": "regular", "points": 0, "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe"}], "seq": 279, "venue": {"capacity": null, "city": "Fort Collins", "country": null, "id": "00000000-0000-7000-8000-000000000007", "name": "Canvas Stadium", "roof_type": null, "state": "CO", "surface": null, "timezone": null, "version": 1}}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -404,6 +360,10 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Boise State at Colorado State in the fourth quarter"
+          path-parameters: {league: ncaaf, game_id: "00000000-0000-7000-8000-000000000005"}
+          response: {body: *getGame}
   /v1/{league}/games/{game_id}/plays:
     get:
       operationId: listPlays
@@ -432,7 +392,7 @@ paths:
               examples:
                 listPlays:
                   summary: "The first plays of Jacksonville at Baltimore"
-                  value: {"data": [{"id": "00000000-0000-7000-8000-000000000009", "type": "kickoff", "period": 1, "points": 0, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "00000000-0000-7000-8000-000000000001", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "version": 1, "football": {"down": null, "air_yards": null, "penalty_yards": null, "play_type": "kickoff", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": null, "end_yardline": 77, "is_touchdown": false, "yards_gained": 23, "is_first_down": false, "start_yardline": 35, "run_pass_option": null}, "group_id": "00000000-0000-7000-8000-000000000010", "sequence": 4100000, "away_score": 0, "home_score": 0, "is_scoring": false, "updated_at": "2026-11-08T05:00:20.428452Z", "wall_clock": "2026-11-06T01:16:48Z", "description": "J.Moody kicks 65 yards from BLT 35 to JAX 0. J.Cameron pushed ob at JAX 23 for 23 yards (J.Higgins).", "is_official": true, "period_half": null, "participants": [{"role": "kicker", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "player_id": "00000000-0000-7000-8000-000000000011"}, {"role": "returner", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "player_id": "00000000-0000-7000-8000-000000000012"}, {"role": "tackler", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "player_id": "00000000-0000-7000-8000-000000000013"}], "clock_seconds": 900}, {"id": "00000000-0000-7000-8000-000000000014", "type": "pass", "period": 1, "points": 0, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "00000000-0000-7000-8000-000000000001", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "version": 1, "football": {"down": 1, "air_yards": 4, "penalty_yards": null, "play_type": "pass", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": 10, "end_yardline": 27, "is_touchdown": false, "yards_gained": 4, "is_first_down": false, "start_yardline": 23, "run_pass_option": null}, "group_id": "00000000-0000-7000-8000-000000000010", "sequence": 6900000, "away_score": 0, "home_score": 0, "is_scoring": false, "updated_at": "2026-11-08T05:00:20.428452Z", "wall_clock": "2026-11-06T01:17:29Z", "description": "(Shotgun) T.Lawrence pass short right to T.Koziol to JAX 27 for 4 yards (T.Simpson).", "is_official": true, "period_half": null, "participants": [{"role": "passer", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "player_id": "01a1e062-09db-7052-a900-0f43f671bf9a"}, {"role": "receiver", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "player_id": "00000000-0000-7000-8000-000000000015"}, {"role": "tackler", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "player_id": "00000000-0000-7000-8000-000000000016"}], "clock_seconds": 894}, {"id": "00000000-0000-7000-8000-000000000017", "type": "pass", "period": 1, "points": 0, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "00000000-0000-7000-8000-000000000001", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "version": 1, "football": {"down": 2, "air_yards": 39, "penalty_yards": null, "play_type": "pass", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": 6, "end_yardline": 79, "is_touchdown": false, "yards_gained": 52, "is_first_down": true, "start_yardline": 27, "run_pass_option": null}, "group_id": "00000000-0000-7000-8000-000000000010", "sequence": 9400000, "away_score": 0, "home_score": 0, "is_scoring": false, "updated_at": "2026-11-08T05:00:20.428452Z", "wall_clock": "2026-11-06T01:18:06Z", "description": "T.Lawrence pass deep right to N.Boerkircher to BLT 21 for 52 yards (M.Humphrey).", "is_official": true, "period_half": null, "participants": [{"role": "passer", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "player_id": "01a1e062-09db-7052-a900-0f43f671bf9a"}, {"role": "receiver", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "player_id": "00000000-0000-7000-8000-000000000018"}, {"role": "tackler", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "player_id": "00000000-0000-7000-8000-000000000019"}], "clock_seconds": 857}], "next_cursor": "eyJzIjo5NDAwMDAwLCJpIjoiMDFhMWI5ODctNjQ4NC03YTcxLWIxODAtZTM0MWMzOWY5Yjg0In0", "seq": 331}
+                  value: &listPlays {"data": [{"away_score": 0, "baseball": null, "basketball": null, "clock_seconds": 900, "description": "J.Moody kicks 65 yards from BLT 35 to JAX 0. J.Cameron pushed ob at JAX 23 for 23 yards (J.Higgins).", "football": {"air_yards": null, "down": null, "end_yardline": 77, "is_first_down": false, "is_penalty": false, "is_touchdown": false, "is_turnover": false, "penalty_yards": null, "play_action": null, "play_type": "kickoff", "run_pass_option": null, "scoring_team_id": null, "screen_pass": null, "start_yardline": 35, "yards_gained": 23, "yards_to_go": null}, "game_id": "00000000-0000-7000-8000-000000000001", "group_id": "00000000-0000-7000-8000-000000000010", "hockey": null, "home_score": 0, "id": "00000000-0000-7000-8000-000000000009", "is_official": true, "is_scoring": false, "participants": [{"player_id": "00000000-0000-7000-8000-000000000011", "role": "kicker", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}, {"player_id": "00000000-0000-7000-8000-000000000012", "role": "returner", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000013", "role": "tackler", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}], "period": 1, "period_half": null, "points": 0, "sequence": 4100000, "soccer": null, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "type": "kickoff", "updated_at": "2026-11-06T04:05:31.428452Z", "version": 1, "wall_clock": "2026-11-06T01:16:48Z"}, {"away_score": 0, "baseball": null, "basketball": null, "clock_seconds": 894, "description": "(Shotgun) T.Lawrence pass short right to T.Koziol to JAX 27 for 4 yards (T.Simpson).", "football": {"air_yards": 4, "down": 1, "end_yardline": 27, "is_first_down": false, "is_penalty": false, "is_touchdown": false, "is_turnover": false, "penalty_yards": null, "play_action": null, "play_type": "pass", "run_pass_option": null, "scoring_team_id": null, "screen_pass": null, "start_yardline": 23, "yards_gained": 4, "yards_to_go": 10}, "game_id": "00000000-0000-7000-8000-000000000001", "group_id": "00000000-0000-7000-8000-000000000010", "hockey": null, "home_score": 0, "id": "00000000-0000-7000-8000-000000000014", "is_official": true, "is_scoring": false, "participants": [{"player_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "role": "passer", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000015", "role": "receiver", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000016", "role": "tackler", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}], "period": 1, "period_half": null, "points": 0, "sequence": 6900000, "soccer": null, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "type": "pass", "updated_at": "2026-11-06T04:05:31.428452Z", "version": 1, "wall_clock": "2026-11-06T01:17:29Z"}, {"away_score": 0, "baseball": null, "basketball": null, "clock_seconds": 857, "description": "T.Lawrence pass deep right to N.Boerkircher to BLT 21 for 52 yards (M.Humphrey).", "football": {"air_yards": 39, "down": 2, "end_yardline": 79, "is_first_down": true, "is_penalty": false, "is_touchdown": false, "is_turnover": false, "penalty_yards": null, "play_action": null, "play_type": "pass", "run_pass_option": null, "scoring_team_id": null, "screen_pass": null, "start_yardline": 27, "yards_gained": 52, "yards_to_go": 6}, "game_id": "00000000-0000-7000-8000-000000000001", "group_id": "00000000-0000-7000-8000-000000000010", "hockey": null, "home_score": 0, "id": "00000000-0000-7000-8000-000000000017", "is_official": true, "is_scoring": false, "participants": [{"player_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "role": "passer", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000018", "role": "receiver", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000019", "role": "tackler", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}], "period": 1, "period_half": null, "points": 0, "sequence": 9400000, "soccer": null, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "type": "pass", "updated_at": "2026-11-06T04:05:31.428452Z", "version": 1, "wall_clock": "2026-11-06T01:18:06Z"}], "next_cursor": "eyJrIjoicGxheXMiLCJmIjoiQkFLTkxsT2pMbVZCIiwidiI6eyJzIjo5NDAwMDAwLCJpIjoiMDAwMDAwMDAtMDAwMC03MDAwLTgwMDAtMDAwMDAwMDAwMDE3In19", "seq": 328}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -441,6 +401,11 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "The first plays of Jacksonville at Baltimore"
+          path-parameters: {league: nfl, game_id: "00000000-0000-7000-8000-000000000001"}
+          query-parameters: {limit: 3}
+          response: {body: *listPlays}
   /v1/{league}/games/{game_id}/play-groups:
     get:
       operationId: listPlayGroups
@@ -466,7 +431,7 @@ paths:
               examples:
                 listPlayGroups:
                   summary: "The first two drives of Jacksonville at Baltimore"
-                  value: {"data": [{"id": "00000000-0000-7000-8000-000000000010", "kind": "drive", "baseball": null, "period": 1, "result": "Touchdown", "game_id": "00000000-0000-7000-8000-000000000001", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "version": 1, "football": {"yards": 77, "points": 7, "end_clock": 680, "play_count": 7, "first_downs": 2, "start_clock": 900, "end_yardline": 100, "start_yardline": 23, "duration_seconds": 220}, "sequence": 1, "updated_at": "2026-11-08T05:00:20.428452Z", "period_half": null}, {"id": "00000000-0000-7000-8000-000000000020", "kind": "drive", "baseball": null, "period": 1, "result": "Field Goal", "game_id": "00000000-0000-7000-8000-000000000001", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "version": 1, "football": {"yards": 30, "points": 3, "end_clock": 391, "play_count": 8, "first_downs": 2, "start_clock": 680, "end_yardline": 65, "start_yardline": 35, "duration_seconds": 289}, "sequence": 2, "updated_at": "2026-11-08T05:00:20.428452Z", "period_half": null}], "next_cursor": "eyJzIjoyLCJpIjoiMDFhMWI5ODctNjQ3Ni03Y2Y3LTljZmQtNjQ3ZDU5YTdmOGYzIn0", "seq": 331}
+                  value: &listPlayGroups {"data": [{"baseball": null, "football": {"duration_seconds": 220, "end_clock": 680, "end_yardline": 100, "first_downs": 2, "play_count": 7, "points": 7, "start_clock": 900, "start_yardline": 23, "yards": 77}, "game_id": "00000000-0000-7000-8000-000000000001", "id": "00000000-0000-7000-8000-000000000010", "kind": "drive", "period": 1, "period_half": null, "result": "Touchdown", "sequence": 1, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "updated_at": "2026-11-06T04:05:31.428452Z", "version": 1}, {"baseball": null, "football": {"duration_seconds": 289, "end_clock": 391, "end_yardline": 65, "first_downs": 2, "play_count": 8, "points": 3, "start_clock": 680, "start_yardline": 35, "yards": 30}, "game_id": "00000000-0000-7000-8000-000000000001", "id": "00000000-0000-7000-8000-000000000020", "kind": "drive", "period": 1, "period_half": null, "result": "Field Goal", "sequence": 2, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "updated_at": "2026-11-06T04:05:31.428452Z", "version": 1}], "next_cursor": "eyJrIjoicGxheS1ncm91cHMiLCJmIjoiQkFLTkxsT2pMbVZCIiwidiI6eyJzIjoyLCJpIjoiMDAwMDAwMDAtMDAwMC03MDAwLTgwMDAtMDAwMDAwMDAwMDIwIn19", "seq": 328}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -475,6 +440,11 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "The first two drives of Jacksonville at Baltimore"
+          path-parameters: {league: nfl, game_id: "00000000-0000-7000-8000-000000000001"}
+          query-parameters: {limit: 2}
+          response: {body: *listPlayGroups}
   /v1/{league}/games/{game_id}/boxscore:
     get:
       operationId: getBoxScore
@@ -496,8 +466,8 @@ paths:
               schema: {$ref: "#/components/schemas/BoxScore"}
               examples:
                 getBoxScore:
-                  summary: "Jacksonville 33, Baltimore 10"
-                  value: {"game_id": "00000000-0000-7000-8000-000000000001", "period_scores": [{"team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "period": 1, "period_type": "regular", "points": 3}, {"team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "period": 2, "period_type": "regular", "points": 0}, {"team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "period": 3, "period_type": "regular", "points": 0}, {"team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "period": 4, "period_type": "regular", "points": 7}, {"team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "period": 1, "period_type": "regular", "points": 10}, {"team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "period": 2, "period_type": "regular", "points": 7}, {"team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "period": 3, "period_type": "regular", "points": 3}, {"team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "period": 4, "period_type": "regular", "points": 13}], "teams": [{"game_id": "00000000-0000-7000-8000-000000000001", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "stats": {"offense": {"first_downs": 16, "plays": 56, "yards": 319}, "efficiency": {"third_down_att": 12, "third_down_conv": 4, "fourth_down_att": 0, "fourth_down_conv": 0}}, "version": 1}, {"game_id": "00000000-0000-7000-8000-000000000001", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "stats": {"offense": {"first_downs": 10, "plays": 54, "yards": 227}, "efficiency": {"third_down_att": 14, "third_down_conv": 4, "fourth_down_att": 2, "fourth_down_conv": 1}}, "version": 1}], "players": [{"game_id": "00000000-0000-7000-8000-000000000001", "player_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "stats": {"passing": {"cmp": 16, "att": 26, "yds": 242, "td": 1, "int": 0, "sacks": 0, "sack_yds": 0, "rating": 105}}, "version": 1}, {"game_id": "00000000-0000-7000-8000-000000000001", "player_id": "01a1e729-3f9e-7ea3-8df2-1db3c2d20ced", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "stats": {"rushing": {"att": 9, "yds": 85, "td": 1, "long": 65}}, "version": 1}], "seq": 331}
+                  summary: "Jacksonville 33, Baltimore 10, with two of the players"
+                  value: &getBoxScore {"game_id": "00000000-0000-7000-8000-000000000001", "period_scores": [{"period": 1, "period_type": "regular", "points": 10, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"period": 2, "period_type": "regular", "points": 7, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"period": 3, "period_type": "regular", "points": 3, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"period": 4, "period_type": "regular", "points": 13, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"period": 1, "period_type": "regular", "points": 3, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}, {"period": 2, "period_type": "regular", "points": 0, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}, {"period": 3, "period_type": "regular", "points": 0, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}, {"period": 4, "period_type": "regular", "points": 7, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}], "players": [{"game_id": "00000000-0000-7000-8000-000000000001", "player_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "stats": {"passing": {"att": 26, "qbr": 88.6, "sacks": 0, "yards": 242, "rating": 105, "touchdowns": 1, "completions": 16, "interceptions": 0, "sack_yards_lost": 0, "yards_per_attempt": 9.3}, "rushing": {"att": 1, "yards": -1, "longest": -1, "touchdowns": 0, "yards_per_attempt": -1}}, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "version": 2}, {"game_id": "00000000-0000-7000-8000-000000000001", "player_id": "01a1e729-3f9e-7ea3-8df2-1db3c2d20ced", "stats": {"defensive": {"sacks": 0, "qb_hits": 0, "tackles": 1, "touchdowns": 0, "solo_tackles": 1, "passes_defended": 0, "tackles_for_loss": 0}, "kick_returns": {"yards": 45, "longest": 26, "returns": 2, "touchdowns": 0, "yards_per_return": 22.5}, "receiving": {"yards": 7, "longest": 3, "targets": 3, "receptions": 3, "touchdowns": 0, "yards_per_reception": 2.3}, "rushing": {"att": 9, "yards": 85, "longest": 65, "touchdowns": 1, "yards_per_attempt": 9.4}}, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "version": 4}], "seq": 328, "teams": [{"game_id": "00000000-0000-7000-8000-000000000001", "stats": {"defensive": {"touchdowns": 0}, "fumbles": {"lost": 1}, "offense": {"plays": 56, "yards": 319, "drives": 12, "turnovers": 1, "first_downs": 16, "red_zone_made": 2, "yards_per_play": 5.7, "red_zone_attempts": 4, "possession_seconds": 1755, "first_downs_passing": 11, "first_downs_penalty": 1, "first_downs_rushing": 4, "third_down_attempts": 12, "fourth_down_attempts": 0, "third_down_conversions": 4, "fourth_down_conversions": 0}, "passing": {"att": 26, "sacks": 0, "net_yards": 242, "completions": 16, "interceptions": 0, "sack_yards_lost": 0, "net_yards_per_attempt": 9.3}, "penalties": {"yards": 24, "penalties": 4}, "rushing": {"att": 30, "yards": 77, "yards_per_attempt": 2.6}}, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "version": 6}, {"game_id": "00000000-0000-7000-8000-000000000001", "stats": {"defensive": {"touchdowns": 0}, "fumbles": {"lost": 1}, "offense": {"plays": 54, "yards": 227, "drives": 12, "turnovers": 3, "first_downs": 10, "red_zone_made": 0, "yards_per_play": 4.2, "red_zone_attempts": 0, "possession_seconds": 1845, "first_downs_passing": 3, "first_downs_penalty": 1, "first_downs_rushing": 6, "third_down_attempts": 14, "fourth_down_attempts": 2, "third_down_conversions": 4, "fourth_down_conversions": 1}, "passing": {"att": 19, "sacks": 1, "net_yards": 55, "completions": 11, "interceptions": 2, "sack_yards_lost": 2, "net_yards_per_attempt": 2.8}, "penalties": {"yards": 46, "penalties": 7}, "rushing": {"att": 34, "yards": 172, "yards_per_attempt": 5.1}}, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "version": 6}]}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -506,6 +476,10 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Jacksonville 33, Baltimore 10, with two of the players"
+          path-parameters: {league: nfl, game_id: "00000000-0000-7000-8000-000000000001"}
+          response: {body: *getBoxScore}
   /v1/{league}/games/{game_id}/roster:
     get:
       operationId: listGameRoster
@@ -529,8 +503,8 @@ paths:
               schema: {$ref: "#/components/schemas/GameRosterList"}
               examples:
                 listGameRoster:
-                  summary: "Two players from Jacksonville at Baltimore"
-                  value: {"data": [{"jersey": "16", "status": "active", "game_id": "00000000-0000-7000-8000-000000000001", "starter": false, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "version": 1, "position": null, "player_id": "01a1e062-09db-7052-a900-0f43f671bf9a"}, {"jersey": "43", "status": "active", "game_id": "00000000-0000-7000-8000-000000000001", "starter": false, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "version": 1, "position": null, "player_id": "01a1e729-3f9e-7ea3-8df2-1db3c2d20ced"}], "players": [{"id": "01a1e062-09db-7052-a900-0f43f671bf9a", "bats": null, "draft": null, "throws": null, "college": null, "version": 1, "abbr_name": null, "full_name": "Trevor Lawrence", "height_in": null, "last_name": "Lawrence", "weight_lb": null, "birth_date": null, "first_name": "Trevor", "updated_at": "2026-11-08T05:00:20.428452Z", "birth_place": null, "rookie_year": null, "primary_position": null}, {"id": "01a1e729-3f9e-7ea3-8df2-1db3c2d20ced", "bats": null, "draft": null, "throws": null, "college": null, "version": 1, "abbr_name": null, "full_name": "Justice Hill", "height_in": null, "last_name": "Hill", "weight_lb": null, "birth_date": null, "first_name": "Justice", "updated_at": "2026-11-08T05:00:20.428452Z", "birth_place": null, "rookie_year": null, "primary_position": null}], "next_cursor": null, "seq": 331}
+                  summary: "Two players from Jacksonville at Baltimore (excerpt)"
+                  value: &listGameRoster {"data": [{"game_id": "00000000-0000-7000-8000-000000000001", "jersey": "16", "player_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "position": null, "starter": false, "status": "active", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "version": 1}, {"game_id": "00000000-0000-7000-8000-000000000001", "jersey": "43", "player_id": "01a1e729-3f9e-7ea3-8df2-1db3c2d20ced", "position": null, "starter": false, "status": "active", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "version": 1}], "next_cursor": null, "players": [{"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Trevor", "full_name": "Trevor Lawrence", "height_in": null, "id": "01a1e062-09db-7052-a900-0f43f671bf9a", "last_name": "Lawrence", "primary_position": "QB", "rookie_year": null, "throws": null, "updated_at": "2026-11-06T04:05:31.428452Z", "version": 2, "weight_lb": null}, {"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Justice", "full_name": "Justice Hill", "height_in": null, "id": "01a1e729-3f9e-7ea3-8df2-1db3c2d20ced", "last_name": "Hill", "primary_position": "RB", "rookie_year": null, "throws": null, "updated_at": "2026-11-06T04:05:31.428452Z", "version": 2, "weight_lb": null}], "seq": 328}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -539,6 +513,10 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Two players from Jacksonville at Baltimore (excerpt)"
+          path-parameters: {league: nfl, game_id: "00000000-0000-7000-8000-000000000001"}
+          response: {body: *listGameRoster}
   /v1/{league}/games/{game_id}/changes:
     get:
       operationId: listGameChanges
@@ -576,7 +554,7 @@ paths:
               examples:
                 listGameChanges:
                   summary: "The last plays and live state of Boise State at Colorado State"
-                  value: {"stream": "game:00000000-0000-7000-8000-000000000005", "data": [{"seq": 281, "at": "2026-11-08T05:00:20.681Z", "op": "upsert", "entity_type": "play", "entity_id": "00000000-0000-7000-8000-000000000021", "version": 1, "payload_version": 1, "payload": {"id": "00000000-0000-7000-8000-000000000021", "type": "rush", "period": 4, "points": 0, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "00000000-0000-7000-8000-000000000005", "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "version": 1, "football": {"down": 2, "air_yards": null, "penalty_yards": null, "play_type": "rush", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": 1, "end_yardline": 99, "is_touchdown": false, "yards_gained": 0, "is_first_down": false, "start_yardline": 99, "run_pass_option": null}, "group_id": "00000000-0000-7000-8000-000000000022", "sequence": 131000, "away_score": 43, "home_score": 24, "is_scoring": false, "updated_at": "2026-11-08T05:00:20.583197Z", "wall_clock": "2026-11-08T01:39:39Z", "description": "(13:32) Shotgun #22 J.Goff rush middle for 0 yards to the CSU01 (#5 D.Hagans)", "is_official": true, "period_half": null, "participants": [{"role": "rusher", "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "player_id": "00000000-0000-7000-8000-000000000023"}, {"role": "tackler", "team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366", "player_id": "00000000-0000-7000-8000-000000000024"}], "clock_seconds": 808}}, {"seq": 282, "at": "2026-11-08T05:00:20.681Z", "op": "upsert", "entity_type": "play", "entity_id": "00000000-0000-7000-8000-000000000025", "version": 1, "payload_version": 1, "payload": {"id": "00000000-0000-7000-8000-000000000025", "type": "timeout", "period": 4, "points": 0, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "00000000-0000-7000-8000-000000000005", "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "version": 1, "football": {"down": null, "air_yards": null, "penalty_yards": null, "play_type": "timeout", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": null, "end_yardline": 99, "is_touchdown": false, "yards_gained": 0, "is_first_down": false, "start_yardline": 99, "run_pass_option": null}, "group_id": "00000000-0000-7000-8000-000000000022", "sequence": 131001, "away_score": 43, "home_score": 24, "is_scoring": false, "updated_at": "2026-11-08T05:00:20.583197Z", "wall_clock": "2026-11-08T01:40:30Z", "description": "Timeout Boise State, clock 12:58", "is_official": true, "period_half": null, "participants": [], "clock_seconds": 778}}, {"seq": 283, "at": "2026-11-08T05:00:20.681Z", "op": "upsert", "entity_type": "live_state", "entity_id": "00000000-0000-7000-8000-000000000005", "version": 1, "payload_version": 1, "payload": {"period": 4, "soccer": null, "basketball": null, "hockey": null, "baseball": null, "game_id": "00000000-0000-7000-8000-000000000005", "version": 1, "football": {"down": 3, "yardline": 99, "yards_to_go": 1, "away_timeouts": 0, "home_timeouts": 2}, "away_score": 43, "home_score": 24, "updated_at": "2026-11-08T05:00:20.583197Z", "period_half": null, "last_play_id": null, "clock_running": null, "clock_seconds": 778, "possession_team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe"}}], "head_seq": 283, "min_seq": 1}
+                  value: &listGameChanges {"data": [{"at": "2026-11-08T01:40:33.681Z", "entity_id": "00000000-0000-7000-8000-000000000021", "entity_type": "play", "op": "upsert", "payload": {"id": "00000000-0000-7000-8000-000000000021", "type": "rush", "hockey": null, "period": 4, "points": 0, "soccer": null, "game_id": "00000000-0000-7000-8000-000000000005", "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "version": 1, "baseball": null, "football": {"down": 2, "air_yards": null, "play_type": "rush", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": 1, "end_yardline": 99, "is_touchdown": false, "yards_gained": 0, "is_first_down": false, "penalty_yards": null, "start_yardline": 99, "run_pass_option": null, "scoring_team_id": null}, "group_id": "00000000-0000-7000-8000-000000000022", "sequence": 131000, "away_score": 43, "basketball": null, "home_score": 24, "is_scoring": false, "updated_at": "2026-11-08T01:40:33.583197Z", "wall_clock": "2026-11-08T01:39:39Z", "description": "(13:32) Shotgun #22 J.Goff rush middle for 0 yards to the CSU01 (#5 D.Hagans)", "is_official": true, "period_half": null, "participants": [{"role": "rusher", "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "player_id": "00000000-0000-7000-8000-000000000023"}, {"role": "tackler", "team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366", "player_id": "00000000-0000-7000-8000-000000000024"}], "clock_seconds": 808}, "payload_version": 1, "seq": 277, "version": 1}, {"at": "2026-11-08T01:40:33.681Z", "entity_id": "00000000-0000-7000-8000-000000000025", "entity_type": "play", "op": "upsert", "payload": {"id": "00000000-0000-7000-8000-000000000025", "type": "timeout", "hockey": null, "period": 4, "points": 0, "soccer": null, "game_id": "00000000-0000-7000-8000-000000000005", "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "version": 1, "baseball": null, "football": {"down": null, "air_yards": null, "play_type": "timeout", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": null, "end_yardline": 99, "is_touchdown": false, "yards_gained": 0, "is_first_down": false, "penalty_yards": null, "start_yardline": 99, "run_pass_option": null, "scoring_team_id": null}, "group_id": "00000000-0000-7000-8000-000000000022", "sequence": 131001, "away_score": 43, "basketball": null, "home_score": 24, "is_scoring": false, "updated_at": "2026-11-08T01:40:33.583197Z", "wall_clock": "2026-11-08T01:40:30Z", "description": "Timeout Boise State, clock 12:58", "is_official": true, "period_half": null, "participants": [], "clock_seconds": 778}, "payload_version": 1, "seq": 278, "version": 1}, {"at": "2026-11-08T01:40:33.681Z", "entity_id": "00000000-0000-7000-8000-000000000005", "entity_type": "live_state", "op": "upsert", "payload": {"hockey": null, "period": 4, "soccer": null, "game_id": "00000000-0000-7000-8000-000000000005", "version": 1, "baseball": null, "football": {"down": 3, "yardline": 99, "yards_to_go": 1, "away_timeouts": 0, "home_timeouts": 2}, "away_score": 43, "basketball": null, "home_score": 24, "updated_at": "2026-11-08T01:40:33.583197Z", "period_half": null, "last_play_id": "00000000-0000-7000-8000-000000000025", "clock_running": null, "clock_seconds": 778, "possession_team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe"}, "payload_version": 1, "seq": 279, "version": 1}], "head_seq": 279, "min_seq": 1, "stream": "game:00000000-0000-7000-8000-000000000005"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
@@ -585,6 +563,11 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "The last plays and live state of Boise State at Colorado State"
+          path-parameters: {league: ncaaf, game_id: "00000000-0000-7000-8000-000000000005"}
+          query-parameters: {after_seq: 276}
+          response: {body: *listGameChanges}
   /v1/{league}/teams:
     get:
       operationId: listTeams
@@ -607,8 +590,8 @@ paths:
               schema: {$ref: "#/components/schemas/TeamList"}
               examples:
                 listTeams:
-                  summary: "A page of NFL teams"
-                  value: {"data": [{"id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "name": "Ravens", "alias": "BAL", "active": true, "league": "nfl", "market": "Baltimore", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.428452Z"}, {"id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "name": "Jaguars", "alias": "JAX", "active": true, "league": "nfl", "market": "Jacksonville", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.428452Z"}], "next_cursor": "eyJtIjoiSmFja3NvbnZpbGxlIiwibiI6IkphZ3VhcnMiLCJpIjoiMDFhMWI5ODctNjQ1Mi03ZjI5LWFjNTYtYWFiNjYwMDZhM2Y1In0"}
+                  summary: "The first page of NFL teams, two to a page"
+                  value: &listTeams {"data": [{"active": true, "alias": "ARI", "alternate_color": "#FFFFFF", "color": "#A40227", "id": "01a1cd8e-94ea-792a-a729-d3791f8ae7c6", "league": "nfl", "market": "Arizona", "name": "Cardinals", "updated_at": "2026-12-11T05:05:18.857923Z", "venue_id": null, "version": 1}, {"active": true, "alias": "ATL", "alternate_color": "#000000", "color": "#A71930", "id": "01a1cd8e-8a7e-73ce-8a15-653d5c81bb9a", "league": "nfl", "market": "Atlanta", "name": "Falcons", "updated_at": "2026-12-11T05:05:18.857923Z", "venue_id": null, "version": 1}], "next_cursor": "eyJrIjoidGVhbXMiLCJmIjoiRm5lU25WNjhwOFFqIiwidiI6eyJtIjoiQXRsYW50YSIsIm4iOiJGYWxjb25zIiwiaSI6IjAxYTFjZDhlLThhN2UtNzNjZS04YTE1LTY1M2Q1YzgxYmI5YSJ9fQ"}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -617,6 +600,11 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "The first page of NFL teams, two to a page"
+          path-parameters: {league: nfl}
+          query-parameters: {limit: 2}
+          response: {body: *listTeams}
   /v1/{league}/teams/{team_id}:
     get:
       operationId: getTeam
@@ -639,7 +627,7 @@ paths:
               examples:
                 getTeam:
                   summary: "The Jacksonville Jaguars"
-                  value: {"team": {"id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "name": "Jaguars", "alias": "JAX", "active": true, "league": "nfl", "market": "Jacksonville", "version": 1, "venue_id": null, "updated_at": "2026-11-08T05:00:20.428452Z"}}
+                  value: &getTeam {"team": {"active": true, "alias": "JAX", "alternate_color": "#D7A22A", "color": "#006778", "id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "league": "nfl", "market": "Jacksonville", "name": "Jaguars", "updated_at": "2026-11-06T04:05:31.428452Z", "venue_id": null, "version": 1}}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -648,6 +636,10 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "The Jacksonville Jaguars"
+          path-parameters: {league: nfl, team_id: "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}
+          response: {body: *getTeam}
   /v1/{league}/teams/{team_id}/roster:
     get:
       operationId: getTeamRoster
@@ -673,6 +665,10 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/RosterList"}
+              examples:
+                getTeamRoster:
+                  summary: "Three of Jacksonville's players (excerpt)"
+                  value: &getTeamRoster {"data": [{"ended_on": null, "id": "00000000-0000-7000-8000-000000000070", "jersey": "4", "league": "nfl", "player_id": "00000000-0000-7000-8000-000000000071", "position": "CB", "started_on": "2026-12-29", "status": "injured_reserve", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"ended_on": null, "id": "00000000-0000-7000-8000-000000000072", "jersey": "10", "league": "nfl", "player_id": "00000000-0000-7000-8000-000000000073", "position": "QB", "started_on": "2026-12-29", "status": "practice_squad", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"ended_on": null, "id": "00000000-0000-7000-8000-000000000074", "jersey": "16", "league": "nfl", "player_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "position": "QB", "started_on": "2026-12-29", "status": "active", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}], "next_cursor": null, "players": [{"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Jarrian", "full_name": "Jarrian Jones", "height_in": null, "id": "00000000-0000-7000-8000-000000000071", "last_name": "Jones", "primary_position": "CB", "rookie_year": null, "throws": null, "updated_at": "2026-12-29T09:25:12.944285Z", "version": 2, "weight_lb": null}, {"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Carter", "full_name": "Carter Bradley", "height_in": null, "id": "00000000-0000-7000-8000-000000000073", "last_name": "Bradley", "primary_position": "QB", "rookie_year": null, "throws": null, "updated_at": "2026-12-29T09:28:02.069357Z", "version": 1, "weight_lb": null}, {"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Trevor", "full_name": "Trevor Lawrence", "height_in": null, "id": "01a1e062-09db-7052-a900-0f43f671bf9a", "last_name": "Lawrence", "primary_position": "QB", "rookie_year": null, "throws": null, "updated_at": "2026-12-29T09:28:02.069357Z", "version": 2, "weight_lb": null}]}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -681,6 +677,10 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Three of Jacksonville's players (excerpt)"
+          path-parameters: {league: nfl, team_id: "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}
+          response: {body: *getTeamRoster}
   /v1/{league}/teams/{team_id}/depth-chart:
     get:
       operationId: getDepthChart
@@ -700,6 +700,10 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/DepthChartResponse"}
+              examples:
+                getDepthChart:
+                  summary: "Jacksonville's quarterbacks and running backs (excerpt)"
+                  value: &getDepthChart {"depth_chart": {"derived": false, "effective_at": "2026-12-29T10:25:53.476998Z", "entries": [{"depth": 1, "player_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "position": "QB", "unit": "offense"}, {"depth": 2, "player_id": "00000000-0000-7000-8000-000000000075", "position": "QB", "unit": "offense"}, {"depth": 1, "player_id": "00000000-0000-7000-8000-000000000076", "position": "RB", "unit": "offense"}, {"depth": 2, "player_id": "00000000-0000-7000-8000-000000000077", "position": "RB", "unit": "offense"}], "id": "00000000-0000-7000-8000-000000000078", "season_id": "01a1c389-7874-78dc-9a53-92bee16903b9", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "week_id": "00000000-0000-7000-8000-000000000041"}, "players": [{"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Trevor", "full_name": "Trevor Lawrence", "height_in": null, "id": "01a1e062-09db-7052-a900-0f43f671bf9a", "last_name": "Lawrence", "primary_position": "QB", "rookie_year": null, "throws": null, "updated_at": "2026-12-29T09:28:02.069357Z", "version": 2, "weight_lb": null}, {"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Bhayshul", "full_name": "Bhayshul Tuten", "height_in": null, "id": "00000000-0000-7000-8000-000000000076", "last_name": "Tuten", "primary_position": "RB", "rookie_year": null, "throws": null, "updated_at": "2026-12-29T09:28:02.069357Z", "version": 2, "weight_lb": null}, {"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "J.K.", "full_name": "J.K. Dobbins", "height_in": null, "id": "00000000-0000-7000-8000-000000000077", "last_name": "Dobbins", "primary_position": "RB", "rookie_year": null, "throws": null, "updated_at": "2026-12-29T09:28:02.069357Z", "version": 1, "weight_lb": null}, {"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Quinn", "full_name": "Quinn Ewers", "height_in": null, "id": "00000000-0000-7000-8000-000000000075", "last_name": "Ewers", "primary_position": "QB", "rookie_year": null, "throws": null, "updated_at": "2026-12-29T09:28:02.069357Z", "version": 1, "weight_lb": null}]}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -708,6 +712,10 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Jacksonville's quarterbacks and running backs (excerpt)"
+          path-parameters: {league: nfl, team_id: "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}
+          response: {body: *getDepthChart}
   /v1/{league}/players:
     get:
       operationId: listPlayers
@@ -763,7 +771,7 @@ paths:
               examples:
                 listPlayers:
                   summary: "Two NHL players the search may mean"
-                  value: {"ambiguous": true, "data": [{"id": "01a1e75f-91e4-77fc-b673-2230ba7f430d", "full_name": "Elias Pettersson", "first_name": "Elias", "last_name": "Pettersson", "primary_position": "C", "team_id": "01a1e5b0-8f12-7720-b5c4-4ab96a0de5bc", "match": "exact"}, {"id": "01a1e761-8b50-705a-bf1a-bff7b7382a3c", "full_name": "Elias N. Pettersson", "first_name": "Elias N.", "last_name": "Pettersson", "primary_position": "D", "team_id": "01a1e5b0-8f12-7720-b5c4-4ab96a0de5bc", "match": "partial"}], "teams": [{"id": "01a1e5b0-8f12-7720-b5c4-4ab96a0de5bc", "league": "nhl", "alias": "VAN", "market": "Vancouver", "name": "Canucks", "active": true, "color": "#003E7E", "alternate_color": "#008752", "venue_id": null, "version": 2, "updated_at": "2026-11-18T16:53:55.075489Z"}], "next_cursor": null}
+                  value: &listPlayers {"ambiguous": true, "data": [{"id": "01a1e75f-91e4-77fc-b673-2230ba7f430d", "full_name": "Elias Pettersson", "first_name": "Elias", "last_name": "Pettersson", "primary_position": "C", "team_id": "01a1e5b0-8f12-7720-b5c4-4ab96a0de5bc", "match": "exact"}, {"id": "01a1e761-8b50-705a-bf1a-bff7b7382a3c", "full_name": "Elias N. Pettersson", "first_name": "Elias N.", "last_name": "Pettersson", "primary_position": "D", "team_id": "01a1e5b0-8f12-7720-b5c4-4ab96a0de5bc", "match": "partial"}], "teams": [{"id": "01a1e5b0-8f12-7720-b5c4-4ab96a0de5bc", "league": "nhl", "alias": "VAN", "market": "Vancouver", "name": "Canucks", "active": true, "color": "#003E7E", "alternate_color": "#008752", "venue_id": null, "version": 2, "updated_at": "2026-11-18T16:53:55.075489Z"}], "next_cursor": null}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -772,6 +780,11 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Two NHL players the search may mean"
+          path-parameters: {league: nhl}
+          query-parameters: {search: "elias pettersson"}
+          response: {body: *listPlayers}
   /v1/{league}/players/{player_id}:
     get:
       operationId: getPlayer
@@ -794,7 +807,7 @@ paths:
               examples:
                 getPlayer:
                   summary: "Trevor Lawrence"
-                  value: {"player": {"id": "01a1e062-09db-7052-a900-0f43f671bf9a", "bats": null, "draft": null, "throws": null, "college": null, "version": 1, "abbr_name": null, "full_name": "Trevor Lawrence", "height_in": null, "last_name": "Lawrence", "weight_lb": null, "birth_date": null, "first_name": "Trevor", "updated_at": "2026-11-08T05:00:20.428452Z", "birth_place": null, "rookie_year": null, "primary_position": null}}
+                  value: &getPlayer {"player": {"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Trevor", "full_name": "Trevor Lawrence", "height_in": null, "id": "01a1e062-09db-7052-a900-0f43f671bf9a", "last_name": "Lawrence", "primary_position": "QB", "rookie_year": null, "throws": null, "updated_at": "2026-12-11T05:07:54.033884Z", "version": 2, "weight_lb": null}}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -803,6 +816,10 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Trevor Lawrence"
+          path-parameters: {league: nfl, player_id: "01a1e062-09db-7052-a900-0f43f671bf9a"}
+          response: {body: *getPlayer}
   /v1/{league}/players/{player_id}/stats:
     get:
       operationId: listPlayerStats
@@ -830,6 +847,10 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/PlayerSeasonStatsList"}
+              examples:
+                listPlayerStats:
+                  summary: "Trevor Lawrence's passing and rushing lines in the 2026 regular season (excerpt)"
+                  value: &listPlayerStats {"data": [{"category": "passing", "games": 14, "player_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "season_id": "01a1c389-7874-78dc-9a53-92bee16903b9", "season_type": "REG", "season_year": 2026, "stats": {"att": 427, "sacks": 22, "yards": 3308, "rating": 94.472, "longest": 52, "touchdowns": 25, "completions": 268, "interceptions": 12, "completion_pct": 62.763, "yards_per_game": 236.286, "sack_yards_lost": 188, "yards_per_attempt": 7.747}, "team_id": null}, {"category": "rushing", "games": 14, "player_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "season_id": "01a1c389-7874-78dc-9a53-92bee16903b9", "season_type": "REG", "season_year": 2026, "stats": {"att": 46, "yards": 182, "fumbles": 2, "longest": 26, "big_plays": 1, "touchdowns": 2, "first_downs": 17, "fumbles_lost": 1, "yards_per_game": 13, "yards_per_attempt": 3.957}, "team_id": null}], "next_cursor": null}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
@@ -837,12 +858,17 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Trevor Lawrence's passing and rushing lines in the 2026 regular season (excerpt)"
+          path-parameters: {league: nfl, player_id: "01a1e062-09db-7052-a900-0f43f671bf9a"}
+          query-parameters: {season_year: 2026, season_type: REG}
+          response: {body: *listPlayerStats}
   /v1/{league}/injuries:
     get:
       operationId: listInjuries
       tags: [League news]
       summary: List current injuries
-      description: Open injuries, each with its latest report. The NFL, NHL, MLB, NBA, WNBA, MLS and NWSL have injury reports, and NCAAF and NCAAB have game availability reports. Other leagues return an empty list.
+      description: Open injuries, each with its latest report. The NFL, NHL, MLB, NBA, WNBA, MLS and NWSL have injury reports, and NCAAF and NCAAB list the players on teams' game availability reports. Other leagues return an empty list.
       parameters:
         - {$ref: "#/components/parameters/League"}
         - name: team_id
@@ -865,7 +891,7 @@ paths:
               examples:
                 listInjuries:
                   summary: "Baltimore's injury report"
-                  value: {"data": [{"id": "00000000-0000-7000-8000-000000000026", "league": "nfl", "player_id": "01a1d6e9-0860-7785-a68e-9e94c8077400", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "body_part": null, "detail": null, "side": null, "started_on": "2026-11-07", "resolved_on": null, "estimated_return": null, "status": "injured_reserve", "practice_status": null, "reported_at": "2026-11-07T17:29:00Z", "comment": null}, {"id": "00000000-0000-7000-8000-000000000027", "league": "nfl", "player_id": "01a1e718-906b-7b3d-8cbf-8ea54e3b34dd", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "body_part": "Ankle", "detail": "Sprain", "side": "right", "started_on": "2026-11-05", "resolved_on": null, "estimated_return": "2026-11-16", "status": "questionable", "practice_status": null, "reported_at": "2026-11-06T03:33:00Z", "comment": null}], "players": [{"id": "01a1d6e9-0860-7785-a68e-9e94c8077400", "first_name": "Lamar", "last_name": "Jackson", "full_name": "Lamar Jackson", "abbr_name": null, "birth_date": null, "birth_place": null, "height_in": null, "weight_lb": null, "bats": null, "throws": null, "primary_position": "QB", "college": null, "rookie_year": null, "draft": null, "version": 1, "updated_at": "2026-11-08T04:59:25.582844Z"}, {"id": "01a1e718-906b-7b3d-8cbf-8ea54e3b34dd", "first_name": "Kyle", "last_name": "Hamilton", "full_name": "Kyle Hamilton", "abbr_name": null, "birth_date": null, "birth_place": null, "height_in": null, "weight_lb": null, "bats": null, "throws": null, "primary_position": "S", "college": null, "rookie_year": null, "draft": null, "version": 1, "updated_at": "2026-11-08T04:59:25.582844Z"}], "next_cursor": null}
+                  value: &listInjuries {"data": [{"id": "00000000-0000-7000-8000-000000000026", "league": "nfl", "player_id": "01a1d6e9-0860-7785-a68e-9e94c8077400", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "body_part": null, "detail": null, "side": null, "started_on": "2026-11-07", "resolved_on": null, "estimated_return": null, "status": "injured_reserve", "practice_status": null, "reported_at": "2026-11-07T17:29:00Z", "comment": null}, {"id": "00000000-0000-7000-8000-000000000027", "league": "nfl", "player_id": "01a1e718-906b-7b3d-8cbf-8ea54e3b34dd", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "body_part": "Ankle", "detail": "Sprain", "side": "right", "started_on": "2026-11-05", "resolved_on": null, "estimated_return": "2026-11-16", "status": "questionable", "practice_status": null, "reported_at": "2026-11-06T03:33:00Z", "comment": null}], "players": [{"id": "01a1d6e9-0860-7785-a68e-9e94c8077400", "first_name": "Lamar", "last_name": "Jackson", "full_name": "Lamar Jackson", "abbr_name": null, "birth_date": null, "birth_place": null, "height_in": null, "weight_lb": null, "bats": null, "throws": null, "primary_position": "QB", "college": null, "rookie_year": null, "draft": null, "version": 1, "updated_at": "2026-11-08T04:59:25.582844Z"}, {"id": "01a1e718-906b-7b3d-8cbf-8ea54e3b34dd", "first_name": "Kyle", "last_name": "Hamilton", "full_name": "Kyle Hamilton", "abbr_name": null, "birth_date": null, "birth_place": null, "height_in": null, "weight_lb": null, "bats": null, "throws": null, "primary_position": "S", "college": null, "rookie_year": null, "draft": null, "version": 1, "updated_at": "2026-11-08T04:59:25.582844Z"}], "next_cursor": null}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -874,6 +900,11 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Baltimore's injury report"
+          path-parameters: {league: nfl}
+          query-parameters: {team_id: "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}
+          response: {body: *listInjuries}
   /v1/{league}/transactions:
     get:
       operationId: listTransactions
@@ -898,6 +929,10 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/TransactionList"}
+              examples:
+                listTransactions:
+                  summary: "Two Jacksonville moves on December 4, 2026 (excerpt)"
+                  value: &listTransactions {"data": [{"announced_at": "2026-12-04T08:00:00Z", "derived": false, "description": "Reinstated OL Patrick Mekari from injured reserve.", "effective_on": "2026-12-04", "from_team_id": null, "id": "504cb8b3-d61c-55f9-ab40-e3cdcec90312", "league": "nfl", "player_id": "00000000-0000-7000-8000-000000000079", "to_team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "type": "activated"}, {"announced_at": "2026-12-04T08:00:00Z", "derived": false, "description": "Placed CB Jarrian Jones on injured reserve.", "effective_on": "2026-12-04", "from_team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "id": "76bcd541-c60d-5836-b7d9-93db7825618a", "league": "nfl", "player_id": "00000000-0000-7000-8000-000000000071", "to_team_id": null, "type": "placed_on_injured_list"}], "next_cursor": null, "players": [{"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Patrick", "full_name": "Patrick Mekari", "height_in": null, "id": "00000000-0000-7000-8000-000000000079", "last_name": "Mekari", "primary_position": "G", "rookie_year": null, "throws": null, "updated_at": "2026-12-29T09:28:02.069357Z", "version": 1, "weight_lb": null}, {"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Jarrian", "full_name": "Jarrian Jones", "height_in": null, "id": "00000000-0000-7000-8000-000000000071", "last_name": "Jones", "primary_position": "CB", "rookie_year": null, "throws": null, "updated_at": "2026-12-29T09:25:12.944285Z", "version": 2, "weight_lb": null}]}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
@@ -905,6 +940,11 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Two Jacksonville moves on December 4, 2026 (excerpt)"
+          path-parameters: {league: nfl}
+          query-parameters: {since: "2026-12-04T00:00:00Z"}
+          response: {body: *listTransactions}
   /v1/{league}/seasons/{year}/{season_type}/leaders:
     get:
       operationId: listLeaders
@@ -973,6 +1013,10 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/LeaderList"}
+              examples:
+                listLeaders:
+                  summary: "The leaders in passing yards, 2026 NFL regular season, two to a page"
+                  value: &listLeaders {"data": [{"player_id": "01a1e065-b58b-71b1-bfb3-3969d97da282", "value": 4147}, {"player_id": "01a1e1f4-5614-7119-b80f-2429c430cf44", "value": 4133}], "next_cursor": "eyJrIjoibGVhZGVycyIsImYiOiIwZUJ0eGptbWxyN1IiLCJ2Ijp7InYiOjQxMzMsInAiOiIwMWExZTFmNC01NjE0LTcxMTktYjgwZi0yNDI5YzQzMGNmNDQifX0", "players": [{"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Jordan", "full_name": "Jordan Love", "height_in": null, "id": "01a1e065-b58b-71b1-bfb3-3969d97da282", "last_name": "Love", "primary_position": "QB", "rookie_year": null, "throws": null, "updated_at": "2026-12-11T05:09:11.365886Z", "version": 2, "weight_lb": null}, {"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Joe", "full_name": "Joe Burrow", "height_in": null, "id": "01a1e1f4-5614-7119-b80f-2429c430cf44", "last_name": "Burrow", "primary_position": "QB", "rookie_year": null, "throws": null, "updated_at": "2026-11-29T22:03:01.83322Z", "version": 2, "weight_lb": null}]}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
@@ -980,6 +1024,11 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "The leaders in passing yards, 2026 NFL regular season, two to a page"
+          path-parameters: {league: nfl, year: 2026, season_type: REG}
+          query-parameters: {category: passing, stat: yards, limit: 2}
+          response: {body: *listLeaders}
   /v1/{league}/changes:
     get:
       operationId: listChangedEntities
@@ -1017,6 +1066,10 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/ChangedEntityList"}
+              examples:
+                listChangedEntities:
+                  summary: "What changed in one minute, three to a page"
+                  value: &listChangedEntities {"data": [{"entity_id": "00000000-0000-7000-8000-000000000001", "entity_type": "game", "game_id": "00000000-0000-7000-8000-000000000001", "last_modified": "2026-12-29T09:21:34.126578Z", "version": 1}, {"entity_id": "00000000-0000-7000-8000-000000000043", "entity_type": "game_roster", "game_id": "00000000-0000-7000-8000-000000000001", "last_modified": "2026-12-29T09:21:34.126578Z", "version": 1}, {"entity_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "entity_type": "game_roster", "game_id": "00000000-0000-7000-8000-000000000001", "last_modified": "2026-12-29T09:21:34.126578Z", "version": 1}], "next_cursor": "eyJrIjoiY2hhbmdlcyIsImYiOiJYQWNBNmhVSnVVY2MiLCJ2Ijp7InciOiIyMDI2LTEyLTI5VDA5OjIyOjAwWiIsImwiOnsiZSI6ImdhbWVfcm9zdGVyIiwiaSI6IjAxYTFlMDYyLTA5ZGItNzA1Mi1hOTAwLTBmNDNmNjcxYmY5YSIsImciOiIwMDAwMDAwMC0wMDAwLTcwMDAtODAwMC0wMDAwMDAwMDAwMDEifX19", "window_end": "2026-12-29T09:22:00Z", "window_start": "2026-12-29T09:21:00Z"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
@@ -1024,6 +1077,11 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "What changed in one minute, three to a page"
+          path-parameters: {league: nfl}
+          query-parameters: {from: "2026-12-29T09:21:00Z", to: "2026-12-29T09:22:00Z", limit: 3}
+          response: {body: *listChangedEntities}
   /v1/webhook-endpoints:
     get:
       operationId: listWebhookEndpoints
@@ -1039,11 +1097,18 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/WebhookEndpointList"}
+              examples:
+                listWebhookEndpoints:
+                  summary: "An account with one endpoint"
+                  value: &listWebhookEndpoints {"data": [{"created_at": "2026-12-29T10:11:31.612651Z", "description": "Scores and finals", "disabled_at": null, "disabled_reason": null, "enabled": true, "event_types": ["score.changed", "game.final"], "failing_since": null, "format": "statpad", "game_ids": [], "id": "01a2c148-9e77-79af-bef0-edbd330b7a13", "leagues": ["nfl"], "team_ids": [], "updated_at": "2026-12-29T10:11:31.612651Z", "url": "https://example.com/statpad/webhooks"}]}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "An account with one endpoint"
+          response: {body: *listWebhookEndpoints}
     post:
       operationId: createWebhookEndpoint
       tags: [Webhooks]
@@ -1062,7 +1127,7 @@ paths:
             examples:
               discordScores:
                 summary: "Score changes and finals for one team, as Discord messages"
-                value: {"url": "https://discord.com/api/webhooks/0000/example", "description": "Jaguars scores to #gameday", "format": "discord", "event_types": ["score.changed", "game.final"], "leagues": ["nfl"], "team_ids": ["01a1cd8e-8e84-7299-a4a0-d429f6bad366"]}
+                value: &discordScores {"url": "https://discord.com/api/webhooks/0000/example", "description": "Jaguars scores to #gameday", "format": "discord", "event_types": ["score.changed", "game.final"], "leagues": ["nfl"], "team_ids": ["01a1cd8e-8e84-7299-a4a0-d429f6bad366"]}
       responses:
         "201":
           description: The new endpoint, with its signing secret.
@@ -1072,12 +1137,20 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/WebhookEndpointWithSecret"}
+              examples:
+                createWebhookEndpoint:
+                  summary: "Score changes and finals for one team, as Discord messages"
+                  value: &createWebhookEndpoint {"created_at": "2026-12-29T10:12:56.009775Z", "description": "Jaguars scores to #gameday", "disabled_at": null, "disabled_reason": null, "enabled": true, "event_types": ["score.changed", "game.final"], "failing_since": null, "format": "discord", "game_ids": [], "id": "01a2c149-e849-75b3-b421-80627ad09d51", "leagues": ["nfl"], "secret": "whsec_c3RhdHBhZC1kb2NzLWV4YW1wbGUtc2VjcmV0LTAwMDA=", "team_ids": ["01a1cd8e-8e84-7299-a4a0-d429f6bad366"], "updated_at": "2026-12-29T10:12:56.009775Z", "url": "https://discord.com/api/webhooks/0000/example"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Score changes and finals for one team, as Discord messages"
+          request: *discordScores
+          response: {body: *createWebhookEndpoint}
   /v1/webhook-endpoints/{endpoint_id}:
     parameters:
       - {$ref: "#/components/parameters/EndpointID"}
@@ -1094,12 +1167,20 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/WebhookEndpoint"}
+              examples:
+                getWebhookEndpoint:
+                  summary: "Score changes and finals in the NFL"
+                  value: &getWebhookEndpoint {"created_at": "2026-12-29T10:11:31.612651Z", "description": "Scores and finals", "disabled_at": null, "disabled_reason": null, "enabled": true, "event_types": ["score.changed", "game.final"], "failing_since": null, "format": "statpad", "game_ids": [], "id": "01a2c148-9e77-79af-bef0-edbd330b7a13", "leagues": ["nfl"], "team_ids": [], "updated_at": "2026-12-29T10:11:31.612651Z", "url": "https://example.com/statpad/webhooks"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
         "404": {$ref: "#/components/responses/WebhookNotFound"}
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Score changes and finals in the NFL"
+          path-parameters: {endpoint_id: "01a2c148-9e77-79af-bef0-edbd330b7a13"}
+          response: {body: *getWebhookEndpoint}
     patch:
       operationId: updateWebhookEndpoint
       tags: [Webhooks]
@@ -1126,6 +1207,10 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/WebhookEndpoint"}
+              examples:
+                updateWebhookEndpoint:
+                  summary: "Enable an endpoint again"
+                  value: &updateWebhookEndpoint {"created_at": "2026-12-29T10:11:31.612651Z", "description": "Scores and finals", "disabled_at": null, "disabled_reason": null, "enabled": true, "event_types": ["score.changed", "game.final"], "failing_since": null, "format": "statpad", "game_ids": [], "id": "01a2c148-9e77-79af-bef0-edbd330b7a13", "leagues": ["nfl"], "team_ids": [], "updated_at": "2026-12-29T10:11:50.112124Z", "url": "https://example.com/statpad/webhooks"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
@@ -1133,6 +1218,11 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Enable an endpoint again"
+          path-parameters: {endpoint_id: "01a2c148-9e77-79af-bef0-edbd330b7a13"}
+          request: {enabled: true}
+          response: {body: *updateWebhookEndpoint}
     delete:
       operationId: deleteWebhookEndpoint
       tags: [Webhooks]
@@ -1174,12 +1264,20 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/WebhookEndpointWithSecret"}
+              examples:
+                rotateWebhookEndpointSecret:
+                  summary: "The endpoint with its new secret"
+                  value: &rotateWebhookEndpointSecret {"created_at": "2026-12-29T10:11:31.612651Z", "description": "Scores and finals", "disabled_at": null, "disabled_reason": null, "enabled": true, "event_types": ["score.changed", "game.final"], "failing_since": null, "format": "statpad", "game_ids": [], "id": "01a2c148-9e77-79af-bef0-edbd330b7a13", "leagues": ["nfl"], "secret": "whsec_c3RhdHBhZC1kb2NzLWV4YW1wbGUtc2VjcmV0LTAwMDA=", "team_ids": [], "updated_at": "2026-12-29T10:11:50.218377Z", "url": "https://example.com/statpad/webhooks"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
         "404": {$ref: "#/components/responses/WebhookNotFound"}
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "The endpoint with its new secret"
+          path-parameters: {endpoint_id: "01a2c148-9e77-79af-bef0-edbd330b7a13"}
+          response: {body: *rotateWebhookEndpointSecret}
   /v1/webhook-endpoints/{endpoint_id}/test:
     parameters:
       - {$ref: "#/components/parameters/EndpointID"}
@@ -1205,6 +1303,10 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/WebhookDelivery"}
+              examples:
+                sendWebhookTestEvent:
+                  summary: "A test score.changed, before its first attempt"
+                  value: &sendWebhookTestEvent {"attempts": 0, "created_at": "2026-12-29T10:11:40.094396Z", "endpoint_id": "01a2c148-9e77-79af-bef0-edbd330b7a13", "event_id": "evt_7mdhmogvyeiusk3fc6ud3753q4", "event_type": "score.changed", "id": "01a2c148-bfc6-75f6-83b5-c53f957cedc3", "last_attempt_at": null, "last_error": null, "last_status_code": null, "next_attempt_at": "2026-12-29T10:11:40.094396Z", "status": "pending", "test": true}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
@@ -1212,6 +1314,11 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "A test score.changed, before its first attempt"
+          path-parameters: {endpoint_id: "01a2c148-9e77-79af-bef0-edbd330b7a13"}
+          request: {event_type: score.changed}
+          response: {body: *sendWebhookTestEvent}
   /v1/webhook-endpoints/{endpoint_id}/deliveries:
     parameters:
       - {$ref: "#/components/parameters/EndpointID"}
@@ -1240,6 +1347,10 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/WebhookDeliveryList"}
+              examples:
+                listWebhookDeliveries:
+                  summary: "One test event, waiting for its second attempt"
+                  value: &listWebhookDeliveries {"data": [{"attempts": 1, "created_at": "2026-12-29T10:11:40.094396Z", "endpoint_id": "01a2c148-9e77-79af-bef0-edbd330b7a13", "event_id": "evt_7mdhmogvyeiusk3fc6ud3753q4", "event_type": "score.changed", "id": "01a2c148-bfc6-75f6-83b5-c53f957cedc3", "last_attempt_at": "2026-12-29T10:11:40.707196Z", "last_error": "answered 405", "last_status_code": 405, "next_attempt_at": "2026-12-29T10:11:51.467227Z", "status": "pending", "test": true}], "next_before": null}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
@@ -1247,6 +1358,10 @@ paths:
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "One test event, waiting for its second attempt"
+          path-parameters: {endpoint_id: "01a2c148-9e77-79af-bef0-edbd330b7a13"}
+          response: {body: *listWebhookDeliveries}
   /v1/webhook-endpoints/{endpoint_id}/deliveries/{delivery_id}:
     parameters:
       - {$ref: "#/components/parameters/EndpointID"}
@@ -1264,12 +1379,20 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/WebhookDeliveryDetail"}
+              examples:
+                getWebhookDelivery:
+                  summary: "A delivery whose first attempt answered 405, with the response shortened"
+                  value: &getWebhookDelivery {"attempt_log": [{"at": "2026-12-29T10:11:40.707196Z", "duration_ms": 103, "error": "answered 405", "error_class": "http_status", "n": 1, "response": "<!doctype html><html lang=\"en\"><head><title>Example Domain</title><link ", "status_code": 405}], "attempts": 1, "created_at": "2026-12-29T10:11:40.094396Z", "endpoint_id": "01a2c148-9e77-79af-bef0-edbd330b7a13", "event_id": "evt_7mdhmogvyeiusk3fc6ud3753q4", "event_type": "score.changed", "id": "01a2c148-bfc6-75f6-83b5-c53f957cedc3", "last_attempt_at": "2026-12-29T10:11:40.707196Z", "last_error": "answered 405", "last_status_code": 405, "next_attempt_at": "2026-12-29T10:11:51.467227Z", "status": "pending", "test": true}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
         "404": {$ref: "#/components/responses/WebhookNotFound"}
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "A delivery whose first attempt answered 405, with the response shortened"
+          path-parameters: {endpoint_id: "01a2c148-9e77-79af-bef0-edbd330b7a13", delivery_id: "01a2c148-bfc6-75f6-83b5-c53f957cedc3"}
+          response: {body: *getWebhookDelivery}
   /v1/webhook-endpoints/{endpoint_id}/deliveries/{delivery_id}/resend:
     parameters:
       - {$ref: "#/components/parameters/EndpointID"}
@@ -1290,12 +1413,20 @@ paths:
           content:
             application/json:
               schema: {$ref: "#/components/schemas/WebhookDelivery"}
+              examples:
+                resendWebhookDelivery:
+                  summary: "A delivery that was still pending"
+                  value: &resendWebhookDelivery {"attempts": 1, "created_at": "2026-12-29T10:11:40.094396Z", "endpoint_id": "01a2c148-9e77-79af-bef0-edbd330b7a13", "event_id": "evt_7mdhmogvyeiusk3fc6ud3753q4", "event_type": "score.changed", "id": "01a2c148-bfc6-75f6-83b5-c53f957cedc3", "last_attempt_at": "2026-12-29T10:11:40.707196Z", "last_error": "answered 405", "last_status_code": 405, "next_attempt_at": "2026-12-29T10:11:51.467227Z", "status": "pending", "test": true}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
         "404": {$ref: "#/components/responses/WebhookNotFound"}
         "429": {$ref: "#/components/responses/TooManyRequests"}
         "500": {$ref: "#/components/responses/InternalError"}
         "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "A delivery that was still pending"
+          path-parameters: {endpoint_id: "01a2c148-9e77-79af-bef0-edbd330b7a13", delivery_id: "01a2c148-bfc6-75f6-83b5-c53f957cedc3"}
+          response: {body: *resendWebhookDelivery}
 webhooks:
   game.started:
     post:
@@ -1324,14 +1455,19 @@ webhooks:
           required: true
           description: |
             Space-separated signatures, each `v1,` and the base64 HMAC-SHA256 of
-            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. In the 24 hours
-            after a rotation it holds one for each secret; accept the request when any one matches.
+            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. After a
+            rotation it holds two, for the newest secret and the original one, until the original stops signing 24 hours after
+            the first rotation. Accept the request when any one matches.
           schema: {type: string}
       requestBody:
         required: true
         content:
           application/json:
             schema: {$ref: "#/components/schemas/WebhookEvent"}
+            examples:
+              gameStarted:
+                summary: "The start of Buffalo at Minnesota"
+                value: {"created_at": "2026-11-10T01:17:02.886105Z", "data": {"game": {"id": "01a1c389-7817-74bc-b542-2957d29a76c8", "phase": "live", "title": null, "league": "nfl", "status": "inprogress", "started": true, "version": 2, "week_id": "00000000-0000-7000-8000-000000000002", "coverage": "full", "ended_at": null, "venue_id": "00000000-0000-7000-8000-000000000030", "game_type": "regular", "season_id": "01a1c389-7874-78dc-9a53-92bee16903b9", "attendance": null, "away_score": 0, "home_score": 0, "started_at": null, "updated_at": "2026-11-10T01:17:02.875807Z", "away_team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "home_team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "neutral_site": false, "scheduled_at": "2026-11-10T01:15:00Z", "away_team_name": "Bills", "home_team_name": "Vikings", "away_team_alias": "BUF", "home_team_alias": "MIN", "away_team_market": "Buffalo", "home_team_market": "Minnesota", "rescheduled_from_id": null, "weather": null}, "live_state": {"period": 1, "soccer": null, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "version": 1, "football": {"down": null, "yardline": null, "yards_to_go": null, "away_timeouts": 3, "home_timeouts": 3}, "away_score": 0, "basketball": null, "home_score": 0, "updated_at": "2026-11-10T01:17:02.875807Z", "period_half": null, "last_play_id": null, "clock_running": null, "clock_seconds": 900, "possession_team_id": null, "hockey": null, "baseball": null}, "play": null, "previous": {"away_score": null, "home_score": null, "period": null, "status": "scheduled"}}, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "id": "evt_4gwjingkkefndsl7grujtbmoly", "league": "nfl", "period": null, "seq": 3, "test": false, "type": "game.started"}
       responses:
         "200":
           description: Any 2xx within 10 seconds counts as delivered. Anything else, a redirect included, is retried.
@@ -1362,14 +1498,19 @@ webhooks:
           required: true
           description: |
             Space-separated signatures, each `v1,` and the base64 HMAC-SHA256 of
-            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. In the 24 hours
-            after a rotation it holds one for each secret; accept the request when any one matches.
+            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. After a
+            rotation it holds two, for the newest secret and the original one, until the original stops signing 24 hours after
+            the first rotation. Accept the request when any one matches.
           schema: {type: string}
       requestBody:
         required: true
         content:
           application/json:
             schema: {$ref: "#/components/schemas/WebhookEvent"}
+            examples:
+              scoreChanged:
+                summary: "A Buffalo touchdown at Minnesota, before the extra point"
+                value: {"created_at": "2026-11-10T04:04:39.908105Z", "data": {"game": {"id": "01a1c389-7817-74bc-b542-2957d29a76c8", "phase": "live", "title": null, "league": "nfl", "status": "inprogress", "started": true, "version": 2, "weather": null, "week_id": "00000000-0000-7000-8000-000000000002", "coverage": "full", "ended_at": null, "venue_id": "00000000-0000-7000-8000-000000000030", "game_type": "regular", "season_id": "01a1c389-7874-78dc-9a53-92bee16903b9", "attendance": null, "away_score": 19, "home_score": 6, "started_at": "2026-11-10T01:16:32Z", "updated_at": "2026-11-10T04:04:39.897115Z", "away_team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "home_team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "neutral_site": false, "scheduled_at": "2026-11-10T01:15:00Z", "period_scores": [{"period": 1, "points": 3, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 2, "points": 7, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 3, "points": 3, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 4, "points": 6, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 1, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 2, "points": 6, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 3, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 4, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}], "away_team_name": "Bills", "home_team_name": "Vikings", "away_team_alias": "BUF", "home_team_alias": "MIN", "away_team_market": "Buffalo", "home_team_market": "Minnesota", "rescheduled_from_id": null}, "live_state": {"hockey": null, "period": 4, "soccer": null, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "version": 13, "baseball": null, "football": {"down": null, "yardline": 100, "yards_to_go": null, "away_timeouts": 3, "home_timeouts": 2}, "away_score": 19, "basketball": null, "home_score": 6, "updated_at": "2026-11-10T04:04:39.897115Z", "period_half": null, "last_play_id": "00000000-0000-7000-8000-000000000044", "clock_running": null, "clock_seconds": 377, "possession_team_id": null}, "play": {"id": "00000000-0000-7000-8000-000000000044", "type": "rush", "hockey": null, "period": 4, "points": 6, "soccer": null, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "version": 1, "baseball": null, "football": {"down": 1, "air_yards": null, "play_type": "rush", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": 5, "end_yardline": 100, "is_touchdown": true, "yards_gained": 5, "is_first_down": false, "penalty_yards": null, "start_yardline": 95, "run_pass_option": null, "scoring_team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41"}, "group_id": "00000000-0000-7000-8000-000000000045", "sequence": 369800000, "away_score": 19, "basketball": null, "home_score": 6, "is_scoring": true, "updated_at": "2026-11-10T04:04:39.897115Z", "wall_clock": "2026-11-10T04:04:23Z", "description": "J.Cook up the middle for 5 yards, TOUCHDOWN.", "is_official": true, "period_half": null, "participants": [], "clock_seconds": 377}, "previous": {"away_score": 13, "home_score": 6, "period": 4, "status": "inprogress"}}, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "id": "evt_lukxz2nplsavqwskmexeojmbse", "league": "nfl", "period": null, "seq": 358, "test": false, "type": "score.changed"}
       responses:
         "200":
           description: Any 2xx within 10 seconds counts as delivered. Anything else, a redirect included, is retried.
@@ -1400,14 +1541,19 @@ webhooks:
           required: true
           description: |
             Space-separated signatures, each `v1,` and the base64 HMAC-SHA256 of
-            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. In the 24 hours
-            after a rotation it holds one for each secret; accept the request when any one matches.
+            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. After a
+            rotation it holds two, for the newest secret and the original one, until the original stops signing 24 hours after
+            the first rotation. Accept the request when any one matches.
           schema: {type: string}
       requestBody:
         required: true
         content:
           application/json:
             schema: {$ref: "#/components/schemas/WebhookEvent"}
+            examples:
+              periodStarted:
+                summary: "The start of the third quarter of a college bowl game"
+                value: {"created_at": "2026-12-23T20:52:57.324105Z", "data": {"game": {"id": "00000000-0000-7000-8000-000000000047", "phase": "live", "title": "AWM New Orleans Bowl", "league": "ncaaf", "status": "inprogress", "started": true, "version": 2, "weather": null, "week_id": "00000000-0000-7000-8000-000000000048", "coverage": "full", "ended_at": null, "venue_id": "00000000-0000-7000-8000-000000000049", "game_type": "playoff", "season_id": "00000000-0000-7000-8000-000000000050", "attendance": null, "away_score": 21, "home_score": 10, "started_at": "2026-12-23T20:28:30Z", "updated_at": "2026-12-23T20:52:57.313241Z", "away_team_id": "01a1cd8e-7814-7b1f-9397-b8a20827eef9", "home_team_id": "01a1cd8e-ac60-7008-bae4-4043683dd741", "neutral_site": true, "scheduled_at": "2026-12-23T19:00:00Z", "period_scores": [{"period": 1, "points": 7, "team_id": "01a1cd8e-7814-7b1f-9397-b8a20827eef9", "period_type": "regular"}, {"period": 2, "points": 14, "team_id": "01a1cd8e-7814-7b1f-9397-b8a20827eef9", "period_type": "regular"}, {"period": 3, "points": 0, "team_id": "01a1cd8e-7814-7b1f-9397-b8a20827eef9", "period_type": "regular"}, {"period": 1, "points": 3, "team_id": "01a1cd8e-ac60-7008-bae4-4043683dd741", "period_type": "regular"}, {"period": 2, "points": 7, "team_id": "01a1cd8e-ac60-7008-bae4-4043683dd741", "period_type": "regular"}, {"period": 3, "points": 0, "team_id": "01a1cd8e-ac60-7008-bae4-4043683dd741", "period_type": "regular"}], "away_team_name": "Ragin' Cajuns", "home_team_name": "Gamecocks", "away_team_alias": "UL", "home_team_alias": "JXST", "away_team_market": "Louisiana", "home_team_market": "Jacksonville State", "rescheduled_from_id": null}, "live_state": {"hockey": null, "period": 3, "soccer": null, "game_id": "00000000-0000-7000-8000-000000000047", "version": 2, "baseball": null, "football": {"down": 1, "yardline": 25, "yards_to_go": 10, "away_timeouts": 1, "home_timeouts": 2}, "away_score": 21, "basketball": null, "home_score": 10, "updated_at": "2026-12-23T20:52:57.313241Z", "period_half": null, "last_play_id": "00000000-0000-7000-8000-000000000051", "clock_running": null, "clock_seconds": 900, "possession_team_id": null}, "play": null, "previous": {"away_score": 21, "home_score": 10, "period": 2, "status": "halftime"}}, "game_id": "00000000-0000-7000-8000-000000000047", "id": "evt_g3qel57wyakdpgwbxvivfqlyqu", "league": "ncaaf", "period": 3, "seq": 20, "test": false, "type": "period.started"}
       responses:
         "200":
           description: Any 2xx within 10 seconds counts as delivered. Anything else, a redirect included, is retried.
@@ -1438,14 +1584,19 @@ webhooks:
           required: true
           description: |
             Space-separated signatures, each `v1,` and the base64 HMAC-SHA256 of
-            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. In the 24 hours
-            after a rotation it holds one for each secret; accept the request when any one matches.
+            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. After a
+            rotation it holds two, for the newest secret and the original one, until the original stops signing 24 hours after
+            the first rotation. Accept the request when any one matches.
           schema: {type: string}
       requestBody:
         required: true
         content:
           application/json:
             schema: {$ref: "#/components/schemas/WebhookEvent"}
+            examples:
+              periodEnded:
+                summary: "The end of the fourth quarter of Buffalo at Minnesota"
+                value: {"created_at": "2026-11-10T04:27:31.200105Z", "data": {"game": {"id": "01a1c389-7817-74bc-b542-2957d29a76c8", "phase": "final", "title": null, "league": "nfl", "status": "complete", "started": true, "version": 5, "weather": null, "week_id": "00000000-0000-7000-8000-000000000002", "coverage": "full", "ended_at": "2026-11-10T04:27:11Z", "venue_id": "00000000-0000-7000-8000-000000000030", "game_type": "regular", "season_id": "01a1c389-7874-78dc-9a53-92bee16903b9", "attendance": null, "away_score": 23, "home_score": 6, "started_at": "2026-11-10T01:16:32Z", "updated_at": "2026-11-10T04:27:31.189728Z", "away_team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "home_team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "neutral_site": false, "scheduled_at": "2026-11-10T01:15:00Z", "period_scores": [{"period": 1, "points": 3, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 2, "points": 7, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 3, "points": 3, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 4, "points": 10, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 1, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 2, "points": 6, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 3, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 4, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}], "away_team_name": "Bills", "home_team_name": "Vikings", "away_team_alias": "BUF", "home_team_alias": "MIN", "away_team_market": "Buffalo", "home_team_market": "Minnesota", "rescheduled_from_id": null}, "live_state": {"hockey": null, "period": 4, "soccer": null, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "version": 49, "baseball": null, "football": {"down": 4, "yardline": 11, "yards_to_go": 12, "away_timeouts": null, "home_timeouts": null}, "away_score": 23, "basketball": null, "home_score": 6, "updated_at": "2026-11-10T04:27:31.189728Z", "period_half": null, "last_play_id": "00000000-0000-7000-8000-000000000046", "clock_running": null, "clock_seconds": 0, "possession_team_id": null}, "play": null, "previous": {"away_score": 23, "home_score": 6, "period": 4, "status": "inprogress"}}, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "id": "evt_a3kqoffux2hggdurlkpu4rdcdy", "league": "nfl", "period": 4, "seq": 553, "test": false, "type": "period.ended"}
       responses:
         "200":
           description: Any 2xx within 10 seconds counts as delivered. Anything else, a redirect included, is retried.
@@ -1476,14 +1627,19 @@ webhooks:
           required: true
           description: |
             Space-separated signatures, each `v1,` and the base64 HMAC-SHA256 of
-            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. In the 24 hours
-            after a rotation it holds one for each secret; accept the request when any one matches.
+            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. After a
+            rotation it holds two, for the newest secret and the original one, until the original stops signing 24 hours after
+            the first rotation. Accept the request when any one matches.
           schema: {type: string}
       requestBody:
         required: true
         content:
           application/json:
             schema: {$ref: "#/components/schemas/WebhookEvent"}
+            examples:
+              gameFinal:
+                summary: "Buffalo 23, Minnesota 6"
+                value: {"created_at": "2026-11-10T04:27:31.200105Z", "data": {"game": {"id": "01a1c389-7817-74bc-b542-2957d29a76c8", "phase": "final", "title": null, "league": "nfl", "status": "complete", "started": true, "version": 5, "weather": null, "week_id": "00000000-0000-7000-8000-000000000002", "coverage": "full", "ended_at": "2026-11-10T04:27:11Z", "venue_id": "00000000-0000-7000-8000-000000000030", "game_type": "regular", "season_id": "01a1c389-7874-78dc-9a53-92bee16903b9", "attendance": null, "away_score": 23, "home_score": 6, "started_at": "2026-11-10T01:16:32Z", "updated_at": "2026-11-10T04:27:31.189728Z", "away_team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "home_team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "neutral_site": false, "scheduled_at": "2026-11-10T01:15:00Z", "period_scores": [{"period": 1, "points": 3, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 2, "points": 7, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 3, "points": 3, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 4, "points": 10, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 1, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 2, "points": 6, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 3, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 4, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}], "away_team_name": "Bills", "home_team_name": "Vikings", "away_team_alias": "BUF", "home_team_alias": "MIN", "away_team_market": "Buffalo", "home_team_market": "Minnesota", "rescheduled_from_id": null}, "live_state": {"hockey": null, "period": 4, "soccer": null, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "version": 49, "baseball": null, "football": {"down": 4, "yardline": 11, "yards_to_go": 12, "away_timeouts": null, "home_timeouts": null}, "away_score": 23, "basketball": null, "home_score": 6, "updated_at": "2026-11-10T04:27:31.189728Z", "period_half": null, "last_play_id": "00000000-0000-7000-8000-000000000046", "clock_running": null, "clock_seconds": 0, "possession_team_id": null}, "play": null, "previous": {"away_score": 23, "home_score": 6, "period": 4, "status": "inprogress"}}, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "id": "evt_cv6vhvwv6wsmnvcp7wytnmvctq", "league": "nfl", "period": null, "seq": 553, "test": false, "type": "game.final"}
       responses:
         "200":
           description: Any 2xx within 10 seconds counts as delivered. Anything else, a redirect included, is retried.
@@ -1514,14 +1670,19 @@ webhooks:
           required: true
           description: |
             Space-separated signatures, each `v1,` and the base64 HMAC-SHA256 of
-            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. In the 24 hours
-            after a rotation it holds one for each secret; accept the request when any one matches.
+            `<webhook-id>.<webhook-timestamp>.<body>` keyed with the secret's bytes. After a
+            rotation it holds two, for the newest secret and the original one, until the original stops signing 24 hours after
+            the first rotation. Accept the request when any one matches.
           schema: {type: string}
       requestBody:
         required: true
         content:
           application/json:
             schema: {$ref: "#/components/schemas/WebhookEvent"}
+            examples:
+              gameStatusChanged:
+                summary: "A college bowl game back under way after halftime"
+                value: {"created_at": "2026-12-23T20:52:57.324105Z", "data": {"game": {"id": "00000000-0000-7000-8000-000000000047", "phase": "live", "title": "AWM New Orleans Bowl", "league": "ncaaf", "status": "inprogress", "started": true, "version": 2, "weather": null, "week_id": "00000000-0000-7000-8000-000000000048", "coverage": "full", "ended_at": null, "venue_id": "00000000-0000-7000-8000-000000000049", "game_type": "playoff", "season_id": "00000000-0000-7000-8000-000000000050", "attendance": null, "away_score": 21, "home_score": 10, "started_at": "2026-12-23T20:28:30Z", "updated_at": "2026-12-23T20:52:57.313241Z", "away_team_id": "01a1cd8e-7814-7b1f-9397-b8a20827eef9", "home_team_id": "01a1cd8e-ac60-7008-bae4-4043683dd741", "neutral_site": true, "scheduled_at": "2026-12-23T19:00:00Z", "period_scores": [{"period": 1, "points": 7, "team_id": "01a1cd8e-7814-7b1f-9397-b8a20827eef9", "period_type": "regular"}, {"period": 2, "points": 14, "team_id": "01a1cd8e-7814-7b1f-9397-b8a20827eef9", "period_type": "regular"}, {"period": 3, "points": 0, "team_id": "01a1cd8e-7814-7b1f-9397-b8a20827eef9", "period_type": "regular"}, {"period": 1, "points": 3, "team_id": "01a1cd8e-ac60-7008-bae4-4043683dd741", "period_type": "regular"}, {"period": 2, "points": 7, "team_id": "01a1cd8e-ac60-7008-bae4-4043683dd741", "period_type": "regular"}, {"period": 3, "points": 0, "team_id": "01a1cd8e-ac60-7008-bae4-4043683dd741", "period_type": "regular"}], "away_team_name": "Ragin' Cajuns", "home_team_name": "Gamecocks", "away_team_alias": "UL", "home_team_alias": "JXST", "away_team_market": "Louisiana", "home_team_market": "Jacksonville State", "rescheduled_from_id": null}, "live_state": {"hockey": null, "period": 3, "soccer": null, "game_id": "00000000-0000-7000-8000-000000000047", "version": 2, "baseball": null, "football": {"down": 1, "yardline": 25, "yards_to_go": 10, "away_timeouts": 1, "home_timeouts": 2}, "away_score": 21, "basketball": null, "home_score": 10, "updated_at": "2026-12-23T20:52:57.313241Z", "period_half": null, "last_play_id": "00000000-0000-7000-8000-000000000051", "clock_running": null, "clock_seconds": 900, "possession_team_id": null}, "play": null, "previous": {"away_score": 21, "home_score": 10, "period": 2, "status": "halftime"}}, "game_id": "00000000-0000-7000-8000-000000000047", "id": "evt_w6tzqsvrsvj2ujpgyjrgpbrsk4", "league": "ncaaf", "period": null, "seq": 20, "test": false, "type": "game.status_changed"}
       responses:
         "200":
           description: Any 2xx within 10 seconds counts as delivered. Anything else, a redirect included, is retried.
@@ -2943,8 +3104,10 @@ components:
           type: [integer, "null"]
           format: int32
           description: |
-            Net yards penalties moved the ball, for (+) or against (-) the offense, so that
-            start_yardline + yards_gained + penalty_yards = end_yardline. Null without a penalty.
+            Net yards penalties moved the ball, for (+) or against (-) the offense. On a run, a pass or
+            another scrimmage play whose start, end and gain are all known, start_yardline + yards_gained +
+            penalty_yards = end_yardline. Otherwise, as on a kick or a turnover, it is the foul's stated
+            yardage, so the sum doesn't hold. Null without a penalty.
         scoring_team_id:
           type: [string, "null"]
           format: uuid
@@ -3132,15 +3295,15 @@ components:
     StatLine:
       type: object
       description: |
-        Stat values keyed by stat code (`yards`, `att`, `td`). Values are numbers, except stats
+        Stat values keyed by stat code, such as `yards`, `att` and `touchdowns`. Values are numbers, except stats
         whose definition says text.
       additionalProperties: {type: [number, string]}
       x-go-type: json.RawMessage
       examples:
-        - {att: 31, cmp: 22, yards: 248, td: 2, int: 0}
+        - {att: 26, completions: 16, yards: 242, touchdowns: 1, interceptions: 0}
     StatsByCategory:
       type: object
-      description: Stat lines keyed by category (`passing`, `rushing`, `defense`).
+      description: Stat lines keyed by category (`passing`, `rushing`, `defensive`).
       additionalProperties: {$ref: "#/components/schemas/StatLine"}
     PlayerGameStats:
       type: object
@@ -3199,6 +3362,9 @@ components:
         team_id: {type: string, format: uuid}
         status:
           type: string
+          description: |
+            `active`, `practice_squad` (football), `injured_reserve` (football and hockey), `injured_list`
+            (MLB) or `suspended`. Statpad doesn't set the other values today.
           enum: [active, injured_reserve, practice_squad, suspended, reserve, pup, nfi, injured_list, minors, restricted, redshirt]
         position: {type: [string, "null"]}
         jersey: {type: [string, "null"]}
@@ -3242,7 +3408,7 @@ components:
         player_id: {type: string, format: uuid}
     Injury:
       type: object
-      description: One injury episode with its latest report. Reports are kept as history; this is the current one.
+      description: One injury episode with its latest report.
       required: [id, league, player_id, team_id, body_part, detail, side, started_on, resolved_on, estimated_return, status, practice_status, reported_at, comment]
       properties:
         id: {type: string, format: uuid}
@@ -3466,7 +3632,7 @@ components:
             - {type: "null"}
           x-go-type: json.RawMessage
         previous:
-          description: What the game showed in the event before this one, or null on the first.
+          description: What the game showed just before the update this event came from, whichever events your endpoint received.
           oneOf:
             - {$ref: "#/components/schemas/WebhookPrevious"}
             - {type: "null"}
@@ -3482,7 +3648,7 @@ components:
       type: string
       description: |
         The body an endpoint is sent. `statpad` is the `WebhookEvent` JSON. `discord` and `slack` send
-        one line of text, such as `BUF 24, MIN 21, Q3 4:12`, in the body a Discord or Slack incoming
+        one line of text, such as `BUF 20, MIN 6, Q4 6:17`, in the body a Discord or Slack incoming
         webhook accepts. Every format is signed the same way.
       enum: [statpad, discord, slack]
     WebhookDisabledReason:
