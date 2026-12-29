@@ -105,9 +105,11 @@ paths:
       tags: [Leagues]
       summary: Get standings
       description: |
-        Get the latest regular-season standings. `year` is the year the season starts.
+        Get the latest regular-season standings. `year` in the response is the year the season starts.
+        Only the current season is available. A `year` or `season` query parameter is ignored.
 
-        - `nfl` and `nba` return `conferences` ordered by conference seed.
+        - `nfl` and `nba` return `conferences` ordered by conference seed. NFL seeds follow the playoff
+          picture, with the four division leaders first, so a team can be below one with a worse record.
         - `nhl` returns `hockey_conferences` ordered by conference rank and `conferences: []`.
           The `eastern` conference has `atlantic` and `metropolitan`. The `western` conference
           has `central` and `pacific`. Conference rank does not indicate wild-card position or
@@ -115,9 +117,12 @@ paths:
         - `ncaaf` and `ncaab` return `conference_tables`, one for each conference, with teams
           ordered by conference rank, and `conferences: []`. Overall records include conference
           championship and tournament games, but not bowls, the playoff or the NCAA tournament.
+          Rank follows conference win percentage, with no fixed tiebreak for teams level on it. It isn't
+          an official seed or tiebreak, so a conference's own site can order equal records differently.
         - `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `ucl` and `uel` return a league
-          `table` ordered by rank and `conferences: []`. Table points include any adjustments. Passing either
-          filter, including an empty value, returns 400.
+          `table` ordered by rank and `conferences: []`. Table points already include any deductions.
+          Clubs that `epl`, `bundesliga`, `ucl` or `uel` counts as level share a rank, and the next
+          rank is skipped. Passing either filter, including an empty value, returns 400.
 
         For NFL, NBA and NHL, `conference` and `division` limit the result without changing team
         ranks or records. You can pass both when the division belongs to the conference.
@@ -2291,7 +2296,7 @@ components:
         name: {type: string, description: The team's name as returned by the teams endpoint., examples: [Bills, Celtics]}
         division: {type: string, description: The team's division., examples: [AFC East]}
         division_key: {type: string, description: The slug to pass as the division filter., examples: [afc-east, atlantic]}
-        seed: {type: integer, minimum: 1, description: The team's conference rank; not a guarantee of playoff qualification.}
+        seed: {type: integer, minimum: 1, description: "The team's conference rank. In the NFL it's the playoff-picture order, with the division leaders first. Not a guarantee of playoff qualification."}
         wins: {type: integer, minimum: 0}
         losses: {type: integer, minimum: 0}
         ties: {type: integer, minimum: 0, description: Ties in the NFL; always zero in the NBA.}
@@ -2339,11 +2344,11 @@ components:
         games_played: {type: integer, minimum: 0}
         wins: {type: integer, minimum: 0}
         losses: {type: integer, minimum: 0}
-        points: {type: integer, description: "League table points, including any adjustments."}
+        points: {type: integer, description: "League table points. Any deductions are already included."}
         goals_for: {type: integer, minimum: 0}
         goals_against: {type: integer, minimum: 0}
         goal_difference: {type: integer}
-        rank: {type: integer, minimum: 1, description: Position in the league table.}
+        rank: {type: integer, minimum: 1, description: "Position in the league table. Clubs can share a rank in the Premier League, Bundesliga, Champions League and Europa League, and the next rank is then skipped."}
         draws: {type: integer, minimum: 0}
     ConferenceTable:
       type: object
@@ -2363,11 +2368,11 @@ components:
         team_id: {type: string, format: uuid, description: The team's Statpad ID.}
         alias: {type: string, description: The team's short alias., examples: [MICH]}
         name: {type: string, description: The team's name as returned by the teams endpoint., examples: [Wolverines]}
-        rank: {type: integer, minimum: 1, description: Position in the conference. Does not indicate postseason qualification.}
+        rank: {type: integer, minimum: 1, description: "Position in the conference, by conference win percentage. Not an official seed or tiebreak, and does not indicate postseason qualification."}
         wins: {type: integer, minimum: 0, description: "Wins against any opponent, including in a conference championship or tournament. Bowls, the playoff and the NCAA tournament don't count."}
         losses: {type: integer, minimum: 0, description: "Losses to any opponent, counted like `wins`."}
         win_percent: {type: number, format: double, minimum: 0, maximum: 1, description: Overall win percentage as a fraction from 0 to 1.}
-        conference_wins: {type: integer, minimum: 0, description: "Wins in regular conference games, so conference championship and tournament games don't count."}
+        conference_wins: {type: integer, minimum: 0, description: "Wins in regular conference games, so conference championship and tournament games don't count. Neither does a game that the conference counts as nonconference, such as Army-Navy."}
         conference_losses: {type: integer, minimum: 0, description: "Losses in regular conference games, counted like `conference_wins`."}
     SeasonWeek:
       type: object

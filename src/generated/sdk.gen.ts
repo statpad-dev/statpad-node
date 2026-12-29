@@ -295,9 +295,11 @@ export class Leagues extends HeyApiClient {
     /**
      * Get standings
      *
-     * Get the latest regular-season standings. `year` is the year the season starts.
+     * Get the latest regular-season standings. `year` in the response is the year the season starts.
+     * Only the current season is available. A `year` or `season` query parameter is ignored.
      *
-     * - `nfl` and `nba` return `conferences` ordered by conference seed.
+     * - `nfl` and `nba` return `conferences` ordered by conference seed. NFL seeds follow the playoff
+     * picture, with the four division leaders first, so a team can be below one with a worse record.
      * - `nhl` returns `hockey_conferences` ordered by conference rank and `conferences: []`.
      * The `eastern` conference has `atlantic` and `metropolitan`. The `western` conference
      * has `central` and `pacific`. Conference rank does not indicate wild-card position or
@@ -305,9 +307,12 @@ export class Leagues extends HeyApiClient {
      * - `ncaaf` and `ncaab` return `conference_tables`, one for each conference, with teams
      * ordered by conference rank, and `conferences: []`. Overall records include conference
      * championship and tournament games, but not bowls, the playoff or the NCAA tournament.
+     * Rank follows conference win percentage, with no fixed tiebreak for teams level on it. It isn't
+     * an official seed or tiebreak, so a conference's own site can order equal records differently.
      * - `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `ucl` and `uel` return a league
-     * `table` ordered by rank and `conferences: []`. Table points include any adjustments. Passing either
-     * filter, including an empty value, returns 400.
+     * `table` ordered by rank and `conferences: []`. Table points already include any deductions.
+     * Clubs that `epl`, `bundesliga`, `ucl` or `uel` counts as level share a rank, and the next
+     * rank is skipped. Passing either filter, including an empty value, returns 400.
      *
      * For NFL, NBA and NHL, `conference` and `division` limit the result without changing team
      * ranks or records. You can pass both when the division belongs to the conference.
