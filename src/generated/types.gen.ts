@@ -394,7 +394,7 @@ export type Standings = {
      */
     updated_at: string;
     /**
-     * NFL and NBA conference standings. An empty array for NHL and soccer.
+     * NFL and NBA conference standings. An empty array for every other league.
      */
     conferences: Array<StandingsConference>;
     /**
@@ -405,6 +405,10 @@ export type Standings = {
      * Soccer league table in rank order. Present only for soccer.
      */
     table?: Array<SoccerStanding>;
+    /**
+     * NCAAF and NCAAB conference tables, ordered by conference name. Not present for the NFL, NBA, NHL or soccer.
+     */
+    conference_tables?: Array<ConferenceTable>;
 };
 
 /**
@@ -557,6 +561,60 @@ export type SoccerStanding = {
     draws: number;
 };
 
+/**
+ * A conference's teams in rank order. College football's independents are listed as a conference.
+ */
+export type ConferenceTable = {
+    /**
+     * The slug to pass as the conference filter.
+     */
+    key: string;
+    name: string;
+    entries: Array<ConferenceTableEntry>;
+};
+
+/**
+ * A team's regular-season records and its position in its conference.
+ */
+export type ConferenceTableEntry = {
+    /**
+     * The team's Statpad ID.
+     */
+    team_id: string;
+    /**
+     * The team's short alias.
+     */
+    alias: string;
+    /**
+     * The team's name as returned by the teams endpoint.
+     */
+    name: string;
+    /**
+     * Position in the conference. Does not indicate postseason qualification.
+     */
+    rank: number;
+    /**
+     * Wins against any opponent, including in a conference championship or tournament. Bowls, the playoff and the NCAA tournament don't count.
+     */
+    wins: number;
+    /**
+     * Losses to any opponent, counted like `wins`.
+     */
+    losses: number;
+    /**
+     * Overall win percentage as a fraction from 0 to 1.
+     */
+    win_percent: number;
+    /**
+     * Wins in regular conference games, so conference championship and tournament games don't count.
+     */
+    conference_wins: number;
+    /**
+     * Losses in regular conference games, counted like `conference_wins`.
+     */
+    conference_losses: number;
+};
+
 export type SeasonWeek = {
     id: string;
     season_id: string;
@@ -687,7 +745,10 @@ export type Game = {
      */
     started: boolean;
     /**
-     * How much the feed covers. `full` has play-by-play; `score_only` has the score alone.
+     * How much of the game there is. `full` has play-by-play; `basic` has a roster or a box score
+     * but no play-by-play; `score_only` has the score alone. It is settled when the game is over,
+     * from what was collected, and is `full` until then.
+     *
      */
     coverage: 'full' | 'basic' | 'score_only';
     /**
@@ -1043,12 +1104,24 @@ export type PeriodScore = {
 };
 
 /**
- * A player dressed for one game, with the team, jersey and position for that game.
+ * A player on one game's roster, with the team, jersey and position for that game. The feed
+ * decides who is on it, and it can hold players who didn't play. The box score doesn't settle who
+ * did: a player can play without recording a stat, and in soccer an unused substitute has a line
+ * of zeros.
+ *
  */
 export type GameRosterEntry = {
     game_id: string;
     player_id: string;
     team_id: string;
+    /**
+     * `did_not_play` is a player who was listed but never came on. It is set in basketball and
+     * soccer once the game is final, since until then anyone on the bench may still play.
+     * `ejected` is a basketball player sent out of the game, even from the bench. Everyone else is `active`,
+     * including players on the bench of a game underway. In football, hockey and baseball
+     * everyone is `active`, which doesn't mean they played.
+     *
+     */
     status: 'active' | 'inactive' | 'did_not_play' | 'ejected';
     starter: boolean;
     position: string | null;
@@ -1152,13 +1225,16 @@ export type Play = {
     period: number;
     period_half: PeriodHalf | null;
     /**
-     * Seconds left in the period when the play happened. Null in soccer, whose events carry
-     * `soccer.minute` instead. Null in a hockey shootout and in baseball, which have no clock.
+     * Seconds left in the period when the play happened. On an NFL touchdown, usually when the play
+     * ended. Null in soccer, whose events carry `soccer.minute` instead. Null in a hockey shootout and
+     * in baseball, which have no clock.
      *
      */
     clock_seconds: number | null;
     /**
-     * When the play happened, by the feed's own clock.
+     * When the play happened, by the feed's own clock. In football it is about when the play started, not
+     * the exact time of the snap. Plays can share a time, so order them by `sequence`, then `id`.
+     *
      */
     wall_clock: string | null;
     /**
@@ -1172,7 +1248,8 @@ export type Play = {
      * A one-line summary of the play. Football, basketball, hockey and baseball plays carry the
      * provider's play text. Soccer descriptions are Statpad's own, written from the event's fields, such
      * as `Goal: Alysson (Aston Villa), left foot, assisted by John McGinn. Manchester United 0, Aston Villa 1.`
-     * Read the structured fields rather than parsing this text, whose wording can change.
+     * Use a structured field wherever there is one, because the wording can change. Some details, such as the
+     * direction of an NFL pass or run, are only in the text.
      *
      */
     description: string | null;
@@ -1275,9 +1352,11 @@ export type FootballPlay = {
      */
     run_pass_option: boolean | null;
     /**
-     * How far past the line of scrimmage the receiver caught the ball, negative behind it: the play's pass
-     * yards minus the yards after the catch. Null on incompletions, on every other play and in college
-     * football, whose feed has no yards after the catch.
+     * How far past the line of scrimmage the receiver caught the ball, negative behind it: the yards the
+     * catch gained, before any penalty, minus the yards after the catch. Null on incompletions, on every
+     * other play and in college football, whose feed has no yards after the catch. Also null on the few
+     * completions where it can't be worked out reliably, such as one with a lateral or one that penalties
+     * wiped out.
      *
      */
     air_yards: number | null;
@@ -1295,6 +1374,11 @@ export type FootballPlay = {
     scoring_team_id?: string | null;
 };
 
+/**
+ * The kind of play. `other` covers the end of a period and the two-minute warning, and also most safeties and
+ * many plays with a fumble.
+ *
+ */
 export type FootballPlayType = 'pass' | 'rush' | 'punt' | 'kickoff' | 'field_goal' | 'extra_point' | 'two_point' | 'penalty' | 'kneel' | 'spike' | 'timeout' | 'other';
 
 /**
@@ -1352,6 +1436,22 @@ export type BasketballPlay = {
     free_throws: number | null;
     court_x: number | null;
     court_y: number | null;
+    /**
+     * True for a missed end-of-period heave the NBA charges to the team. It counts in neither the shooter's
+     * field goal attempts nor the team's total, though the shooter is still in `participants`. False for every
+     * other field goal, made heaves included. Null on anything else, and on a miss in a period's last seconds
+     * until it's known. It can be null or change until the game is final, and in a later correction. On rare plays
+     * it stays null.
+     *
+     */
+    is_team_heave?: boolean | null;
+    /**
+     * Seconds left in the period to the tenth, such as 46.4 where the play's `clock_seconds` is 47. Set in the
+     * last minute of NBA and WNBA periods. Null where the feed gives whole seconds, and it can be null in games
+     * that ended before the field was added: use `clock_seconds` there.
+     *
+     */
+    clock_seconds_exact?: number | null;
 };
 
 export type BasketballPlayType = 'field_goal' | 'free_throw' | 'offensive_rebound' | 'defensive_rebound' | 'rebound' | 'turnover' | 'steal' | 'block' | 'foul' | 'technical_foul' | 'flagrant_foul' | 'violation' | 'timeout' | 'substitution' | 'jump_ball' | 'review' | 'ejection' | 'period_start' | 'period_end' | 'game_end' | 'other';
@@ -1652,7 +1752,7 @@ export type Change = {
 export type Seq = number;
 
 /**
- * `game:<game id>` carries one game: the game, its live state, game roster, play groups, plays
+ * `game:<game id>` carries one game, by its `id` from `GET /v1/{league}/games`: the game, its live state, game roster, play groups, plays
  * and stats. `league:<alias>` carries the league's shared data: teams, players, venues,
  * seasons and weeks, plus rosters, injuries, transactions and depth charts. Its snapshot never
  * lists transactions, and the stream only announces new ones: subscribe first, keep the
@@ -1918,17 +2018,29 @@ export type WebhookAttempt = {
  */
 export type League2 = LeagueAlias;
 
+/**
+ * The game's `id` from `GET /v1/{league}/games`. It works only in the game's own league.
+ */
 export type GameId = string;
 
+/**
+ * The team's `id` from `GET /v1/{league}/teams`. It works only in the team's own league.
+ */
 export type TeamId = string;
 
+/**
+ * The player's `id` from `GET /v1/{league}/players`.
+ */
 export type PlayerId = string;
 
 /**
- * The webhook endpoint's id.
+ * The webhook endpoint's `id` from `GET /v1/webhook-endpoints`.
  */
 export type EndpointId = string;
 
+/**
+ * The delivery's `id` from `GET /v1/webhook-endpoints/{endpoint_id}/deliveries`.
+ */
 export type DeliveryId = string;
 
 /**
@@ -2010,11 +2122,11 @@ export type GetStandingsData = {
     };
     query?: {
         /**
-         * An exact lowercase NFL, NBA or NHL conference key from the response, such as `afc` or `eastern`. Omit for soccer.
+         * An exact lowercase conference key from the response, such as `afc`, `eastern` or `big-ten`. Omit for soccer.
          */
         conference?: string;
         /**
-         * An exact lowercase NFL, NBA or NHL division key from the response, such as `afc-east` or `atlantic`. Omit for soccer.
+         * An exact lowercase NFL, NBA or NHL division key from the response, such as `afc-east` or `atlantic`. Omit for college leagues and soccer.
          */
         division?: string;
     };
@@ -2041,7 +2153,7 @@ export type GetStandingsErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -2160,7 +2272,7 @@ export type ListGamesErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -2240,7 +2352,7 @@ export type ListWeeksErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -2284,6 +2396,9 @@ export type GetGameData = {
          * The league's alias.
          */
         league: LeagueAlias;
+        /**
+         * The game's `id` from `GET /v1/{league}/games`. It works only in the game's own league.
+         */
         game_id: string;
     };
     query?: never;
@@ -2310,7 +2425,7 @@ export type GetGameErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -2354,6 +2469,9 @@ export type ListPlaysData = {
          * The league's alias.
          */
         league: LeagueAlias;
+        /**
+         * The game's `id` from `GET /v1/{league}/games`. It works only in the game's own league.
+         */
         game_id: string;
     };
     query?: {
@@ -2389,7 +2507,7 @@ export type ListPlaysErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -2433,6 +2551,9 @@ export type ListPlayGroupsData = {
          * The league's alias.
          */
         league: LeagueAlias;
+        /**
+         * The game's `id` from `GET /v1/{league}/games`. It works only in the game's own league.
+         */
         game_id: string;
     };
     query?: {
@@ -2468,7 +2589,7 @@ export type ListPlayGroupsErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -2512,6 +2633,9 @@ export type GetBoxScoreData = {
          * The league's alias.
          */
         league: LeagueAlias;
+        /**
+         * The game's `id` from `GET /v1/{league}/games`. It works only in the game's own league.
+         */
         game_id: string;
     };
     query?: never;
@@ -2538,7 +2662,7 @@ export type GetBoxScoreErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -2582,6 +2706,9 @@ export type ListGameRosterData = {
          * The league's alias.
          */
         league: LeagueAlias;
+        /**
+         * The game's `id` from `GET /v1/{league}/games`. It works only in the game's own league.
+         */
         game_id: string;
     };
     query?: {
@@ -2617,7 +2744,7 @@ export type ListGameRosterErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -2655,6 +2782,9 @@ export type ListGameChangesData = {
          * The league's alias.
          */
         league: LeagueAlias;
+        /**
+         * The game's `id` from `GET /v1/{league}/games`. It works only in the game's own league.
+         */
         game_id: string;
     };
     query: {
@@ -2690,7 +2820,7 @@ export type ListGameChangesErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -2774,7 +2904,7 @@ export type ListTeamsErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -2818,6 +2948,9 @@ export type GetTeamData = {
          * The league's alias.
          */
         league: LeagueAlias;
+        /**
+         * The team's `id` from `GET /v1/{league}/teams`. It works only in the team's own league.
+         */
         team_id: string;
     };
     query?: never;
@@ -2844,7 +2977,7 @@ export type GetTeamErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -2888,6 +3021,9 @@ export type GetTeamRosterData = {
          * The league's alias.
          */
         league: LeagueAlias;
+        /**
+         * The team's `id` from `GET /v1/{league}/teams`. It works only in the team's own league.
+         */
         team_id: string;
     };
     query?: {
@@ -2927,7 +3063,7 @@ export type GetTeamRosterErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -2971,6 +3107,9 @@ export type GetDepthChartData = {
          * The league's alias.
          */
         league: LeagueAlias;
+        /**
+         * The team's `id` from `GET /v1/{league}/teams`. It works only in the team's own league.
+         */
         team_id: string;
     };
     query?: never;
@@ -2997,7 +3136,7 @@ export type GetDepthChartErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -3096,7 +3235,7 @@ export type ListPlayersErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -3143,6 +3282,9 @@ export type GetPlayerData = {
          * The league's alias.
          */
         league: LeagueAlias;
+        /**
+         * The player's `id` from `GET /v1/{league}/players`.
+         */
         player_id: string;
     };
     query?: never;
@@ -3169,7 +3311,7 @@ export type GetPlayerErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -3207,6 +3349,9 @@ export type ListPlayerStatsData = {
          * The league's alias.
          */
         league: LeagueAlias;
+        /**
+         * The player's `id` from `GET /v1/{league}/players`.
+         */
         player_id: string;
     };
     query?: {
@@ -3250,7 +3395,7 @@ export type ListPlayerStatsErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -3332,7 +3477,7 @@ export type ListInjuriesErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -3408,7 +3553,7 @@ export type ListTransactionsErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -3511,7 +3656,7 @@ export type ListLeadersErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -3591,7 +3736,7 @@ export type ListChangedEntitiesErrors = {
     403: Problem;
     /**
      * No such game, team, player or season in this league, or the team has no depth chart
-     * (`not_found`).
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
      *
      */
     404: Problem;
@@ -3726,7 +3871,7 @@ export type DeleteWebhookEndpointData = {
     body?: never;
     path: {
         /**
-         * The webhook endpoint's id.
+         * The webhook endpoint's `id` from `GET /v1/webhook-endpoints`.
          */
         endpoint_id: string;
     };
@@ -3783,7 +3928,7 @@ export type GetWebhookEndpointData = {
     body?: never;
     path: {
         /**
-         * The webhook endpoint's id.
+         * The webhook endpoint's `id` from `GET /v1/webhook-endpoints`.
          */
         endpoint_id: string;
     };
@@ -3840,7 +3985,7 @@ export type UpdateWebhookEndpointData = {
     body: WebhookEndpointUpdate;
     path: {
         /**
-         * The webhook endpoint's id.
+         * The webhook endpoint's `id` from `GET /v1/webhook-endpoints`.
          */
         endpoint_id: string;
     };
@@ -3901,7 +4046,7 @@ export type RotateWebhookEndpointSecretData = {
     body?: never;
     path: {
         /**
-         * The webhook endpoint's id.
+         * The webhook endpoint's `id` from `GET /v1/webhook-endpoints`.
          */
         endpoint_id: string;
     };
@@ -3958,7 +4103,7 @@ export type SendWebhookTestEventData = {
     body: WebhookTestRequest;
     path: {
         /**
-         * The webhook endpoint's id.
+         * The webhook endpoint's `id` from `GET /v1/webhook-endpoints`.
          */
         endpoint_id: string;
     };
@@ -4019,7 +4164,7 @@ export type ListWebhookDeliveriesData = {
     body?: never;
     path: {
         /**
-         * The webhook endpoint's id.
+         * The webhook endpoint's `id` from `GET /v1/webhook-endpoints`.
          */
         endpoint_id: string;
     };
@@ -4089,9 +4234,12 @@ export type GetWebhookDeliveryData = {
     body?: never;
     path: {
         /**
-         * The webhook endpoint's id.
+         * The webhook endpoint's `id` from `GET /v1/webhook-endpoints`.
          */
         endpoint_id: string;
+        /**
+         * The delivery's `id` from `GET /v1/webhook-endpoints/{endpoint_id}/deliveries`.
+         */
         delivery_id: string;
     };
     query?: never;
@@ -4147,9 +4295,12 @@ export type ResendWebhookDeliveryData = {
     body?: never;
     path: {
         /**
-         * The webhook endpoint's id.
+         * The webhook endpoint's `id` from `GET /v1/webhook-endpoints`.
          */
         endpoint_id: string;
+        /**
+         * The delivery's `id` from `GET /v1/webhook-endpoints/{endpoint_id}/deliveries`.
+         */
         delivery_id: string;
     };
     query?: never;

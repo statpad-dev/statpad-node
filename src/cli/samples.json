@@ -378,12 +378,15 @@
      "data": [
       {
        "away_score": 0,
+       "baseball": null,
        "basketball": {
+        "clock_seconds_exact": null,
         "court_x": null,
         "court_y": null,
         "free_throw": null,
         "free_throws": null,
         "is_made": false,
+        "is_team_heave": null,
         "play_type": "jump_ball",
         "points_attempted": 0,
         "shot_type": null
