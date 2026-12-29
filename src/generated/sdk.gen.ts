@@ -302,14 +302,19 @@ export class Leagues extends HeyApiClient {
      * The `eastern` conference has `atlantic` and `metropolitan`. The `western` conference
      * has `central` and `pacific`. Conference rank does not indicate wild-card position or
      * playoff qualification.
-     * - `epl`, `laliga`, `bundesliga` and `seriea` return a league `table` ordered by
-     * rank and `conferences: []`. Table points include any adjustments. Passing either
+     * - `ncaaf` and `ncaab` return `conference_tables`, one for each conference, with teams
+     * ordered by conference rank, and `conferences: []`. Overall records include conference
+     * championship and tournament games, but not bowls, the playoff or the NCAA tournament.
+     * - `epl`, `laliga`, `bundesliga`, `seriea`, `ligue1`, `ucl` and `uel` return a league
+     * `table` ordered by rank and `conferences: []`. Table points include any adjustments. Passing either
      * filter, including an empty value, returns 400.
      *
      * For NFL, NBA and NHL, `conference` and `division` limit the result without changing team
      * ranks or records. You can pass both when the division belongs to the conference.
+     * NCAAF and NCAAB take `conference` only, and `division` returns 400.
      * An invalid key or mismatched pair returns 400. See [filter keys and examples](https://statpad.dev/docs/coverage#standings).
-     * An accessible league without standings returns 404. Send the response's `ETag` in
+     * An accessible league without standings returns 404. An invalid filter still returns 400
+     * there, except a college conference key, which can't be checked without standings. Send the response's `ETag` in
      * `If-None-Match` to get a 304 with no body when the view has not changed.
      *
      */
@@ -385,7 +390,7 @@ export class Games extends HeyApiClient {
     }
     
     /**
-     * List the players dressed for a game
+     * List the players on a game's roster
      */
     public listGameRoster<ThrowOnError extends boolean = true>(options: Options<ListGameRosterData, ThrowOnError>): RequestResult<ListGameRosterResponses, ListGameRosterErrors, ThrowOnError> {
         return (options.client ?? this.client).get<ListGameRosterResponses, ListGameRosterErrors, ThrowOnError>({
