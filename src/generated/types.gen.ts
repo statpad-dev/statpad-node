@@ -448,7 +448,7 @@ export type Standing = {
      */
     division_key: string;
     /**
-     * The team's conference rank; not a guarantee of playoff qualification.
+     * The team's conference rank. In the NFL it's the playoff-picture order, with the division leaders first. Not a guarantee of playoff qualification.
      */
     seed: number;
     wins: number;
@@ -548,14 +548,14 @@ export type SoccerStanding = {
     wins: number;
     losses: number;
     /**
-     * League table points, including any adjustments.
+     * League table points. Any deductions are already included.
      */
     points: number;
     goals_for: number;
     goals_against: number;
     goal_difference: number;
     /**
-     * Position in the league table.
+     * Position in the league table. Clubs can share a rank in the Premier League, Bundesliga, Champions League and Europa League, and the next rank is then skipped.
      */
     rank: number;
     draws: number;
@@ -590,7 +590,7 @@ export type ConferenceTableEntry = {
      */
     name: string;
     /**
-     * Position in the conference. Does not indicate postseason qualification.
+     * Position in the conference, by conference win percentage. Not an official seed or tiebreak, and does not indicate postseason qualification.
      */
     rank: number;
     /**
@@ -606,7 +606,7 @@ export type ConferenceTableEntry = {
      */
     win_percent: number;
     /**
-     * Wins in regular conference games, so conference championship and tournament games don't count.
+     * Wins in regular conference games, so conference championship and tournament games don't count. Neither does a game that the conference counts as nonconference, such as Army-Navy.
      */
     conference_wins: number;
     /**
