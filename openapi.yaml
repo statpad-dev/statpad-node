@@ -397,7 +397,7 @@ paths:
               examples:
                 listPlays:
                   summary: "The first plays of Jacksonville at Baltimore"
-                  value: &listPlays {"data": [{"away_score": 0, "baseball": null, "basketball": null, "clock_seconds": 900, "description": "J.Moody kicks 65 yards from BLT 35 to JAX 0. J.Cameron pushed ob at JAX 23 for 23 yards (J.Higgins).", "football": {"air_yards": null, "down": null, "end_yardline": 77, "is_first_down": false, "is_penalty": false, "is_touchdown": false, "is_turnover": false, "penalty_yards": null, "play_action": null, "play_type": "kickoff", "run_pass_option": null, "scoring_team_id": null, "screen_pass": null, "start_yardline": 35, "yards_gained": 23, "yards_to_go": null}, "game_id": "00000000-0000-7000-8000-000000000001", "group_id": "00000000-0000-7000-8000-000000000010", "hockey": null, "home_score": 0, "id": "00000000-0000-7000-8000-000000000009", "is_official": true, "is_scoring": false, "participants": [{"player_id": "00000000-0000-7000-8000-000000000011", "role": "kicker", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}, {"player_id": "00000000-0000-7000-8000-000000000012", "role": "returner", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000013", "role": "tackler", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}], "period": 1, "period_half": null, "points": 0, "sequence": 4100000, "soccer": null, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "type": "kickoff", "updated_at": "2026-11-06T04:05:31.428452Z", "version": 1, "wall_clock": "2026-11-06T01:16:48Z"}, {"away_score": 0, "baseball": null, "basketball": null, "clock_seconds": 894, "description": "(Shotgun) T.Lawrence pass short right to T.Koziol to JAX 27 for 4 yards (T.Simpson).", "football": {"air_yards": 4, "down": 1, "end_yardline": 27, "is_first_down": false, "is_penalty": false, "is_touchdown": false, "is_turnover": false, "penalty_yards": null, "play_action": null, "play_type": "pass", "run_pass_option": null, "scoring_team_id": null, "screen_pass": null, "start_yardline": 23, "yards_gained": 4, "yards_to_go": 10}, "game_id": "00000000-0000-7000-8000-000000000001", "group_id": "00000000-0000-7000-8000-000000000010", "hockey": null, "home_score": 0, "id": "00000000-0000-7000-8000-000000000014", "is_official": true, "is_scoring": false, "participants": [{"player_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "role": "passer", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000015", "role": "receiver", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000016", "role": "tackler", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}], "period": 1, "period_half": null, "points": 0, "sequence": 6900000, "soccer": null, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "type": "pass", "updated_at": "2026-11-06T04:05:31.428452Z", "version": 1, "wall_clock": "2026-11-06T01:17:29Z"}, {"away_score": 0, "baseball": null, "basketball": null, "clock_seconds": 857, "description": "T.Lawrence pass deep right to N.Boerkircher to BLT 21 for 52 yards (M.Humphrey).", "football": {"air_yards": 39, "down": 2, "end_yardline": 79, "is_first_down": true, "is_penalty": false, "is_touchdown": false, "is_turnover": false, "penalty_yards": null, "play_action": null, "play_type": "pass", "run_pass_option": null, "scoring_team_id": null, "screen_pass": null, "start_yardline": 27, "yards_gained": 52, "yards_to_go": 6}, "game_id": "00000000-0000-7000-8000-000000000001", "group_id": "00000000-0000-7000-8000-000000000010", "hockey": null, "home_score": 0, "id": "00000000-0000-7000-8000-000000000017", "is_official": true, "is_scoring": false, "participants": [{"player_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "role": "passer", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000018", "role": "receiver", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000019", "role": "tackler", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}], "period": 1, "period_half": null, "points": 0, "sequence": 9400000, "soccer": null, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "type": "pass", "updated_at": "2026-11-06T04:05:31.428452Z", "version": 1, "wall_clock": "2026-11-06T01:18:06Z"}], "next_cursor": "eyJrIjoicGxheXMiLCJmIjoiQkFLTkxsT2pMbVZCIiwidiI6eyJzIjo5NDAwMDAwLCJpIjoiMDAwMDAwMDAtMDAwMC03MDAwLTgwMDAtMDAwMDAwMDAwMDE3In19", "seq": 328}
+                  value: &listPlays {"data": [{"away_score": 0, "baseball": null, "basketball": null, "clock_seconds": 900, "description": "J.Moody kicks 65 yards from BLT 35 to JAX 0. J.Cameron pushed ob at JAX 23 for 23 yards (J.Higgins).", "football": {"air_yards": null, "down": null, "end_yardline": 77, "is_first_down": false, "is_penalty": false, "is_touchdown": false, "is_turnover": false, "penalty_yards": null, "play_action": null, "play_type": "kickoff", "run_pass_option": null, "scoring_team_id": null, "screen_pass": null, "start_yardline": 35, "yards_gained": 23, "yards_to_go": null, "pass_result": null, "pass_depth": null, "pass_direction": null, "rush_direction": null, "rush_gap": null, "snap_alignment": null}, "game_id": "00000000-0000-7000-8000-000000000001", "group_id": "00000000-0000-7000-8000-000000000010", "hockey": null, "home_score": 0, "id": "00000000-0000-7000-8000-000000000009", "is_official": true, "is_scoring": false, "participants": [{"player_id": "00000000-0000-7000-8000-000000000011", "role": "kicker", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}, {"player_id": "00000000-0000-7000-8000-000000000012", "role": "returner", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000013", "role": "tackler", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}], "period": 1, "period_half": null, "points": 0, "sequence": 4100000, "soccer": null, "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "type": "kickoff", "updated_at": "2026-11-06T04:05:31.428452Z", "version": 1, "wall_clock": "2026-11-06T01:16:48Z"}, {"away_score": 0, "baseball": null, "basketball": null, "clock_seconds": 894, "description": "(Shotgun) T.Lawrence pass short right to T.Koziol to JAX 27 for 4 yards (T.Simpson).", "football": {"air_yards": 4, "down": 1, "end_yardline": 27, "is_first_down": false, "is_penalty": false, "is_touchdown": false, "is_turnover": false, "penalty_yards": null, "play_action": null, "play_type": "pass", "run_pass_option": null, "scoring_team_id": null, "screen_pass": null, "start_yardline": 23, "yards_gained": 4, "yards_to_go": 10, "pass_result": "complete", "pass_depth": "short", "pass_direction": "right", "rush_direction": null, "rush_gap": null, "snap_alignment": "shotgun"}, "game_id": "00000000-0000-7000-8000-000000000001", "group_id": "00000000-0000-7000-8000-000000000010", "hockey": null, "home_score": 0, "id": "00000000-0000-7000-8000-000000000014", "is_official": true, "is_scoring": false, "participants": [{"player_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "role": "passer", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000015", "role": "receiver", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000016", "role": "tackler", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}], "period": 1, "period_half": null, "points": 0, "sequence": 6900000, "soccer": null, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "type": "pass", "updated_at": "2026-11-06T04:05:31.428452Z", "version": 1, "wall_clock": "2026-11-06T01:17:29Z"}, {"away_score": 0, "baseball": null, "basketball": null, "clock_seconds": 857, "description": "T.Lawrence pass deep right to N.Boerkircher to BLT 21 for 52 yards (M.Humphrey).", "football": {"air_yards": 39, "down": 2, "end_yardline": 79, "is_first_down": true, "is_penalty": false, "is_touchdown": false, "is_turnover": false, "penalty_yards": null, "play_action": null, "play_type": "pass", "run_pass_option": null, "scoring_team_id": null, "screen_pass": null, "start_yardline": 27, "yards_gained": 52, "yards_to_go": 6, "pass_result": "complete", "pass_depth": "deep", "pass_direction": "right", "rush_direction": null, "rush_gap": null, "snap_alignment": null}, "game_id": "00000000-0000-7000-8000-000000000001", "group_id": "00000000-0000-7000-8000-000000000010", "hockey": null, "home_score": 0, "id": "00000000-0000-7000-8000-000000000017", "is_official": true, "is_scoring": false, "participants": [{"player_id": "01a1e062-09db-7052-a900-0f43f671bf9a", "role": "passer", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000018", "role": "receiver", "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366"}, {"player_id": "00000000-0000-7000-8000-000000000019", "role": "tackler", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}], "period": 1, "period_half": null, "points": 0, "sequence": 9400000, "soccer": null, "team_id": "01a1cd8e-8e84-7299-a4a0-d429f6bad366", "type": "pass", "updated_at": "2026-11-06T04:05:31.428452Z", "version": 1, "wall_clock": "2026-11-06T01:18:06Z"}], "next_cursor": "eyJrIjoicGxheXMiLCJmIjoiQkFLTkxsT2pMbVZCIiwidiI6eyJzIjo5NDAwMDAwLCJpIjoiMDAwMDAwMDAtMDAwMC03MDAwLTgwMDAtMDAwMDAwMDAwMDE3In19", "seq": 328}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -485,6 +485,67 @@ paths:
         - name: "Jacksonville 33, Baltimore 10, with two of the players"
           path-parameters: {league: nfl, game_id: "00000000-0000-7000-8000-000000000001"}
           response: {body: *getBoxScore}
+  /v1/{league}/games/{game_id}/boxscore/periods:
+    get:
+      operationId: getPlayerPeriodStats
+      tags: [Statistics]
+      summary: Get a game's player stats by period
+      description: |
+        Each player's stats in each period of a game, added up from its plays, for the NFL, NCAAB, the NHL
+        and every soccer league. Other leagues answer `404`. In every league but NCAAB the stats come once the game
+        is over: `live` in `offered` says which stats are given during it.
+
+        A stat Statpad can't give is left out and never sent as zero: `offered` lists what the league
+        has, `participation` says who played, and `withheld` says what is left out for a player who
+        did and why. A player whose box score line has no place for a stat, such as saves for a
+        skater, is given neither. If a play gives him one anyway, such as a giveaway by a goalie, it is
+        withheld as `incomplete` once the game is over, because there is nothing to check it against.
+
+        A shootout isn't a period, and nothing in it counts in anyone's stats. A football sack two
+        players share is half of one for each. An own goal is in the period's score and in nobody's
+        goals.
+
+        During a game the box score can be ahead of the plays, so a player's periods can add up to less than
+        it has at the same `seq`. Any number can still change, those of a finished period and of a finished
+        game included. Read it again when the game's `seq` moves, and a finished game again later too:
+        some corrections don't move it.
+
+        In the days after a game, the NHL and college basketball sometimes correct a count, such as a shot, a
+        save or a rebound. Statpad doesn't pick up most of those yet, and nothing in the response marks a game
+        they may still change. These stats, like the box score they're checked against, can then differ
+        slightly from the league's own page.
+
+        A game that hasn't started, or was postponed before it did, is a 200 with no periods.
+      parameters:
+        - {$ref: "#/components/parameters/League"}
+        - {$ref: "#/components/parameters/GameID"}
+        - {$ref: "#/components/parameters/IfNoneMatch"}
+      responses:
+        "200":
+          description: The game's periods, and each player's stats in them.
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/GamePeriodStats"}
+              examples:
+                getPlayerPeriodStats:
+                  summary: "Two quarters of one quarterback's passing (excerpt)"
+                  value: &getPlayerPeriodStats {"game_id": "01a1cd8f-f585-74bf-a865-05cb54907744", "reconciled": true, "offered": [{"category": "passing", "stat": "att", "live": false}, {"category": "passing", "stat": "yards", "live": false}], "periods": [{"period": 1, "period_type": "regular", "state": "final", "score_check": "matches"}, {"period": 2, "period_type": "regular", "state": "final", "score_check": "matches"}], "players": [{"player_id": "01a1e009-dad4-7a60-b481-af4a5343d5b5", "team_id": "01a1cd8e-cbf5-704f-a331-be4906219c6c", "participation": "played", "periods": [{"period": 1, "stats": {"passing": {"att": 11, "yards": 86}}}, {"period": 2, "stats": {"passing": {"att": 6, "yards": 20}}}], "withheld": []}], "seq": 1517}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "Two quarters of one quarterback's passing"
+          path-parameters: {league: nfl, game_id: "01a1cd8f-f585-74bf-a865-05cb54907744"}
+          response: {body: *getPlayerPeriodStats}
   /v1/{league}/games/{game_id}/roster:
     get:
       operationId: listGameRoster
@@ -559,7 +620,7 @@ paths:
               examples:
                 listGameChanges:
                   summary: "The last plays and live state of Boise State at Colorado State"
-                  value: &listGameChanges {"data": [{"at": "2026-11-08T01:40:33.681Z", "entity_id": "00000000-0000-7000-8000-000000000021", "entity_type": "play", "op": "upsert", "payload": {"id": "00000000-0000-7000-8000-000000000021", "type": "rush", "hockey": null, "period": 4, "points": 0, "soccer": null, "game_id": "00000000-0000-7000-8000-000000000005", "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "version": 1, "baseball": null, "football": {"down": 2, "air_yards": null, "play_type": "rush", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": 1, "end_yardline": 99, "is_touchdown": false, "yards_gained": 0, "is_first_down": false, "penalty_yards": null, "start_yardline": 99, "run_pass_option": null, "scoring_team_id": null}, "group_id": "00000000-0000-7000-8000-000000000022", "sequence": 131000, "away_score": 43, "basketball": null, "home_score": 24, "is_scoring": false, "updated_at": "2026-11-08T01:40:33.583197Z", "wall_clock": "2026-11-08T01:39:39Z", "description": "(13:32) Shotgun #22 J.Goff rush middle for 0 yards to the CSU01 (#5 D.Hagans)", "is_official": true, "period_half": null, "participants": [{"role": "rusher", "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "player_id": "00000000-0000-7000-8000-000000000023"}, {"role": "tackler", "team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366", "player_id": "00000000-0000-7000-8000-000000000024"}], "clock_seconds": 808}, "payload_version": 1, "seq": 277, "version": 1}, {"at": "2026-11-08T01:40:33.681Z", "entity_id": "00000000-0000-7000-8000-000000000025", "entity_type": "play", "op": "upsert", "payload": {"id": "00000000-0000-7000-8000-000000000025", "type": "timeout", "hockey": null, "period": 4, "points": 0, "soccer": null, "game_id": "00000000-0000-7000-8000-000000000005", "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "version": 1, "baseball": null, "football": {"down": null, "air_yards": null, "play_type": "timeout", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": null, "end_yardline": 99, "is_touchdown": false, "yards_gained": 0, "is_first_down": false, "penalty_yards": null, "start_yardline": 99, "run_pass_option": null, "scoring_team_id": null}, "group_id": "00000000-0000-7000-8000-000000000022", "sequence": 131001, "away_score": 43, "basketball": null, "home_score": 24, "is_scoring": false, "updated_at": "2026-11-08T01:40:33.583197Z", "wall_clock": "2026-11-08T01:40:30Z", "description": "Timeout Boise State, clock 12:58", "is_official": true, "period_half": null, "participants": [], "clock_seconds": 778}, "payload_version": 1, "seq": 278, "version": 1}, {"at": "2026-11-08T01:40:33.681Z", "entity_id": "00000000-0000-7000-8000-000000000005", "entity_type": "live_state", "op": "upsert", "payload": {"hockey": null, "period": 4, "soccer": null, "game_id": "00000000-0000-7000-8000-000000000005", "version": 1, "baseball": null, "football": {"down": 3, "yardline": 99, "yards_to_go": 1, "away_timeouts": 0, "home_timeouts": 2}, "away_score": 43, "basketball": null, "home_score": 24, "updated_at": "2026-11-08T01:40:33.583197Z", "period_half": null, "last_play_id": "00000000-0000-7000-8000-000000000025", "clock_running": null, "clock_seconds": 778, "possession_team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe"}, "payload_version": 1, "seq": 279, "version": 1}], "head_seq": 279, "min_seq": 1, "stream": "game:00000000-0000-7000-8000-000000000005"}
+                  value: &listGameChanges {"data": [{"at": "2026-11-08T01:40:33.681Z", "entity_id": "00000000-0000-7000-8000-000000000021", "entity_type": "play", "op": "upsert", "payload": {"id": "00000000-0000-7000-8000-000000000021", "type": "rush", "hockey": null, "period": 4, "points": 0, "soccer": null, "game_id": "00000000-0000-7000-8000-000000000005", "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "version": 1, "baseball": null, "football": {"down": 2, "air_yards": null, "play_type": "rush", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": 1, "end_yardline": 99, "is_touchdown": false, "yards_gained": 0, "is_first_down": false, "penalty_yards": null, "start_yardline": 99, "run_pass_option": null, "scoring_team_id": null, "pass_result": null, "pass_depth": null, "pass_direction": null, "rush_direction": "middle", "rush_gap": null, "snap_alignment": "shotgun"}, "group_id": "00000000-0000-7000-8000-000000000022", "sequence": 131000, "away_score": 43, "basketball": null, "home_score": 24, "is_scoring": false, "updated_at": "2026-11-08T01:40:33.583197Z", "wall_clock": "2026-11-08T01:39:39Z", "description": "(13:32) Shotgun #22 J.Goff rush middle for 0 yards to the CSU01 (#5 D.Hagans)", "is_official": true, "period_half": null, "participants": [{"role": "rusher", "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "player_id": "00000000-0000-7000-8000-000000000023"}, {"role": "tackler", "team_id": "01a1cd8e-cbac-734e-879e-0d41824cb366", "player_id": "00000000-0000-7000-8000-000000000024"}], "clock_seconds": 808}, "payload_version": 1, "seq": 277, "version": 1}, {"at": "2026-11-08T01:40:33.681Z", "entity_id": "00000000-0000-7000-8000-000000000025", "entity_type": "play", "op": "upsert", "payload": {"id": "00000000-0000-7000-8000-000000000025", "type": "timeout", "hockey": null, "period": 4, "points": 0, "soccer": null, "game_id": "00000000-0000-7000-8000-000000000005", "team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe", "version": 1, "baseball": null, "football": {"down": null, "air_yards": null, "play_type": "timeout", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": null, "end_yardline": 99, "is_touchdown": false, "yards_gained": 0, "is_first_down": false, "penalty_yards": null, "start_yardline": 99, "run_pass_option": null, "scoring_team_id": null, "pass_result": null, "pass_depth": null, "pass_direction": null, "rush_direction": null, "rush_gap": null, "snap_alignment": null}, "group_id": "00000000-0000-7000-8000-000000000022", "sequence": 131001, "away_score": 43, "basketball": null, "home_score": 24, "is_scoring": false, "updated_at": "2026-11-08T01:40:33.583197Z", "wall_clock": "2026-11-08T01:40:30Z", "description": "Timeout Boise State, clock 12:58", "is_official": true, "period_half": null, "participants": [], "clock_seconds": 778}, "payload_version": 1, "seq": 278, "version": 1}, {"at": "2026-11-08T01:40:33.681Z", "entity_id": "00000000-0000-7000-8000-000000000005", "entity_type": "live_state", "op": "upsert", "payload": {"hockey": null, "period": 4, "soccer": null, "game_id": "00000000-0000-7000-8000-000000000005", "version": 1, "baseball": null, "football": {"down": 3, "yardline": 99, "yards_to_go": 1, "away_timeouts": 0, "home_timeouts": 2}, "away_score": 43, "basketball": null, "home_score": 24, "updated_at": "2026-11-08T01:40:33.583197Z", "period_half": null, "last_play_id": "00000000-0000-7000-8000-000000000025", "clock_running": null, "clock_seconds": 778, "possession_team_id": "01a1cd8e-b5aa-792c-bf30-8faec4a443fe"}, "payload_version": 1, "seq": 279, "version": 1}], "head_seq": 279, "min_seq": 1, "stream": "game:00000000-0000-7000-8000-000000000005"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
         "403": {$ref: "#/components/responses/Forbidden"}
@@ -727,8 +788,9 @@ paths:
       tags: [Players]
       summary: List players or search them by name
       description: |
-        Every player the league's game rosters, team rosters, depth charts, injury reports or season
-        stats hold, or with `search` only those whose name matches.
+        Every player the league's game rosters, team rosters, depth charts, injury reports, season
+        stats or transactions hold, or with `search` only those whose name matches. A player only a
+        transaction names has no team.
 
         Team rosters are kept all year, so MLB and the WNBA list the players on their clubs' rosters
         now, while their games and season stats start with their 2027 seasons. When a league's
@@ -872,14 +934,32 @@ paths:
     get:
       operationId: listInjuries
       tags: [League news]
-      summary: List current injuries
-      description: Open injuries, each with its latest report. The NFL, NHL, MLB, NBA, WNBA, MLS and NWSL have injury reports, and NCAAF and NCAAB list the players on teams' game availability reports. Other leagues return an empty list.
+      summary: List injuries
+      description: Open injuries, or with `state` those that have ended too, each with its latest report. The NFL, NHL, MLB, NBA, WNBA, MLS and NWSL have injury reports, and NCAAF and NCAAB list the players on teams' game availability reports. Other leagues return an empty list.
       parameters:
         - {$ref: "#/components/parameters/League"}
         - name: team_id
           in: query
           description: Only this team's injuries.
           schema: {type: string, format: uuid}
+        - name: state
+          in: query
+          description: |
+            `open` lists the current injuries, `resolved` those that have ended and `all` both.
+          schema: {type: string, enum: [open, resolved, all], default: open}
+        - name: player_id
+          in: query
+          description: Only this player's injuries.
+          schema: {type: string, format: uuid}
+        - name: since
+          in: query
+          description: |
+            Leave out injuries that ended before this time. A date alone, such as `2026-12-23`, is
+            midnight UTC at its start. Open injuries are never left out. An
+            injury with no `resolved_at` counts as ended at the end of `resolved_on`, US Eastern time.
+            To poll for injuries that ended, ask from a few minutes before your last request, since an
+            end can appear in the list a moment after its `resolved_at`.
+          schema: {type: string, format: date-time}
         - {$ref: "#/components/parameters/IfNoneMatch"}
         - {$ref: "#/components/parameters/Cursor"}
         - {$ref: "#/components/parameters/Limit"}
@@ -896,7 +976,7 @@ paths:
               examples:
                 listInjuries:
                   summary: "Baltimore's injury report"
-                  value: &listInjuries {"data": [{"id": "00000000-0000-7000-8000-000000000026", "league": "nfl", "player_id": "01a1d6e9-0860-7785-a68e-9e94c8077400", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "body_part": null, "detail": null, "side": null, "started_on": "2026-11-07", "resolved_on": null, "estimated_return": null, "status": "injured_reserve", "practice_status": null, "reported_at": "2026-11-07T17:29:00Z", "comment": null}, {"id": "00000000-0000-7000-8000-000000000027", "league": "nfl", "player_id": "01a1e718-906b-7b3d-8cbf-8ea54e3b34dd", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "body_part": "Ankle", "detail": "Sprain", "side": "right", "started_on": "2026-11-05", "resolved_on": null, "estimated_return": "2026-11-16", "status": "questionable", "practice_status": null, "reported_at": "2026-11-06T03:33:00Z", "comment": null}], "players": [{"id": "01a1d6e9-0860-7785-a68e-9e94c8077400", "first_name": "Lamar", "last_name": "Jackson", "full_name": "Lamar Jackson", "abbr_name": null, "birth_date": null, "birth_place": null, "height_in": null, "weight_lb": null, "bats": null, "throws": null, "primary_position": "QB", "college": null, "rookie_year": null, "draft": null, "version": 1, "updated_at": "2026-11-08T04:59:25.582844Z"}, {"id": "01a1e718-906b-7b3d-8cbf-8ea54e3b34dd", "first_name": "Kyle", "last_name": "Hamilton", "full_name": "Kyle Hamilton", "abbr_name": null, "birth_date": null, "birth_place": null, "height_in": null, "weight_lb": null, "bats": null, "throws": null, "primary_position": "S", "college": null, "rookie_year": null, "draft": null, "version": 1, "updated_at": "2026-11-08T04:59:25.582844Z"}], "next_cursor": null}
+                  value: &listInjuries {"data": [{"id": "00000000-0000-7000-8000-000000000026", "league": "nfl", "player_id": "01a1d6e9-0860-7785-a68e-9e94c8077400", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "body_part": null, "detail": null, "side": null, "started_on": "2026-11-07", "resolved_on": null, "estimated_return": null, "status": "injured_reserve", "practice_status": null, "reported_at": "2026-11-07T17:29:00Z", "comment": null, "game_id": null, "resolution": null, "resolved_at": null}, {"id": "00000000-0000-7000-8000-000000000027", "league": "nfl", "player_id": "01a1e718-906b-7b3d-8cbf-8ea54e3b34dd", "team_id": "01a1cd8e-98f6-7547-abd1-ea50904a9a3b", "body_part": "Ankle", "detail": "Sprain", "side": "right", "started_on": "2026-11-05", "resolved_on": null, "estimated_return": "2026-11-16", "status": "questionable", "practice_status": null, "reported_at": "2026-11-06T03:33:00Z", "comment": null, "game_id": null, "resolution": null, "resolved_at": null}], "players": [{"id": "01a1d6e9-0860-7785-a68e-9e94c8077400", "first_name": "Lamar", "last_name": "Jackson", "full_name": "Lamar Jackson", "abbr_name": null, "birth_date": null, "birth_place": null, "height_in": null, "weight_lb": null, "bats": null, "throws": null, "primary_position": "QB", "college": null, "rookie_year": null, "draft": null, "version": 1, "updated_at": "2026-11-08T04:59:25.582844Z"}, {"id": "01a1e718-906b-7b3d-8cbf-8ea54e3b34dd", "first_name": "Kyle", "last_name": "Hamilton", "full_name": "Kyle Hamilton", "abbr_name": null, "birth_date": null, "birth_place": null, "height_in": null, "weight_lb": null, "bats": null, "throws": null, "primary_position": "S", "college": null, "rookie_year": null, "draft": null, "version": 1, "updated_at": "2026-11-08T04:59:25.582844Z"}], "next_cursor": null}
         "304": {$ref: "#/components/responses/NotModified"}
         "400": {$ref: "#/components/responses/BadRequest"}
         "401": {$ref: "#/components/responses/Unauthorized"}
@@ -910,18 +990,283 @@ paths:
           path-parameters: {league: nfl}
           query-parameters: {team_id: "01a1cd8e-98f6-7547-abd1-ea50904a9a3b"}
           response: {body: *listInjuries}
+  /v1/{league}/injuries/{injury_id}/reports:
+    get:
+      operationId: listInjuryReports
+      tags: [League news]
+      summary: List an injury's reports
+      description: |
+        What an injury's reports said over time, oldest first. Reports that repeat the one before are
+        merged into one entry with the times of the first and the last.
+      parameters:
+        - {$ref: "#/components/parameters/League"}
+        - name: injury_id
+          in: path
+          required: true
+          schema: {type: string, format: uuid}
+        - {$ref: "#/components/parameters/IfNoneMatch"}
+      responses:
+        "200":
+          description: The injury's designations.
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/InjuryDesignationList"}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/{league}/games/{game_id}/lineups:
+    get:
+      operationId: getGameLineups
+      tags: [Games]
+      summary: Get a game's starting lineups
+      description: |
+        Each team's starting lineup for the game, the away team first. `state` says whether it is
+        confirmed or projected, or, without one, whether it can still come. Every game has both entries,
+        whatever the league. The NFL's lineups aren't available yet, so its games are always `unavailable`.
+      parameters:
+        - {$ref: "#/components/parameters/League"}
+        - {$ref: "#/components/parameters/GameID"}
+        - {$ref: "#/components/parameters/IfNoneMatch"}
+      responses:
+        "200":
+          description: Both teams' lineups, with their players.
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/TeamLineupList"}
+              examples:
+                getGameLineups:
+                  summary: "One starter a team before a Premier League match (excerpt)"
+                  value: &getGameLineups {"data": [{"as_of": "2026-12-30T18:33:30.774556Z", "game_id": "01a1cd8f-48be-7630-a3fa-d0aa6c3992ba", "projected_starters": [], "starters": [{"jersey": "1", "player_id": "01a209f5-67a9-7a97-b655-9b9d0c0ba919", "position": "G", "unit": null}], "state": "confirmed", "team_id": "01a1cd8e-bb4c-775f-af36-5e919454b734"}, {"as_of": "2026-12-30T18:33:30.774556Z", "game_id": "01a1cd8f-48be-7630-a3fa-d0aa6c3992ba", "projected_starters": [], "starters": [{"jersey": "19", "player_id": "01a1fe96-5671-77f3-aae8-a3dddc0ccead", "position": "G", "unit": null}], "state": "confirmed", "team_id": "01a1cd8e-af8a-7ac9-96b2-245087eea49a"}], "players": [{"abbr_name": null, "bats": null, "birth_date": null, "birth_place": null, "college": null, "draft": null, "first_name": "Carl", "full_name": "Carl Rushworth", "height_in": null, "id": "01a1fe96-5671-77f3-aae8-a3dddc0ccead", "last_name": "Rushworth", "primary_position": "G", "rookie_year": null, "throws": null, "updated_at": "2026-11-21T14:50:27.806853Z", "version": 1, "weight_lb": null}]}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - name: "One starter a team before a Premier League match (excerpt)"
+          path-parameters: {league: epl, game_id: "01a1cd8f-48be-7630-a3fa-d0aa6c3992ba"}
+          response: {body: *getGameLineups}
+  /v1/{league}/games/{game_id}/availability:
+    get:
+      operationId: getGameAvailability
+      tags: [Games]
+      summary: Get a game's availability reports
+      description: |
+        Each team's current availability report for the game, the away team first, with every player it
+        lists. `state` says why a team has none. Every game has both entries, whatever the league.
+      parameters:
+        - {$ref: "#/components/parameters/League"}
+        - {$ref: "#/components/parameters/GameID"}
+        - {$ref: "#/components/parameters/IfNoneMatch"}
+      responses:
+        "200":
+          description: Both teams' entries, with the listed players Statpad matched.
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/TeamAvailabilityList"}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/{league}/games/{game_id}/availability/reports:
+    get:
+      operationId: listGameAvailabilityReports
+      tags: [Games]
+      summary: List the versions of a game's availability reports
+      description: |
+        The versions Statpad holds of the teams' reports for the game, oldest first.
+      parameters:
+        - {$ref: "#/components/parameters/League"}
+        - {$ref: "#/components/parameters/GameID"}
+        - name: team_id
+          in: query
+          description: Only this team's reports. The list is empty for an id that isn't one of the teams.
+          schema: {type: string, format: uuid}
+        - {$ref: "#/components/parameters/IfNoneMatch"}
+      responses:
+        "200":
+          description: The versions, with the listed players Statpad matched.
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/AvailabilityReportList"}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/{league}/availability:
+    get:
+      operationId: listAvailability
+      tags: [League news]
+      summary: List availability reports by day
+      description: |
+        Each team's current availability report for the games in a day or a range, in order of start
+        time and with the away team first. Pass `date`, or both `from` and `to`.
+
+        `players` leaves out `no_designation`, `available` and `exempt` players here, and `counts`
+        includes them. Read a game's own reports for everyone. `limit` counts games, and each has two
+        entries, or one with `team_id`.
+      parameters:
+        - {$ref: "#/components/parameters/League"}
+        - name: date
+          in: query
+          description: A schedule day, in the time zone `tz`.
+          schema: {type: string, format: date}
+        - name: tz
+          in: query
+          description: IANA time zone that `date` is in. An unknown zone returns 400.
+          schema: {type: string, default: America/New_York}
+        - name: from
+          in: query
+          description: Earliest start time, inclusive. Send it with `to`, at most 31 days apart.
+          schema: {type: string, format: date-time}
+        - name: to
+          in: query
+          description: Latest start time, exclusive.
+          schema: {type: string, format: date-time}
+        - name: team_id
+          in: query
+          description: Only this team's entries. The list is empty for an id that isn't one of the teams.
+          schema: {type: string, format: uuid}
+        - {$ref: "#/components/parameters/Cursor"}
+        - name: limit
+          in: query
+          description: Page size, in games.
+          schema: {type: integer, minimum: 1, maximum: 100, default: 50}
+        - {$ref: "#/components/parameters/IfNoneMatch"}
+      responses:
+        "200":
+          description: A page of entries, with the listed players Statpad matched.
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/TeamAvailabilityPage"}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/{league}/availability/coverage:
+    get:
+      operationId: getAvailabilityCoverage
+      tags: [League news]
+      summary: Get which availability reports a league has
+      description: |
+        Whether Statpad reads game availability reports in the league, and from which conferences. Other
+        conferences may publish reports that Statpad doesn't read.
+      parameters:
+        - {$ref: "#/components/parameters/League"}
+        - {$ref: "#/components/parameters/IfNoneMatch"}
+      responses:
+        "200":
+          description: The league's coverage this season.
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/AvailabilityCoverage"}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+  /v1/{league}/players/{player_id}/availability:
+    get:
+      operationId: listPlayerAvailability
+      tags: [League news]
+      summary: List a player's availability
+      description: |
+        What a player's teams reported about them, newest first. Reports for the same game that give the
+        same status are one entry. A report that leaves the player off adds none.
+      parameters:
+        - {$ref: "#/components/parameters/League"}
+        - {$ref: "#/components/parameters/PlayerID"}
+        - {$ref: "#/components/parameters/Cursor"}
+        - {$ref: "#/components/parameters/Limit"}
+        - {$ref: "#/components/parameters/IfNoneMatch"}
+      responses:
+        "200":
+          description: A page of the player's statuses.
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/PlayerAvailabilityList"}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
   /v1/{league}/transactions:
     get:
       operationId: listTransactions
       tags: [League news]
       summary: List transactions
-      description: Transactions announced at or after `since`, oldest first.
+      description: |
+        Transactions with an `announced_at` at or after `since`, oldest first.
+
+        In `ncaaf` these are reported transfer portal moves, with `type` `portal_entered`,
+        `portal_committed` or `portal_withdrawn`. It's a partial list, not a tracker of who is in the
+        portal now: it leaves out players Statpad can't match to one on their old school's roster, and
+        other moves are missing. A move can also disappear when Statpad finds that it was wrong or can't
+        be matched, so replace a saved list with a full read about once a day. Their `announced_at` is
+        when Statpad stored them, not when the player announced it. They are only on this endpoint: the
+        stream, the changes feeds and webhooks don't carry them.
       parameters:
         - {$ref: "#/components/parameters/League"}
         - name: since
           in: query
           required: true
-          description: Earliest announcement time, inclusive.
+          description: |
+            The earliest `announced_at` to return, inclusive. In `ncaaf` that is when Statpad stored the
+            move, so the list can include moves from before this time.
           schema: {type: string, format: date-time}
         - {$ref: "#/components/parameters/Cursor"}
         - {$ref: "#/components/parameters/Limit"}
@@ -1034,6 +1379,105 @@ paths:
           path-parameters: {league: nfl, year: 2026, season_type: REG}
           query-parameters: {category: passing, stat: yards, limit: 2}
           response: {body: *listLeaders}
+  /v1/{league}/seasons/{year}/{season_type}/player-stats:
+    get:
+      operationId: listSeasonStats
+      tags: [Statistics]
+      summary: List every player's season stats
+      description: |
+        Every player's totals in one season, a line for each category they have a stat in, as
+        `/players/{player_id}/stats` lists one player's. Lines are ordered by player id, then category,
+        so a player's are next to each other, though a page can end between them.
+
+        **What a line covers.** A line is the player's total for the whole season across every team
+        they had, so a traded player has one line a category, not one a team, and `team_id` is null
+        on every line. The player's `team_id` in `players` is the team they are on today: adding up
+        lines by it credits that team with what its players did elsewhere. `games` is usually every game
+        the player appeared in, not only those they had a stat of that category in: a punter who
+        threw one pass in 15 games has a `passing` line with 15 `games`. In baseball, `batting`,
+        `pitching` and `fielding` lines each count their own games. This list can lag
+        `/players/{player_id}/stats` for a while, so the two can differ after a player's totals
+        change.
+
+        **Who has a line.** Everyone with a stat in the category this season, however little they
+        played. In soccer that includes players who have only been on the bench, with 0 `games`, except
+        in the NWSL, where only players who appeared have a line. In men's college basketball it
+        includes players from outside Division I, whose lines may cover only their games against
+        Division I teams.
+
+        **How current a line is.** `updated_at` is when Statpad last recorded an update to the line; a
+        rare correction can leave it alone. If it is later than the `ended_at` of the player's latest
+        game, the line usually counts that game, but not always: when the source is behind, a line can
+        change after that game only to add the one before it, or to correct an earlier stat. When one
+        game matters, compare `games` with how many the player has played, that one included.
+
+        **404 or an empty list.** 404 means Statpad doesn't hold that season. An empty list means the
+        season exists but has no totals yet, or no player on that `team_id` has a line. With a
+        `category`, it can also mean that nobody has a line in it yet. A `category` the league doesn't
+        have returns 400, and `detail` names the ones it has. Categories are lowercase.
+
+        **Fetching only what changed.** Keep each page's body and its `ETag` under the exact URL you
+        asked for, and send the `ETag` back as `If-None-Match`. A 304 has no body and means your copy
+        of that page is still right. Each page has its own `ETag`. Compression can turn `"abc"` into
+        `W/"abc"`: send back whichever you got. Responses are `Cache-Control: private, no-store`, so
+        an HTTP cache won't keep them for you.
+
+        College football totals cover the whole season, bowls and playoff included, so ask for `REG`.
+        `PST` has no totals there.
+      parameters:
+        - {$ref: "#/components/parameters/League"}
+        - name: year
+          in: path
+          required: true
+          description: The year the season starts, so the 2026-27 NBA season is 2026.
+          schema: {type: integer, format: int32}
+          example: 2026
+        - name: season_type
+          in: path
+          required: true
+          schema: {$ref: "#/components/schemas/SeasonType"}
+        - name: category
+          in: query
+          description: |
+            Only lines of this category, such as `passing`. One the league doesn't have returns 400.
+            [Coverage by league](https://statpad.dev/docs/coverage#stat-keys) lists them.
+          schema: {type: string}
+          example: passing
+        - name: team_id
+          in: query
+          description: |
+            Only players on this team's roster today, with their totals for the whole season, for
+            earlier teams too.
+          schema: {type: string, format: uuid}
+        - {$ref: "#/components/parameters/IfNoneMatch"}
+        - {$ref: "#/components/parameters/Cursor"}
+        - {$ref: "#/components/parameters/Limit"}
+      responses:
+        "200":
+          description: A page of season stat lines with their players.
+          headers:
+            ETag: {$ref: "#/components/headers/ETag"}
+            RateLimit-Policy: {$ref: "#/components/headers/RateLimitPolicy"}
+            RateLimit: {$ref: "#/components/headers/RateLimit"}
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/SeasonStatsList"}
+              examples:
+                listSeasonStats:
+                  summary: "Josh Allen's passing line in the 2026 NFL regular season (excerpt)"
+                  value: &listSeasonStats {"data": [{"category": "passing", "games": 15, "player_id": "01a1c389-78ea-7b5e-82da-f419f9b32731", "season_id": "01a1c389-7874-78dc-9a53-92bee16903b9", "season_type": "REG", "season_year": 2026, "stats": {"att": 455, "completions": 293, "yards": 3668, "touchdowns": 27, "interceptions": 14, "rating": 96.296}, "team_id": null, "updated_at": "2026-12-26T10:53:08.992722Z"}], "players": [{"first_name": "Josh", "full_name": "Josh Allen", "id": "01a1c389-78ea-7b5e-82da-f419f9b32731", "last_name": "Allen", "match": null, "primary_position": "QB", "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41"}], "next_cursor": null}
+        "304": {$ref: "#/components/responses/NotModified"}
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "429": {$ref: "#/components/responses/TooManyRequests"}
+        "500": {$ref: "#/components/responses/InternalError"}
+        "503": {$ref: "#/components/responses/Unavailable"}
+      x-fern-examples:
+        - path-parameters: {league: nfl, year: 2026, season_type: REG}
+          query-parameters: {category: passing, limit: 500}
+          response: {body: *listSeasonStats}
   /v1/{league}/changes:
     get:
       operationId: listChangedEntities
@@ -1515,7 +1959,7 @@ webhooks:
             examples:
               scoreChanged:
                 summary: "A Buffalo touchdown at Minnesota, before the extra point"
-                value: {"created_at": "2026-11-10T04:04:39.908105Z", "data": {"game": {"id": "01a1c389-7817-74bc-b542-2957d29a76c8", "phase": "live", "title": null, "league": "nfl", "status": "inprogress", "started": true, "version": 2, "weather": null, "week_id": "00000000-0000-7000-8000-000000000002", "coverage": "full", "ended_at": null, "venue_id": "00000000-0000-7000-8000-000000000030", "game_type": "regular", "season_id": "01a1c389-7874-78dc-9a53-92bee16903b9", "attendance": null, "away_score": 19, "home_score": 6, "started_at": "2026-11-10T01:16:32Z", "updated_at": "2026-11-10T04:04:39.897115Z", "away_team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "home_team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "neutral_site": false, "scheduled_at": "2026-11-10T01:15:00Z", "period_scores": [{"period": 1, "points": 3, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 2, "points": 7, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 3, "points": 3, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 4, "points": 6, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 1, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 2, "points": 6, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 3, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 4, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}], "away_team_name": "Bills", "home_team_name": "Vikings", "away_team_alias": "BUF", "home_team_alias": "MIN", "away_team_market": "Buffalo", "home_team_market": "Minnesota", "rescheduled_from_id": null}, "live_state": {"hockey": null, "period": 4, "soccer": null, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "version": 13, "baseball": null, "football": {"down": null, "yardline": 100, "yards_to_go": null, "away_timeouts": 3, "home_timeouts": 2}, "away_score": 19, "basketball": null, "home_score": 6, "updated_at": "2026-11-10T04:04:39.897115Z", "period_half": null, "last_play_id": "00000000-0000-7000-8000-000000000044", "clock_running": null, "clock_seconds": 377, "possession_team_id": null}, "play": {"id": "00000000-0000-7000-8000-000000000044", "type": "rush", "hockey": null, "period": 4, "points": 6, "soccer": null, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "version": 1, "baseball": null, "football": {"down": 1, "air_yards": null, "play_type": "rush", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": 5, "end_yardline": 100, "is_touchdown": true, "yards_gained": 5, "is_first_down": false, "penalty_yards": null, "start_yardline": 95, "run_pass_option": null, "scoring_team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41"}, "group_id": "00000000-0000-7000-8000-000000000045", "sequence": 369800000, "away_score": 19, "basketball": null, "home_score": 6, "is_scoring": true, "updated_at": "2026-11-10T04:04:39.897115Z", "wall_clock": "2026-11-10T04:04:23Z", "description": "J.Cook up the middle for 5 yards, TOUCHDOWN.", "is_official": true, "period_half": null, "participants": [], "clock_seconds": 377}, "previous": {"away_score": 13, "home_score": 6, "period": 4, "status": "inprogress"}}, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "id": "evt_lukxz2nplsavqwskmexeojmbse", "league": "nfl", "period": null, "seq": 358, "test": false, "type": "score.changed"}
+                value: {"created_at": "2026-11-10T04:04:39.908105Z", "data": {"game": {"id": "01a1c389-7817-74bc-b542-2957d29a76c8", "phase": "live", "title": null, "league": "nfl", "status": "inprogress", "started": true, "version": 2, "weather": null, "week_id": "00000000-0000-7000-8000-000000000002", "coverage": "full", "ended_at": null, "venue_id": "00000000-0000-7000-8000-000000000030", "game_type": "regular", "season_id": "01a1c389-7874-78dc-9a53-92bee16903b9", "attendance": null, "away_score": 19, "home_score": 6, "started_at": "2026-11-10T01:16:32Z", "updated_at": "2026-11-10T04:04:39.897115Z", "away_team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "home_team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "neutral_site": false, "scheduled_at": "2026-11-10T01:15:00Z", "period_scores": [{"period": 1, "points": 3, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 2, "points": 7, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 3, "points": 3, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 4, "points": 6, "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "period_type": "regular"}, {"period": 1, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 2, "points": 6, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 3, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}, {"period": 4, "points": 0, "team_id": "01a1c389-7831-734a-9f01-fd66ecea314f", "period_type": "regular"}], "away_team_name": "Bills", "home_team_name": "Vikings", "away_team_alias": "BUF", "home_team_alias": "MIN", "away_team_market": "Buffalo", "home_team_market": "Minnesota", "rescheduled_from_id": null}, "live_state": {"hockey": null, "period": 4, "soccer": null, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "version": 13, "baseball": null, "football": {"down": null, "yardline": 100, "yards_to_go": null, "away_timeouts": 3, "home_timeouts": 2}, "away_score": 19, "basketball": null, "home_score": 6, "updated_at": "2026-11-10T04:04:39.897115Z", "period_half": null, "last_play_id": "00000000-0000-7000-8000-000000000044", "clock_running": null, "clock_seconds": 377, "possession_team_id": null}, "play": {"id": "00000000-0000-7000-8000-000000000044", "type": "rush", "hockey": null, "period": 4, "points": 6, "soccer": null, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "version": 1, "baseball": null, "football": {"down": 1, "air_yards": null, "play_type": "rush", "is_penalty": false, "is_turnover": false, "play_action": null, "screen_pass": null, "yards_to_go": 5, "end_yardline": 100, "is_touchdown": true, "yards_gained": 5, "is_first_down": false, "penalty_yards": null, "start_yardline": 95, "run_pass_option": null, "scoring_team_id": "01a1c389-7854-71fe-9294-c0fa25caeb41", "pass_result": null, "pass_depth": null, "pass_direction": null, "rush_direction": "middle", "rush_gap": null, "snap_alignment": null}, "group_id": "00000000-0000-7000-8000-000000000045", "sequence": 369800000, "away_score": 19, "basketball": null, "home_score": 6, "is_scoring": true, "updated_at": "2026-11-10T04:04:39.897115Z", "wall_clock": "2026-11-10T04:04:23Z", "description": "J.Cook up the middle for 5 yards, TOUCHDOWN.", "is_official": true, "period_half": null, "participants": [], "clock_seconds": 377}, "previous": {"away_score": 13, "home_score": 6, "period": 4, "status": "inprogress"}}, "game_id": "01a1c389-7817-74bc-b542-2957d29a76c8", "id": "evt_lukxz2nplsavqwskmexeojmbse", "league": "nfl", "period": null, "seq": 358, "test": false, "type": "score.changed"}
       responses:
         "200":
           description: Any 2xx within 10 seconds counts as delivered. Anything else, a redirect included, is retried.
@@ -2047,6 +2491,120 @@ components:
         seq:
           allOf: [{$ref: "#/components/schemas/Seq"}]
           description: The position in the game's stream this response reflects. Resume a subscription from it.
+    GamePeriodStats:
+      type: object
+      required: [game_id, reconciled, offered, periods, players, seq]
+      properties:
+        game_id: {type: string, format: uuid}
+        reconciled:
+          type: [boolean, "null"]
+          description: |
+            Whether every offered stat of every player who `played` adds up to the box score, and none of an
+            `unknown` player's there is missing from the plays. Null until the game is over. It says that two sets of numbers agree, not that either is
+            right, complete, official or won't change: a shot missing from both still adds up.
+        offered:
+          type: array
+          description: The stats this league has by period.
+          items: {$ref: "#/components/schemas/OfferedPeriodStat"}
+        periods:
+          type: array
+          description: |
+            The periods that have begun. Empty before the game starts, and for one postponed before it
+            did: the game's own `status`, which isn't in this response, says which.
+          items: {$ref: "#/components/schemas/StatsPeriod"}
+        players:
+          type: array
+          description: |
+            Everyone on the game's roster, in its box score or in one of its plays. That can leave out
+            someone who played, such as a lineman with no stats who isn't on the roster.
+          items: {$ref: "#/components/schemas/PlayerPeriodStats"}
+        seq:
+          allOf: [{$ref: "#/components/schemas/Seq"}]
+          description: The position in the game's stream this response reflects.
+    OfferedPeriodStat:
+      type: object
+      required: [category, stat, live]
+      properties:
+        category: {type: string, examples: [basketball]}
+        stat: {type: string, examples: [points]}
+        live:
+          type: boolean
+          description: Whether it is given during the game. One that isn't is given once the game is over and it adds up to the box score.
+    StatsPeriod:
+      type: object
+      required: [period, period_type, state, score_check]
+      properties:
+        period: {type: integer, format: int32}
+        period_type: {type: string, enum: [regular, overtime]}
+        state:
+          type: string
+          enum: [in_progress, ended, final]
+          description: |
+            `in_progress` until the period's end is in the plays, even with the clock at zero, `ended`
+            when it is over and the game isn't, and `final` when the game is over. None of them locks its
+            numbers.
+        score_check:
+          type: string
+          enum: [matches, behind, differs, not_available]
+          description: |
+            How the points, or goals, in the plays compare with the score: the period's own once it is over, and
+            the game's so far while it is in progress. `behind` is a period in progress whose plays
+            have fewer points than the score, or in basketball than the box score, usual for a moment after a
+            basket or goal. `differs` is plays with more points than the score, whatever
+            the box score has, or a period that is over and doesn't add up to its score. `not_available` means
+            there was no score to compare with. It checks the team's total only: `matches` doesn't say that
+            each player's number is right.
+    PlayerPeriodStats:
+      type: object
+      required: [player_id, team_id, participation, periods, withheld]
+      properties:
+        player_id: {type: string, format: uuid}
+        team_id: {type: string, format: uuid}
+        participation:
+          type: string
+          enum: [played, did_not_play, unknown]
+          description: |
+            Whether the player was in the game at all, not in each period. `unknown` when nothing says
+            either way, such as for a player who has yet to come off the bench, or a basketball player whom
+            no play, such as a substitution, shows on the court in a finished game, whatever his box score
+            line has, unless its plays name nobody. Only a player who `played` has periods.
+        periods:
+          type: array
+          items: {$ref: "#/components/schemas/PlayerPeriodLine"}
+        withheld:
+          type: array
+          description: The offered stats left out for this player.
+          items: {$ref: "#/components/schemas/WithheldPeriodStat"}
+    PlayerPeriodLine:
+      type: object
+      required: [period, stats]
+      properties:
+        period: {type: integer, format: int32}
+        stats:
+          type: object
+          description: The player's stats in the period, keyed by category and then stat, as in the box score.
+          additionalProperties:
+            type: object
+            additionalProperties: {type: number, format: double}
+    WithheldPeriodStat:
+      type: object
+      required: [category, stat, periods, reason]
+      properties:
+        category: {type: string}
+        stat: {type: string}
+        periods:
+          type: array
+          description: |
+            The periods it is left out of. During the game that can be only some of them, and the others have
+            the stat. Once the game is over it is all of them.
+          items: {type: integer, format: int32}
+        reason:
+          type: string
+          enum: [incomplete, mismatch]
+          description: |
+            `incomplete` when something it needs is missing: a player's name in the plays, some of the
+            team's points in a period or, once the game is over, the box score's value. `mismatch` when
+            the periods add up to a different number than the box score has, also once the game is over.
     GameRosterList:
       type: object
       required: [data, players, next_cursor, seq]
@@ -2094,6 +2652,17 @@ components:
       properties:
         data: {type: array, items: {$ref: "#/components/schemas/PlayerSeasonStats"}}
         next_cursor: {$ref: "#/components/schemas/NextCursor"}
+    SeasonStatsList:
+      type: object
+      required: [data, players, next_cursor]
+      properties:
+        data: {type: array, items: {$ref: "#/components/schemas/ListedSeasonStats"}}
+        players:
+          type: array
+          description: |
+            Each player with a line on the page, once. One added recently can be missing.
+          items: {$ref: "#/components/schemas/PlayerListing"}
+        next_cursor: {$ref: "#/components/schemas/NextCursor"}
     InjuryList:
       type: object
       required: [data, players, next_cursor]
@@ -2101,6 +2670,42 @@ components:
         data: {type: array, items: {$ref: "#/components/schemas/Injury"}}
         players: {type: array, items: {$ref: "#/components/schemas/Player"}}
         next_cursor: {$ref: "#/components/schemas/NextCursor"}
+    TeamLineupList:
+      type: object
+      required: [data, players]
+      properties:
+        data: {type: array, items: {$ref: "#/components/schemas/TeamLineup"}}
+        players: {type: array, items: {$ref: "#/components/schemas/Player"}}
+    TeamAvailabilityList:
+      type: object
+      required: [data, players]
+      properties:
+        data: {type: array, items: {$ref: "#/components/schemas/TeamAvailability"}}
+        players: {type: array, items: {$ref: "#/components/schemas/Player"}}
+    TeamAvailabilityPage:
+      type: object
+      required: [data, players, next_cursor]
+      properties:
+        data: {type: array, items: {$ref: "#/components/schemas/TeamAvailability"}}
+        players: {type: array, items: {$ref: "#/components/schemas/Player"}}
+        next_cursor: {$ref: "#/components/schemas/NextCursor"}
+    AvailabilityReportList:
+      type: object
+      required: [data, players]
+      properties:
+        data: {type: array, items: {$ref: "#/components/schemas/AvailabilityReport"}}
+        players: {type: array, items: {$ref: "#/components/schemas/Player"}}
+    PlayerAvailabilityList:
+      type: object
+      required: [data, next_cursor]
+      properties:
+        data: {type: array, items: {$ref: "#/components/schemas/PlayerAvailability"}}
+        next_cursor: {$ref: "#/components/schemas/NextCursor"}
+    InjuryDesignationList:
+      type: object
+      required: [data]
+      properties:
+        data: {type: array, items: {$ref: "#/components/schemas/InjuryDesignation"}}
     TransactionList:
       type: object
       required: [data, players, next_cursor]
@@ -2454,7 +3059,14 @@ components:
           oneOf:
             - {$ref: "#/components/schemas/Hand"}
             - {type: "null"}
-        primary_position: {type: [string, "null"], examples: [QB]}
+        primary_position:
+          type: [string, "null"]
+          description: |
+            The player's main position, or null when Statpad has none. In soccer it comes from their club's
+            roster: `G`, `D`, `M` or `F`. An older player whose club's roster has never given one can still
+            have a match code, such as `RB`. Where a player lined up in a match is the `position` on that
+            game's roster.
+          examples: [QB]
         college: {type: [string, "null"]}
         rookie_year: {type: [integer, "null"], format: int32}
         draft:
@@ -2481,8 +3093,10 @@ components:
       format: int32
       minimum: 1
       description: |
-        Bumps on every change to the entity, deletions included. A client holding a version can
-        ignore any state with a lower one.
+        Normally goes up when a value of the entity changes, deletions included. Adding a field to the
+        API doesn't raise it, and filling in a new field on past games usually doesn't either, so a
+        later read of the same version can have more in it. A client holding a version can ignore any
+        state with a lower one.
     # ---------------------------------------------------------------- games
     Game:
       type: object
@@ -3054,14 +3668,19 @@ components:
     FootballPlay:
       type: object
       description: |
-        A football play. `air_yards` is set on completed NFL passes only. `play_action`, `screen_pass` and
-        `run_pass_option` are always null. Participant roles are passer, rusher, receiver, tackler, assist_tackler
-        (each player sharing a tackle), sacker, pass_defender (who broke up a pass), kicker, punter, returner, holder,
-        snapper, scorer (who scored the play's points, such as a touchdown or field goal), pat_scorer (who scored the
-        try after a touchdown, such as the extra-point kicker, listed only when the try scored), pat_passer and
-        pat_rusher (who threw or ran a two-point try, made or not), fumbler, fumble_forcer, recoverer (who recovered a
-        fumble), penalized (the penalized player) and player for any other part in the play. A player can have several
-        roles on one play. A player missing from the game's box score is left out of `participants`.
+        A football play. `air_yards` is set on completed passes only. `pass_result`, `pass_depth`, `pass_direction`,
+        `rush_direction`, `rush_gap` and `snap_alignment` hold what the play text says, and all six are null on a play
+        that a penalty wiped out. During a game any of them can change or fill in on a later version of the play. A
+        version saved before December 31, 2026, or on that day, can leave the six out. `play_action`, `screen_pass` and
+        `run_pass_option` are always null.
+
+        Participant roles are passer, rusher, receiver, tackler, assist_tackler (each player sharing a tackle), sacker,
+        pass_defender (who broke up a pass or intercepted it), kicker, punter, returner, holder, snapper, scorer (who
+        scored the play's points, such as a touchdown or field goal), pat_scorer (who scored the try after a touchdown, such as the
+        extra-point kicker, listed only when the try scored), pat_passer and pat_rusher (who threw or ran a two-point
+        try, made or not), fumbler, fumble_forcer, recoverer (who recovered a fumble), penalized (the penalized player)
+        and player for any other part in the play. A player can have several roles on one play. A player missing from
+        the game's box score is left out of `participants`.
       required: [play_type, down, yards_to_go, start_yardline, end_yardline, yards_gained, is_first_down, is_touchdown, is_turnover, is_penalty, play_action, screen_pass, run_pass_option, air_yards, penalty_yards]
       properties:
         play_type: {$ref: "#/components/schemas/FootballPlayType"}
@@ -3101,10 +3720,10 @@ components:
           format: int32
           description: |
             How far past the line of scrimmage the receiver caught the ball, negative behind it: the yards the
-            catch gained, before any penalty, minus the yards after the catch. Null on incompletions, on every
-            other play and in college football, whose feed has no yards after the catch. Also null on the few
-            completions where it can't be worked out reliably, such as one with a lateral or one that penalties
-            wiped out.
+            catch gained, before any penalty, minus the yards after the catch. In college football it comes from the
+            spot where the text says the ball was caught. Null on incompletions and on every other play. Also null on
+            the few completions where it can't be worked out reliably, such as one with a lateral or one that
+            penalties wiped out.
         penalty_yards:
           type: [integer, "null"]
           format: int32
@@ -3120,6 +3739,52 @@ components:
             The team the play's points went to. On a pick-six, a fumble or kick return touchdown or a safety that's
             the team without the ball, unlike the play's `team_id`. Null on a play that scored nothing.
           x-omitempty: false
+        pass_result:
+          type: [string, "null"]
+          description: |
+            How a pass play ended: `complete`, `incomplete`, `intercepted` or `sacked`. A sack isn't a pass
+            attempt, so leave it out of completion rates. Intentional grounding is scored as `sacked` in college
+            football and `incomplete` in the NFL. Null when the play isn't a pass, when a penalty wiped it out,
+            when the text doesn't say, and on a spike, which box scores count as an incomplete attempt. Expect new
+            values.
+          examples: [complete]
+          x-omitempty: false
+        pass_depth:
+          type: [string, "null"]
+          description: |
+            How far the official scorer calls the throw to have gone, `short` or `deep`. It isn't a fixed
+            distance. Null when nothing was thrown or the text doesn't say, as on college interceptions.
+          examples: [deep]
+          x-omitempty: false
+        pass_direction:
+          type: [string, "null"]
+          description: |
+            Which side the throw went to, as the offense faces: `left`, `middle` or `right`. Null when nothing was
+            thrown or the text doesn't say, as on college interceptions.
+          examples: [left]
+          x-omitempty: false
+        rush_direction:
+          type: [string, "null"]
+          description: |
+            Which side a run went to, as the offense faces, quarterback scrambles included: `left`, `middle` or
+            `right`. Null when the play isn't a run or the text doesn't say.
+          examples: [right]
+          x-omitempty: false
+        rush_gap:
+          type: [string, "null"]
+          description: |
+            The lineman a run to the left or right went by: `end`, `tackle` or `guard`. Null on runs up the middle
+            and in college football, whose text doesn't say.
+          examples: [tackle]
+          x-omitempty: false
+        snap_alignment:
+          type: [string, "null"]
+          description: |
+            How the offense lined up for the snap, where the play text says: `shotgun`. The pistol counts as
+            `shotgun`, because the text calls both that. Null means the text doesn't say or a penalty wiped out
+            the play, never under center. Expect new values.
+          examples: [shotgun]
+          x-omitempty: false
     FootballPlayType:
       type: string
       description: |
@@ -3131,7 +3796,9 @@ components:
       description: |
         A soccer event. Positions run 0-100 from the acting team's view: x from its own goal line to the
         one it attacks, y across the pitch. A shoot-out kick has `is_shootout` set, is in period 5 and
-        never counts toward the score.
+        never counts toward the score. `review_result` and `review_decision` say what a video review decided. A
+        review can arrive before its decision, which a later version of the play may fill in. A version saved
+        before December 31, 2026, or on that day, can leave the two out.
       required: [play_type, minute, added_minute, is_shootout, body_part, field_x, field_y, end_x, end_y]
       properties:
         play_type: {$ref: "#/components/schemas/SoccerPlayType"}
@@ -3146,6 +3813,24 @@ components:
         field_y: {type: [number, "null"], format: float}
         end_x: {type: [number, "null"], format: float, description: Where a shot ended.}
         end_y: {type: [number, "null"], format: float}
+        review_result:
+          type: [string, "null"]
+          description: |
+            Whether the referee's decision stood after a video review: `upheld` or `overturned`. Set on
+            `var_decision` plays and null on any other, a `goal_disallowed` included: the review that took the
+            goal away is usually a play of its own, so count `var_decision` plays to count the reviews listed. Checks
+            that agreed with the referee are often not listed. Expect new values.
+          examples: [overturned]
+          x-omitempty: false
+        review_decision:
+          type: [string, "null"]
+          description: |
+            What stands after a video review, whether or not the review changed it: `goal`, `no_goal`,
+            `penalty`, `no_penalty`, `card_upgraded` (to a more serious card), `card_changed` (the play doesn't
+            say how) or `no_red_card`. Null on plays other than `var_decision`, when the play doesn't say, and
+            on reviews from before Statpad kept it. No value says that a penalty was retaken. Expect new values.
+          examples: [no_goal]
+          x-omitempty: false
     SoccerPlayType:
       type: string
       enum: [goal, own_goal, penalty_goal, penalty_missed, penalty_saved, shot_on_target, shot_off_target, shot_blocked, shot_woodwork, foul, handball, offside, corner, yellow_card, red_card, substitution, var_decision, goal_disallowed, delay_start, delay_end, period_start, period_end, other]
@@ -3157,7 +3842,9 @@ components:
       description: |
         A basketball event. A shot is worth `points_attempted` (1 for a free throw, 2 or 3 for a field goal, 0 for
         anything else) and `is_made` says whether it went in. Court positions are in feet: x across the court
-        from 0 to 50, y along it from the basket attacked, negative behind the basket.
+        from 0 to 50, y along it from the basket attacked, negative behind the basket. `foul_type`,
+        `turnover_type` and `review_result` hold what the play text says, and any of them can fill in or change on a
+        later version of the play. A version saved before December 31, 2026, or on that day, can leave the three out.
       required: [play_type, shot_type, points_attempted, is_made, free_throw, free_throws, court_x, court_y]
       properties:
         play_type: {$ref: "#/components/schemas/BasketballPlayType"}
@@ -3191,6 +3878,34 @@ components:
             that ended before the field was added: use `clock_seconds` there.
           examples: [46.4]
           x-omitempty: false
+        foul_type:
+          type: [string, "null"]
+          description: |
+            The kind of foul: `shooting`, `personal`, `loose_ball`, `offensive`, `charge`, `take`,
+            `transition_take`, `away_from_play`, `clear_path`, `double_personal`, `flagrant_1` or
+            `flagrant_2`. Null on other plays, when the play doesn't say, and always in college basketball.
+            Expect new values.
+          examples: [shooting]
+          x-omitempty: false
+        turnover_type:
+          type: [string, "null"]
+          description: |
+            How the ball was lost: `bad_pass`, `lost_ball`, `offensive_foul`, `traveling`, `shot_clock`,
+            `out_of_bounds` (a player stepping out), `backcourt`, `three_seconds`, `five_seconds`,
+            `eight_seconds`, `double_dribble`, `offensive_goaltending`, `lane_violation` or `other`. A pass or
+            ball lost out of bounds is `bad_pass` or `lost_ball`. College basketball doesn't tell those two apart
+            and has `bad_pass_or_lost_ball` for both. Null on other plays and when the play doesn't say. Expect
+            new values.
+          examples: [bad_pass]
+          x-omitempty: false
+        review_result:
+          type: [string, "null"]
+          description: |
+            Whether a reviewed call stood: `upheld` or `overturned`, on coach's challenges and the referees' own
+            reviews alike; no field says which it was. Null on other plays, and on a review that
+            gives no result, such as the notice of a challenge before the play with its result. Expect new values.
+          examples: [upheld]
+          x-omitempty: false
     BasketballPlayType:
       type: string
       enum: [field_goal, free_throw, offensive_rebound, defensive_rebound, rebound, turnover, steal, block, foul, technical_foul, flagrant_foul, violation, timeout, substitution, jump_ball, review, ejection, period_start, period_end, game_end, other]
@@ -3206,6 +3921,9 @@ components:
         the rink between the end boards, -100 to 100, and y across it, -43 to 43, as the provider reports them.
         Participant roles are scorer, assist, shooter, goalie (who faced a shot), blocker, faceoff_winner,
         faceoff_loser, hitter, hittee, giver, taker, fouler (the penalized player) and fouled (who drew it).
+        `penalty_infraction`, `stoppage_reason`, `miss_type` and `primary_assist_id` hold what the play text says.
+        During a game any of them can change or fill in on a later version of the play. A version saved before
+        December 31, 2026, or on that day, can leave the four out.
       required: [play_type, shot_type, strength, is_empty_net, is_shootout, penalty_minutes, penalty_severity, rink_x, rink_y]
       properties:
         play_type: {$ref: "#/components/schemas/HockeyPlayType"}
@@ -3226,6 +3944,40 @@ components:
             - {type: "null"}
         rink_x: {type: [integer, "null"], format: int32, minimum: -100, maximum: 100}
         rink_y: {type: [integer, "null"], format: int32, minimum: -43, maximum: 43}
+        penalty_infraction:
+          type: [string, "null"]
+          description: |
+            What the penalty was for, such as `tripping`, `roughing`, `hooking`, `interference`, `holding`,
+            `slashing`, `fighting`, `high_sticking`, `cross_checking`, `puck_over_glass` or `too_many_men`.
+            Null on other plays, and when the play gives only a severity, such as a misconduct, which
+            `penalty_severity` has. Expect new values.
+          examples: [hooking]
+          x-omitempty: false
+        stoppage_reason:
+          type: [string, "null"]
+          description: |
+            Why play stopped: `goalie_freeze`, `icing`, `offside`, `puck_out_of_play`, `puck_frozen`,
+            `hand_pass`, `high_stick`, `net_dislodged`, `tv_timeout`, `home_timeout`, `away_timeout`,
+            `video_review`, `challenge`, `injury`, `official` or `other`. `goalie_freeze` is the goalie
+            holding the puck and `puck_frozen` a skater. Null on other plays and when the play doesn't say.
+            Expect new values.
+          examples: [icing]
+          x-omitempty: false
+        miss_type:
+          type: [string, "null"]
+          description: |
+            Where a missed shot went: `wide_left`, `wide_right`, `high`, `high_wide_left`, `high_wide_right`,
+            `left_post`, `right_post`, `crossbar`, `short` or `failed_bank`. Null on other plays and when the
+            play doesn't say. Expect new values.
+          examples: [wide_left]
+          x-omitempty: false
+        primary_assist_id:
+          type: [string, "null"]
+          format: uuid
+          description: |
+            The player with the primary assist on a goal, one of the `assist` entries in `participants`, whose own
+            order says nothing. Null on a goal without an assist, on other plays, and when it isn't known.
+          x-omitempty: false
     HockeyPlayType:
       type: string
       enum: [goal, shot_on_goal, missed_shot, blocked_shot, faceoff, hit, giveaway, takeaway, penalty, stoppage, period_start, period_end, game_end, other]
@@ -3349,6 +4101,17 @@ components:
         category: {type: string, examples: [passing]}
         games: {type: integer, format: int32}
         stats: {$ref: "#/components/schemas/StatLine"}
+    ListedSeasonStats:
+      description: A player's season totals, as in PlayerSeasonStats, with when they were last updated.
+      allOf:
+        - {$ref: "#/components/schemas/PlayerSeasonStats"}
+        - type: object
+          required: [updated_at]
+          properties:
+            updated_at:
+              type: string
+              format: date-time
+              description: When Statpad last recorded an update to this line. Finding the totals unchanged doesn't move it.
     Leader:
       type: object
       required: [player_id, value]
@@ -3430,7 +4193,9 @@ components:
         resolved_on: {type: [string, "null"], format: date}
         estimated_return: {type: [string, "null"], format: date}
         status:
-          description: Game designation from the latest report.
+          description: |
+            The player's status in the latest report. In `ncaaf` and `ncaab` a report is about one
+            game. In every other league it isn't tied to a particular game.
           oneOf:
             - {$ref: "#/components/schemas/InjuryStatus"}
             - {type: "null"}
@@ -3440,6 +4205,278 @@ components:
             - {type: "null"}
         reported_at: {type: [string, "null"], format: date-time}
         comment: {type: [string, "null"]}
+        game_id:
+          type: [string, "null"]
+          format: uuid
+          description: |
+            The game the latest designation is for. Null when it isn't tied to one, which is every
+            injury outside `ncaaf` and `ncaab`. It doesn't mean Statpad holds the team's report for
+            that game: injuries go back further than reports do. The game's availability says
+            whether there is one. `injury` changes on the stream don't have it.
+        resolution:
+          description: |
+            Why the injury ended. Null while it is open, and on one that Statpad recorded as ended before
+            it began to keep reasons, in late December 2026. `injury` changes on the stream don't have it.
+          oneOf:
+            - {$ref: "#/components/schemas/InjuryResolution"}
+            - {type: "null"}
+        resolved_at:
+          type: [string, "null"]
+          format: date-time
+          description: |
+            When Statpad recorded that the injury ended. Null while it is open, and for one that ended
+            before Statpad kept the time, which has only `resolved_on`. `injury` changes on the stream don't have it.
+    InjuryResolution:
+      type: string
+      description: |
+        Why an injury ended. `cleared`: after the last designation, the player played in a game or was
+        listed as active, which only the `nfl` list says today. `unlisted`: the player left the injury
+        list, and Statpad hasn't confirmed that they are back. In `ncaaf` and
+        `ncaab`, a later report left them off or gave them no designation. It doesn't mean that they are still hurt, or that they are fit: a healthy player who
+        stays on the bench has it, and so can one who is out for the season. It can change to `cleared`
+        when the player plays, or is listed as active, up to 14 days after
+        `resolved_at`. `resolved_at` doesn't change when it does, so ask from
+        17 days back to see it. Whether a player played is read from the box scores of
+        finished games, which in football list only players who recorded a stat, so an injury can stay
+        `unlisted` after its player returns.
+        `replaced`: the player was reported with another injury, which is a separate entry.
+        `season_ended`: the season ended with the injury still listed. Only `mls` and `nwsl` use it, because their reports are about coming matches; other leagues keep listing
+        injuries after their seasons.
+      enum: [cleared, unlisted, replaced, season_ended]
+    InjuryDesignation:
+      type: object
+      description: |
+        What an injury's reports said for a while: an unbroken run of reports with the same status,
+        practice status and game, which many leagues' reports repeat under new times.
+      required: [status, practice_status, game_id, first_reported_at, last_reported_at]
+      properties:
+        status:
+          oneOf:
+            - {$ref: "#/components/schemas/InjuryStatus"}
+            - {type: "null"}
+        practice_status:
+          oneOf:
+            - {$ref: "#/components/schemas/PracticeStatus"}
+            - {type: "null"}
+        game_id: {type: [string, "null"], format: uuid, description: "The game the designation is for, or null when it isn't tied to one."}
+        first_reported_at: {type: string, format: date-time, description: The time of the run's first report.}
+        last_reported_at: {type: string, format: date-time, description: The time of the run's last report.}
+    AvailabilityStatus:
+      type: string
+      description: |
+        A player's standing in an availability report.
+
+        - `no_designation`: the report doesn't give the player a designation. Most of these players
+          can play, but it isn't a statement that this one can: a player who is out for the season can
+          have it, once their team stops listing them.
+        - `available`: the team said that the player can play. No report has this value today, because
+          the reports Statpad reads don't tell such a player from one the team didn't mention. Both
+          are `no_designation`.
+        - `probable`, `questionable`, `doubtful` and `out`: the team's designation.
+        - `game_time_decision`: settled only at the game.
+        - `out_first_half`: out for the first half only.
+        - `exempt`: the team doesn't have to report on the player, so it says nothing about them.
+        - `unknown`: a standing Statpad doesn't recognize. Treat a value you don't know as this.
+      enum: [no_designation, available, probable, questionable, doubtful, game_time_decision, out, out_first_half, exempt, unknown]
+    AvailabilityState:
+      type: string
+      description: |
+        What Statpad can say about a team's report for a game.
+
+        - `reported`: Statpad holds the team's report.
+        - `not_reported`: the team's conference reports on this game and Statpad reads its reports,
+          but the team's isn't there. It stays this way after the game if none ever came. A game
+          moved by more than 12 hours goes back to this until its teams report again, and the old
+          reports stay in its list of reports.
+        - `not_covered`: Statpad reads no reports for this team and game. There may be a public one that
+          Statpad doesn't read.
+        - `unknown`: there may be a report that Statpad couldn't read or match, Statpad doesn't know
+          yet that it can get the conference's reports this season, or the game is from before
+          Statpad kept them.
+      enum: [reported, not_reported, not_covered, unknown]
+    LineupState:
+      type: string
+      description: |
+        - `pending`: the team's lineup isn't known yet and can still come, so check again later.
+        - `unavailable`: there is no lineup to wait for: the game was called off, none came within 12
+          hours of the start, or the league's lineups aren't available yet. In a league whose lineups are
+          available, a postponed game's entries go back to `pending` once it has a new date.
+        - `projected`: the players expected to start, before the game. They can change until it starts.
+        - `confirmed`: the starters. Those announced before the game can still change until it starts,
+          such as when a player is hurt in the warm-up. The NHL's are known only once the game is under
+          way, and college football's only after it ends. In football they are the 11 players who started
+          on offense and the 11 on defense, and in hockey the goalie and the five skaters on the ice for
+          the opening faceoff.
+      enum: [pending, unavailable, projected, confirmed]
+    LineupUnit:
+      type: string
+      description: The side of the ball a football player starts on.
+      enum: [offense, defense]
+    LineupPlayer:
+      type: object
+      required: [player_id, unit, position, jersey]
+      properties:
+        player_id: {type: string, format: uuid}
+        unit:
+          oneOf: [{$ref: "#/components/schemas/LineupUnit"}, {type: "null"}]
+          description: |
+            In football, whether the player starts on offense or defense, 11 on each in a full lineup.
+            Null for a whole team when its players' positions don't settle it, and in other sports.
+        position:
+          type: [string, "null"]
+          description: As on the game roster. In baseball it is the player's usual position, which may not be where they start.
+        jersey: {type: [string, "null"]}
+    TeamLineup:
+      type: object
+      description: One team's starting lineup for one game. At most one of its two lists has players.
+      required: [game_id, team_id, state, as_of, projected_starters, starters]
+      properties:
+        game_id: {type: string, format: uuid}
+        team_id: {type: string, format: uuid}
+        state: {$ref: "#/components/schemas/LineupState"}
+        as_of:
+          type: [string, "null"]
+          format: date-time
+          description: |
+            Before the game starts, when Statpad last read the team's lineup. Null once it has started, and
+            when `state` is `pending` or `unavailable`.
+        projected_starters:
+          type: array
+          description: |
+            The players expected to start when `state` is `projected`, and empty otherwise. It can have
+            fewer players than a full lineup.
+          items: {$ref: "#/components/schemas/LineupPlayer"}
+        starters:
+          type: array
+          description: The starters when `state` is `confirmed`, and empty otherwise.
+          items: {$ref: "#/components/schemas/LineupPlayer"}
+    TeamAvailability:
+      type: object
+      description: One team's availability report for one game, or why there isn't one.
+      required: [game_id, team_id, league, state, report]
+      properties:
+        game_id: {type: string, format: uuid}
+        team_id: {type: string, format: uuid}
+        league: {$ref: "#/components/schemas/LeagueAlias"}
+        state: {$ref: "#/components/schemas/AvailabilityState"}
+        report:
+          description: The team's current report. Null unless `state` is `reported`.
+          oneOf:
+            - {$ref: "#/components/schemas/AvailabilityReport"}
+            - {type: "null"}
+    AvailabilityReport:
+      type: object
+      description: One version of a team's availability report for a game.
+      required: [id, game_id, team_id, revision, label, published_at, recorded_at, lists, counts, players, dropped]
+      properties:
+        id: {type: string, format: uuid}
+        game_id: {type: string, format: uuid}
+        team_id: {type: string, format: uuid}
+        revision:
+          type: integer
+          format: int32
+          minimum: 1
+          description: |
+            Counts the versions Statpad holds of this team's report for this game. The first one may
+            not be the first the team published.
+        label: {type: [string, "null"], description: "The report's own name, or null when it has none.", examples: [Initial, Update 1, Game Day]}
+        published_at: {type: [string, "null"], format: date-time, description: "The time printed on the report, or null when it has none."}
+        recorded_at: {type: string, format: date-time, description: When Statpad recorded this version.}
+        lists:
+          oneOf:
+            - {$ref: "#/components/schemas/AvailabilityLists"}
+            - {type: "null"}
+          description: |
+            `all_players` when `players` is a full list, with a row for every player on the team who has
+            played this season. It describes Statpad's list, not the public report: a row isn't proof that
+            the public report shows the player, or that the team gave them a status. Null when Statpad
+            doesn't know that the list is full, so it may have only the players who might miss the game.
+        counts:
+          type: object
+          description: The number of players listed with each status, leaving out statuses nobody has.
+          additionalProperties: {type: integer, format: int32}
+        players:
+          type: array
+          items: {$ref: "#/components/schemas/AvailabilityListing"}
+        dropped:
+          type: array
+          description: |
+            Players who had a designation in the team's previous report and have no matching row in this
+            one. A player who still has a matching row, now with `no_designation`, isn't here: compare their
+            `status` with `previous_status`. The report doesn't say why, so it may or may not mean they
+            can play.
+          items: {$ref: "#/components/schemas/AvailabilityDropped"}
+    AvailabilityLists:
+      type: string
+      enum: [all_players]
+    AvailabilityListing:
+      type: object
+      description: One player on an availability report.
+      required: [player_id, name, jersey, position, status, previous_status]
+      properties:
+        player_id: {type: [string, "null"], format: uuid, description: Null when Statpad couldn't match the name to a player.}
+        name: {type: string, description: The name as published.}
+        jersey: {type: [string, "null"]}
+        position: {type: [string, "null"]}
+        status: {$ref: "#/components/schemas/AvailabilityStatus"}
+        previous_status:
+          description: |
+            The player's status in the team's previous report, whichever game that was for. Null when
+            it didn't list them or Statpad holds no earlier report.
+          oneOf:
+            - {$ref: "#/components/schemas/AvailabilityStatus"}
+            - {type: "null"}
+    AvailabilityDropped:
+      type: object
+      required: [player_id, name, last_status]
+      properties:
+        player_id: {type: [string, "null"], format: uuid}
+        name: {type: string}
+        last_status: {$ref: "#/components/schemas/AvailabilityStatus"}
+    PlayerAvailability:
+      type: object
+      description: |
+        A player's status on their team's reports for a game, for as long as it stayed the same. The
+        times are null when the reports have none printed.
+      required: [game_id, team_id, status, first_published_at, last_published_at, recorded_at]
+      properties:
+        game_id: {type: string, format: uuid}
+        team_id: {type: string, format: uuid}
+        status: {$ref: "#/components/schemas/AvailabilityStatus"}
+        first_published_at: {type: [string, "null"], format: date-time, description: The time printed on the first report with this status.}
+        last_published_at: {type: [string, "null"], format: date-time, description: The time printed on the last report with this status.}
+        recorded_at: {type: string, format: date-time, description: When Statpad recorded the first of them.}
+    AvailabilityCoverage:
+      type: object
+      required: [league, level, conferences]
+      properties:
+        league: {$ref: "#/components/schemas/LeagueAlias"}
+        level:
+          type: string
+          enum: [game, injuries_only, none]
+          description: |
+            `game`: game reports, for some of the league's games. `injuries_only`: `GET /v1/{league}/injuries`,
+            and no game reports. `none`: neither.
+        conferences:
+          type: array
+          description: |
+            Who Statpad reads reports from this season. Empty unless `level` is `game`. A conference
+            that starts reporting partway through a season can be missing at first, while its teams'
+            entries are already `reported`.
+          items: {$ref: "#/components/schemas/AvailabilityConference"}
+    AvailabilityConference:
+      type: object
+      required: [name, games, since]
+      properties:
+        name: {type: string, examples: [Missouri Valley]}
+        games:
+          type: string
+          enum: [member_games, all_games]
+          description: |
+            `member_games`: games between two of its teams, conference tournament included.
+            `all_games`: every game its teams play, bowls included. The other team is covered only if
+            its own conference reports on the game.
+        since: {type: [string, "null"], format: date-time, description: "When Statpad began keeping its reports, or null if it hasn't yet. It isn't a cutoff by game date: a report still published then can be for an earlier game."}
     InjurySide:
       type: string
       enum: [left, right, both]
@@ -3455,13 +4492,43 @@ components:
       properties:
         id: {type: string, format: uuid}
         league: {$ref: "#/components/schemas/LeagueAlias"}
-        player_id: {type: [string, "null"], format: uuid}
-        from_team_id: {type: [string, "null"], format: uuid}
-        to_team_id: {type: [string, "null"], format: uuid}
-        type: {type: string, examples: [signed]}
+        player_id:
+          type: [string, "null"]
+          format: uuid
+          description: |
+            The player, or null when Statpad couldn't match the move to exactly one. It is always set on
+            a transfer portal move.
+        from_team_id:
+          type: [string, "null"]
+          format: uuid
+          description: |
+            The team that made the move, or the one a player left. In `ncaaf`, the school a player is
+            leaving, and null when he is staying or Statpad doesn't have the school as a team.
+        to_team_id:
+          type: [string, "null"]
+          format: uuid
+          description: |
+            The team that made the move, or the one a player joined. In `ncaaf`, the school he picked, or
+            the one he is staying at after `portal_withdrawn`. It is null for `portal_entered`, and when
+            Statpad doesn't have the school as a team.
+        type:
+          type: string
+          examples: [signed, portal_entered]
+          description: |
+            The kind of move. New values can appear, so treat one you don't know as `other`. In `ncaaf`:
+            `portal_entered` is a player in the transfer portal or who has said he will enter it,
+            `portal_committed` one who picked a new school, which doesn't mean he has signed or enrolled, and
+            `portal_withdrawn` one who took his name out and is staying.
         description: {type: string}
-        effective_on: {type: string, format: date}
-        announced_at: {type: string, format: date-time}
+        effective_on:
+          type: string
+          format: date
+          description: The day of the move. In `ncaaf`, the day it was listed, often later than the public news.
+        announced_at:
+          type: string
+          format: date-time
+          description: |
+            When the move was announced. In `ncaaf`, and when `derived` is `true`, when Statpad stored it.
         derived:
           type: boolean
           description: |
@@ -3469,7 +4536,7 @@ components:
             transactions are available for the league: in `epl`, `laliga`, `bundesliga`, `seriea`,
             `ligue1`, `ligamx`, `mls` and `nwsl`, with `type` `roster_joined`, `roster_left` or
             `roster_moved` and Statpad's own `description`. It says what the rosters show, not what a
-            club announced. `false` for an announced transaction. Changes journaled before
+            club announced. `false` for an announced transaction and a transfer portal move. Changes journaled before
             2026-12-19 leave it out; they are all announced transactions.
     # ---------------------------------------------------------------- change journal
     EntityType:
