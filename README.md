@@ -3,7 +3,7 @@
 [![CI](https://github.com/statpad-dev/statpad-node/actions/workflows/ci.yml/badge.svg)](https://github.com/statpad-dev/statpad-node/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-The TypeScript client for [Statpad](https://statpad.dev), a live sports data API. It covers schedules, live game state, play-by-play, box scores, rosters, injuries, transactions and season leaders.
+The TypeScript client for [Statpad](https://statpad.dev), a live sports data API. It covers schedules, live game state, play-by-play, box scores, starting lineups, rosters, injuries, college availability reports, transactions and season stats.
 
 ## Install
 
@@ -91,12 +91,12 @@ Each method returns `{ data, request, response }`, where `data` is the parsed bo
 | Property | Methods |
 | --- | --- |
 | `leagues` | `listLeagues`, `getStandings` |
-| `games` | `listGames`, `getGame`, `listGameRoster`, `listWeeks` |
+| `games` | `listGames`, `getGame`, `listGameRoster`, `getGameLineups`, `getGameAvailability`, `listGameAvailabilityReports`, `listWeeks` |
 | `playByPlay` | `listPlays`, `listPlayGroups` |
-| `statistics` | `getBoxScore`, `listPlayerStats`, `listLeaders` |
+| `statistics` | `getBoxScore`, `getPlayerPeriodStats`, `listPlayerStats`, `listSeasonStats`, `listLeaders` |
 | `teams` | `listTeams`, `getTeam`, `getTeamRoster`, `getDepthChart` |
 | `players` | `listPlayers`, `getPlayer`, `listPlayerStats` |
-| `leagueNews` | `listInjuries`, `listTransactions` |
+| `leagueNews` | `listInjuries`, `listInjuryReports`, `listAvailability`, `getAvailabilityCoverage`, `listPlayerAvailability`, `listTransactions` |
 | `changes` | `listGameChanges`, `listChangedEntities` |
 
 The package exports a TypeScript type for every schema in the API, such as `Game`, `Team`, `Player` and `ErrorCode`:
@@ -236,7 +236,7 @@ The TypeScript type of `data` doesn't include `undefined`, so the compiler won't
 
 ## Versioning
 
-The SDK follows [semantic versioning](https://semver.org). Until 1.0, a minor release can include breaking changes, so pin a minor version, such as `~0.4.0`.
+The SDK follows [semantic versioning](https://semver.org). Until 1.0, a minor release can include breaking changes, so pin a minor version, such as `~0.5.0`.
 
 ## Support
 
