@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client/index.js';
-import type { CreateWebhookEndpointData, CreateWebhookEndpointErrors, CreateWebhookEndpointResponses, DeleteWebhookEndpointData, DeleteWebhookEndpointErrors, DeleteWebhookEndpointResponses, GetBoxScoreData, GetBoxScoreErrors, GetBoxScoreResponses, GetDepthChartData, GetDepthChartErrors, GetDepthChartResponses, GetGameData, GetGameErrors, GetGameResponses, GetPlayerData, GetPlayerErrors, GetPlayerResponses, GetStandingsData, GetStandingsErrors, GetStandingsResponses, GetTeamData, GetTeamErrors, GetTeamResponses, GetTeamRosterData, GetTeamRosterErrors, GetTeamRosterResponses, GetWebhookDeliveryData, GetWebhookDeliveryErrors, GetWebhookDeliveryResponses, GetWebhookEndpointData, GetWebhookEndpointErrors, GetWebhookEndpointResponses, ListChangedEntitiesData, ListChangedEntitiesErrors, ListChangedEntitiesResponses, ListGameChangesData, ListGameChangesErrors, ListGameChangesResponses, ListGameRosterData, ListGameRosterErrors, ListGameRosterResponses, ListGamesData, ListGamesErrors, ListGamesResponses, ListInjuriesData, ListInjuriesErrors, ListInjuriesResponses, ListLeadersData, ListLeadersErrors, ListLeadersResponses, ListLeaguesData, ListLeaguesErrors, ListLeaguesResponses, ListPlayersData, ListPlayersErrors, ListPlayersResponses, ListPlayerStatsData, ListPlayerStatsErrors, ListPlayerStatsResponses, ListPlayGroupsData, ListPlayGroupsErrors, ListPlayGroupsResponses, ListPlaysData, ListPlaysErrors, ListPlaysResponses, ListTeamsData, ListTeamsErrors, ListTeamsResponses, ListTransactionsData, ListTransactionsErrors, ListTransactionsResponses, ListWebhookDeliveriesData, ListWebhookDeliveriesErrors, ListWebhookDeliveriesResponses, ListWebhookEndpointsData, ListWebhookEndpointsErrors, ListWebhookEndpointsResponses, ListWeeksData, ListWeeksErrors, ListWeeksResponses, ResendWebhookDeliveryData, ResendWebhookDeliveryErrors, ResendWebhookDeliveryResponses, RotateWebhookEndpointSecretData, RotateWebhookEndpointSecretErrors, RotateWebhookEndpointSecretResponses, SendWebhookTestEventData, SendWebhookTestEventErrors, SendWebhookTestEventResponses, UpdateWebhookEndpointData, UpdateWebhookEndpointErrors, UpdateWebhookEndpointResponses } from './types.gen.js';
+import type { CreateWebhookEndpointData, CreateWebhookEndpointErrors, CreateWebhookEndpointResponses, DeleteWebhookEndpointData, DeleteWebhookEndpointErrors, DeleteWebhookEndpointResponses, GetAvailabilityCoverageData, GetAvailabilityCoverageErrors, GetAvailabilityCoverageResponses, GetBoxScoreData, GetBoxScoreErrors, GetBoxScoreResponses, GetDepthChartData, GetDepthChartErrors, GetDepthChartResponses, GetGameAvailabilityData, GetGameAvailabilityErrors, GetGameAvailabilityResponses, GetGameData, GetGameErrors, GetGameLineupsData, GetGameLineupsErrors, GetGameLineupsResponses, GetGameResponses, GetPlayerData, GetPlayerErrors, GetPlayerPeriodStatsData, GetPlayerPeriodStatsErrors, GetPlayerPeriodStatsResponses, GetPlayerResponses, GetStandingsData, GetStandingsErrors, GetStandingsResponses, GetTeamData, GetTeamErrors, GetTeamResponses, GetTeamRosterData, GetTeamRosterErrors, GetTeamRosterResponses, GetWebhookDeliveryData, GetWebhookDeliveryErrors, GetWebhookDeliveryResponses, GetWebhookEndpointData, GetWebhookEndpointErrors, GetWebhookEndpointResponses, ListAvailabilityData, ListAvailabilityErrors, ListAvailabilityResponses, ListChangedEntitiesData, ListChangedEntitiesErrors, ListChangedEntitiesResponses, ListGameAvailabilityReportsData, ListGameAvailabilityReportsErrors, ListGameAvailabilityReportsResponses, ListGameChangesData, ListGameChangesErrors, ListGameChangesResponses, ListGameRosterData, ListGameRosterErrors, ListGameRosterResponses, ListGamesData, ListGamesErrors, ListGamesResponses, ListInjuriesData, ListInjuriesErrors, ListInjuriesResponses, ListInjuryReportsData, ListInjuryReportsErrors, ListInjuryReportsResponses, ListLeadersData, ListLeadersErrors, ListLeadersResponses, ListLeaguesData, ListLeaguesErrors, ListLeaguesResponses, ListPlayerAvailabilityData, ListPlayerAvailabilityErrors, ListPlayerAvailabilityResponses, ListPlayersData, ListPlayersErrors, ListPlayersResponses, ListPlayerStatsData, ListPlayerStatsErrors, ListPlayerStatsResponses, ListPlayGroupsData, ListPlayGroupsErrors, ListPlayGroupsResponses, ListPlaysData, ListPlaysErrors, ListPlaysResponses, ListSeasonStatsData, ListSeasonStatsErrors, ListSeasonStatsResponses, ListTeamsData, ListTeamsErrors, ListTeamsResponses, ListTransactionsData, ListTransactionsErrors, ListTransactionsResponses, ListWebhookDeliveriesData, ListWebhookDeliveriesErrors, ListWebhookDeliveriesResponses, ListWebhookEndpointsData, ListWebhookEndpointsErrors, ListWebhookEndpointsResponses, ListWeeksData, ListWeeksErrors, ListWeeksResponses, ResendWebhookDeliveryData, ResendWebhookDeliveryErrors, ResendWebhookDeliveryResponses, RotateWebhookEndpointSecretData, RotateWebhookEndpointSecretErrors, RotateWebhookEndpointSecretResponses, SendWebhookTestEventData, SendWebhookTestEventErrors, SendWebhookTestEventResponses, UpdateWebhookEndpointData, UpdateWebhookEndpointErrors, UpdateWebhookEndpointResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -404,6 +404,51 @@ export class Games extends HeyApiClient {
             ...options
         });
     }
+    
+    /**
+     * Get a game's starting lineups
+     *
+     * Each team's starting lineup for the game, the away team first. `state` says whether it is
+     * confirmed or projected, or, without one, whether it can still come. Every game has both entries,
+     * whatever the league. The NFL's lineups aren't available yet, so its games are always `unavailable`.
+     *
+     */
+    public getGameLineups<ThrowOnError extends boolean = true>(options: Options<GetGameLineupsData, ThrowOnError>): RequestResult<GetGameLineupsResponses, GetGameLineupsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetGameLineupsResponses, GetGameLineupsErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/{league}/games/{game_id}/lineups',
+            ...options
+        });
+    }
+    
+    /**
+     * Get a game's availability reports
+     *
+     * Each team's current availability report for the game, the away team first, with every player it
+     * lists. `state` says why a team has none. Every game has both entries, whatever the league.
+     *
+     */
+    public getGameAvailability<ThrowOnError extends boolean = true>(options: Options<GetGameAvailabilityData, ThrowOnError>): RequestResult<GetGameAvailabilityResponses, GetGameAvailabilityErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetGameAvailabilityResponses, GetGameAvailabilityErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/{league}/games/{game_id}/availability',
+            ...options
+        });
+    }
+    
+    /**
+     * List the versions of a game's availability reports
+     *
+     * The versions Statpad holds of the teams' reports for the game, oldest first.
+     *
+     */
+    public listGameAvailabilityReports<ThrowOnError extends boolean = true>(options: Options<ListGameAvailabilityReportsData, ThrowOnError>): RequestResult<ListGameAvailabilityReportsResponses, ListGameAvailabilityReportsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ListGameAvailabilityReportsResponses, ListGameAvailabilityReportsErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/{league}/games/{game_id}/availability/reports',
+            ...options
+        });
+    }
 }
 
 export class PlayByPlay extends HeyApiClient {
@@ -467,6 +512,44 @@ export class Statistics extends HeyApiClient {
     }
     
     /**
+     * Get a game's player stats by period
+     *
+     * Each player's stats in each period of a game, added up from its plays, for the NFL, NCAAB, the NHL
+     * and every soccer league. Other leagues answer `404`. In every league but NCAAB the stats come once the game
+     * is over: `live` in `offered` says which stats are given during it.
+     *
+     * A stat Statpad can't give is left out and never sent as zero: `offered` lists what the league
+     * has, `participation` says who played, and `withheld` says what is left out for a player who
+     * did and why. A player whose box score line has no place for a stat, such as saves for a
+     * skater, is given neither. If a play gives him one anyway, such as a giveaway by a goalie, it is
+     * withheld as `incomplete` once the game is over, because there is nothing to check it against.
+     *
+     * A shootout isn't a period, and nothing in it counts in anyone's stats. A football sack two
+     * players share is half of one for each. An own goal is in the period's score and in nobody's
+     * goals.
+     *
+     * During a game the box score can be ahead of the plays, so a player's periods can add up to less than
+     * it has at the same `seq`. Any number can still change, those of a finished period and of a finished
+     * game included. Read it again when the game's `seq` moves, and a finished game again later too:
+     * some corrections don't move it.
+     *
+     * In the days after a game, the NHL and college basketball sometimes correct a count, such as a shot, a
+     * save or a rebound. Statpad doesn't pick up most of those yet, and nothing in the response marks a game
+     * they may still change. These stats, like the box score they're checked against, can then differ
+     * slightly from the league's own page.
+     *
+     * A game that hasn't started, or was postponed before it did, is a 200 with no periods.
+     *
+     */
+    public getPlayerPeriodStats<ThrowOnError extends boolean = true>(options: Options<GetPlayerPeriodStatsData, ThrowOnError>): RequestResult<GetPlayerPeriodStatsResponses, GetPlayerPeriodStatsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetPlayerPeriodStatsResponses, GetPlayerPeriodStatsErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/{league}/games/{game_id}/boxscore/periods',
+            ...options
+        });
+    }
+    
+    /**
      * List a player's season stats
      */
     public listPlayerStats<ThrowOnError extends boolean = true>(options: Options<ListPlayerStatsData, ThrowOnError>): RequestResult<ListPlayerStatsResponses, ListPlayerStatsErrors, ThrowOnError> {
@@ -492,6 +575,58 @@ export class Statistics extends HeyApiClient {
         return (options.client ?? this.client).get<ListLeadersResponses, ListLeadersErrors, ThrowOnError>({
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/v1/{league}/seasons/{year}/{season_type}/leaders',
+            ...options
+        });
+    }
+    
+    /**
+     * List every player's season stats
+     *
+     * Every player's totals in one season, a line for each category they have a stat in, as
+     * `/players/{player_id}/stats` lists one player's. Lines are ordered by player id, then category,
+     * so a player's are next to each other, though a page can end between them.
+     *
+     * **What a line covers.** A line is the player's total for the whole season across every team
+     * they had, so a traded player has one line a category, not one a team, and `team_id` is null
+     * on every line. The player's `team_id` in `players` is the team they are on today: adding up
+     * lines by it credits that team with what its players did elsewhere. `games` is usually every game
+     * the player appeared in, not only those they had a stat of that category in: a punter who
+     * threw one pass in 15 games has a `passing` line with 15 `games`. In baseball, `batting`,
+     * `pitching` and `fielding` lines each count their own games. This list can lag
+     * `/players/{player_id}/stats` for a while, so the two can differ after a player's totals
+     * change.
+     *
+     * **Who has a line.** Everyone with a stat in the category this season, however little they
+     * played. In soccer that includes players who have only been on the bench, with 0 `games`, except
+     * in the NWSL, where only players who appeared have a line. In men's college basketball it
+     * includes players from outside Division I, whose lines may cover only their games against
+     * Division I teams.
+     *
+     * **How current a line is.** `updated_at` is when Statpad last recorded an update to the line; a
+     * rare correction can leave it alone. If it is later than the `ended_at` of the player's latest
+     * game, the line usually counts that game, but not always: when the source is behind, a line can
+     * change after that game only to add the one before it, or to correct an earlier stat. When one
+     * game matters, compare `games` with how many the player has played, that one included.
+     *
+     * **404 or an empty list.** 404 means Statpad doesn't hold that season. An empty list means the
+     * season exists but has no totals yet, or no player on that `team_id` has a line. With a
+     * `category`, it can also mean that nobody has a line in it yet. A `category` the league doesn't
+     * have returns 400, and `detail` names the ones it has. Categories are lowercase.
+     *
+     * **Fetching only what changed.** Keep each page's body and its `ETag` under the exact URL you
+     * asked for, and send the `ETag` back as `If-None-Match`. A 304 has no body and means your copy
+     * of that page is still right. Each page has its own `ETag`. Compression can turn `"abc"` into
+     * `W/"abc"`: send back whichever you got. Responses are `Cache-Control: private, no-store`, so
+     * an HTTP cache won't keep them for you.
+     *
+     * College football totals cover the whole season, bowls and playoff included, so ask for `REG`.
+     * `PST` has no totals there.
+     *
+     */
+    public listSeasonStats<ThrowOnError extends boolean = true>(options: Options<ListSeasonStatsData, ThrowOnError>): RequestResult<ListSeasonStatsResponses, ListSeasonStatsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ListSeasonStatsResponses, ListSeasonStatsErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/{league}/seasons/{year}/{season_type}/player-stats',
             ...options
         });
     }
@@ -618,8 +753,9 @@ export class Players extends HeyApiClient {
     /**
      * List players or search them by name
      *
-     * Every player the league's game rosters, team rosters, depth charts, injury reports or season
-     * stats hold, or with `search` only those whose name matches.
+     * Every player the league's game rosters, team rosters, depth charts, injury reports, season
+     * stats or transactions hold, or with `search` only those whose name matches. A player only a
+     * transaction names has no team.
      *
      * Team rosters are kept all year, so MLB and the WNBA list the players on their clubs' rosters
      * now, while their games and season stats start with their 2027 seasons. When a league's
@@ -669,9 +805,9 @@ export class LeagueNews extends HeyApiClient {
     }
     
     /**
-     * List current injuries
+     * List injuries
      *
-     * Open injuries, each with its latest report. The NFL, NHL, MLB, NBA, WNBA, MLS and NWSL have injury reports, and NCAAF and NCAAB list the players on teams' game availability reports. Other leagues return an empty list.
+     * Open injuries, or with `state` those that have ended too, each with its latest report. The NFL, NHL, MLB, NBA, WNBA, MLS and NWSL have injury reports, and NCAAF and NCAAB list the players on teams' game availability reports. Other leagues return an empty list.
      */
     public listInjuries<ThrowOnError extends boolean = true>(options: Options<ListInjuriesData, ThrowOnError>): RequestResult<ListInjuriesResponses, ListInjuriesErrors, ThrowOnError> {
         return (options.client ?? this.client).get<ListInjuriesResponses, ListInjuriesErrors, ThrowOnError>({
@@ -682,9 +818,82 @@ export class LeagueNews extends HeyApiClient {
     }
     
     /**
+     * List an injury's reports
+     *
+     * What an injury's reports said over time, oldest first. Reports that repeat the one before are
+     * merged into one entry with the times of the first and the last.
+     *
+     */
+    public listInjuryReports<ThrowOnError extends boolean = true>(options: Options<ListInjuryReportsData, ThrowOnError>): RequestResult<ListInjuryReportsResponses, ListInjuryReportsErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ListInjuryReportsResponses, ListInjuryReportsErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/{league}/injuries/{injury_id}/reports',
+            ...options
+        });
+    }
+    
+    /**
+     * List availability reports by day
+     *
+     * Each team's current availability report for the games in a day or a range, in order of start
+     * time and with the away team first. Pass `date`, or both `from` and `to`.
+     *
+     * `players` leaves out `no_designation`, `available` and `exempt` players here, and `counts`
+     * includes them. Read a game's own reports for everyone. `limit` counts games, and each has two
+     * entries, or one with `team_id`.
+     *
+     */
+    public listAvailability<ThrowOnError extends boolean = true>(options: Options<ListAvailabilityData, ThrowOnError>): RequestResult<ListAvailabilityResponses, ListAvailabilityErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ListAvailabilityResponses, ListAvailabilityErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/{league}/availability',
+            ...options
+        });
+    }
+    
+    /**
+     * Get which availability reports a league has
+     *
+     * Whether Statpad reads game availability reports in the league, and from which conferences. Other
+     * conferences may publish reports that Statpad doesn't read.
+     *
+     */
+    public getAvailabilityCoverage<ThrowOnError extends boolean = true>(options: Options<GetAvailabilityCoverageData, ThrowOnError>): RequestResult<GetAvailabilityCoverageResponses, GetAvailabilityCoverageErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<GetAvailabilityCoverageResponses, GetAvailabilityCoverageErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/{league}/availability/coverage',
+            ...options
+        });
+    }
+    
+    /**
+     * List a player's availability
+     *
+     * What a player's teams reported about them, newest first. Reports for the same game that give the
+     * same status are one entry. A report that leaves the player off adds none.
+     *
+     */
+    public listPlayerAvailability<ThrowOnError extends boolean = true>(options: Options<ListPlayerAvailabilityData, ThrowOnError>): RequestResult<ListPlayerAvailabilityResponses, ListPlayerAvailabilityErrors, ThrowOnError> {
+        return (options.client ?? this.client).get<ListPlayerAvailabilityResponses, ListPlayerAvailabilityErrors, ThrowOnError>({
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/v1/{league}/players/{player_id}/availability',
+            ...options
+        });
+    }
+    
+    /**
      * List transactions
      *
-     * Transactions announced at or after `since`, oldest first.
+     * Transactions with an `announced_at` at or after `since`, oldest first.
+     *
+     * In `ncaaf` these are reported transfer portal moves, with `type` `portal_entered`,
+     * `portal_committed` or `portal_withdrawn`. It's a partial list, not a tracker of who is in the
+     * portal now: it leaves out players Statpad can't match to one on their old school's roster, and
+     * other moves are missing. A move can also disappear when Statpad finds that it was wrong or can't
+     * be matched, so replace a saved list with a full read about once a day. Their `announced_at` is
+     * when Statpad stored them, not when the player announced it. They are only on this endpoint: the
+     * stream, the changes feeds and webhooks don't carry them.
+     *
      */
     public listTransactions<ThrowOnError extends boolean = true>(options: Options<ListTransactionsData, ThrowOnError>): RequestResult<ListTransactionsResponses, ListTransactionsErrors, ThrowOnError> {
         return (options.client ?? this.client).get<ListTransactionsResponses, ListTransactionsErrors, ThrowOnError>({

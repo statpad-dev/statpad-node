@@ -202,6 +202,117 @@ export type BoxScore = {
     seq: Seq;
 };
 
+export type GamePeriodStats = {
+    game_id: string;
+    /**
+     * Whether every offered stat of every player who `played` adds up to the box score, and none of an
+     * `unknown` player's there is missing from the plays. Null until the game is over. It says that two sets of numbers agree, not that either is
+     * right, complete, official or won't change: a shot missing from both still adds up.
+     *
+     */
+    reconciled: boolean | null;
+    /**
+     * The stats this league has by period.
+     */
+    offered: Array<OfferedPeriodStat>;
+    /**
+     * The periods that have begun. Empty before the game starts, and for one postponed before it
+     * did: the game's own `status`, which isn't in this response, says which.
+     *
+     */
+    periods: Array<StatsPeriod>;
+    /**
+     * Everyone on the game's roster, in its box score or in one of its plays. That can leave out
+     * someone who played, such as a lineman with no stats who isn't on the roster.
+     *
+     */
+    players: Array<PlayerPeriodStats>;
+    /**
+     * The position in the game's stream this response reflects.
+     */
+    seq: Seq;
+};
+
+export type OfferedPeriodStat = {
+    category: string;
+    stat: string;
+    /**
+     * Whether it is given during the game. One that isn't is given once the game is over and it adds up to the box score.
+     */
+    live: boolean;
+};
+
+export type StatsPeriod = {
+    period: number;
+    period_type: 'regular' | 'overtime';
+    /**
+     * `in_progress` until the period's end is in the plays, even with the clock at zero, `ended`
+     * when it is over and the game isn't, and `final` when the game is over. None of them locks its
+     * numbers.
+     *
+     */
+    state: 'in_progress' | 'ended' | 'final';
+    /**
+     * How the points, or goals, in the plays compare with the score: the period's own once it is over, and
+     * the game's so far while it is in progress. `behind` is a period in progress whose plays
+     * have fewer points than the score, or in basketball than the box score, usual for a moment after a
+     * basket or goal. `differs` is plays with more points than the score, whatever
+     * the box score has, or a period that is over and doesn't add up to its score. `not_available` means
+     * there was no score to compare with. It checks the team's total only: `matches` doesn't say that
+     * each player's number is right.
+     *
+     */
+    score_check: 'matches' | 'behind' | 'differs' | 'not_available';
+};
+
+export type PlayerPeriodStats = {
+    player_id: string;
+    team_id: string;
+    /**
+     * Whether the player was in the game at all, not in each period. `unknown` when nothing says
+     * either way, such as for a player who has yet to come off the bench, or a basketball player whom
+     * no play, such as a substitution, shows on the court in a finished game, whatever his box score
+     * line has, unless its plays name nobody. Only a player who `played` has periods.
+     *
+     */
+    participation: 'played' | 'did_not_play' | 'unknown';
+    periods: Array<PlayerPeriodLine>;
+    /**
+     * The offered stats left out for this player.
+     */
+    withheld: Array<WithheldPeriodStat>;
+};
+
+export type PlayerPeriodLine = {
+    period: number;
+    /**
+     * The player's stats in the period, keyed by category and then stat, as in the box score.
+     */
+    stats: {
+        [key: string]: {
+            [key: string]: number;
+        };
+    };
+};
+
+export type WithheldPeriodStat = {
+    category: string;
+    stat: string;
+    /**
+     * The periods it is left out of. During the game that can be only some of them, and the others have
+     * the stat. Once the game is over it is all of them.
+     *
+     */
+    periods: Array<number>;
+    /**
+     * `incomplete` when something it needs is missing: a player's name in the plays, some of the
+     * team's points in a period or, once the game is over, the box score's value. `mismatch` when
+     * the periods add up to a different number than the box score has, also once the game is over.
+     *
+     */
+    reason: 'incomplete' | 'mismatch';
+};
+
 export type GameRosterList = {
     data: Array<GameRosterEntry>;
     players: Array<Player>;
@@ -246,10 +357,50 @@ export type PlayerSeasonStatsList = {
     next_cursor: NextCursor;
 };
 
+export type SeasonStatsList = {
+    data: Array<ListedSeasonStats>;
+    /**
+     * Each player with a line on the page, once. One added recently can be missing.
+     *
+     */
+    players: Array<PlayerListing>;
+    next_cursor: NextCursor;
+};
+
 export type InjuryList = {
     data: Array<Injury>;
     players: Array<Player>;
     next_cursor: NextCursor;
+};
+
+export type TeamLineupList = {
+    data: Array<TeamLineup>;
+    players: Array<Player>;
+};
+
+export type TeamAvailabilityList = {
+    data: Array<TeamAvailability>;
+    players: Array<Player>;
+};
+
+export type TeamAvailabilityPage = {
+    data: Array<TeamAvailability>;
+    players: Array<Player>;
+    next_cursor: NextCursor;
+};
+
+export type AvailabilityReportList = {
+    data: Array<AvailabilityReport>;
+    players: Array<Player>;
+};
+
+export type PlayerAvailabilityList = {
+    data: Array<PlayerAvailability>;
+    next_cursor: NextCursor;
+};
+
+export type InjuryDesignationList = {
+    data: Array<InjuryDesignation>;
 };
 
 export type TransactionList = {
@@ -682,6 +833,13 @@ export type Player = {
     weight_lb: number | null;
     bats: Hand | null;
     throws: Hand | null;
+    /**
+     * The player's main position, or null when Statpad has none. In soccer it comes from their club's
+     * roster: `G`, `D`, `M` or `F`. An older player whose club's roster has never given one can still
+     * have a match code, such as `RB`. Where a player lined up in a match is the `position` on that
+     * game's roster.
+     *
+     */
     primary_position: string | null;
     college: string | null;
     rookie_year: number | null;
@@ -706,8 +864,10 @@ export type Draft = {
 };
 
 /**
- * Bumps on every change to the entity, deletions included. A client holding a version can
- * ignore any state with a lower one.
+ * Normally goes up when a value of the entity changes, deletions included. Adding a field to the
+ * API doesn't raise it, and filling in a new field on past games usually doesn't either, so a
+ * later read of the same version can have more in it. A client holding a version can ignore any
+ * state with a lower one.
  *
  */
 export type Version = number;
@@ -1306,14 +1466,19 @@ export type Participant = {
 };
 
 /**
- * A football play. `air_yards` is set on completed NFL passes only. `play_action`, `screen_pass` and
- * `run_pass_option` are always null. Participant roles are passer, rusher, receiver, tackler, assist_tackler
- * (each player sharing a tackle), sacker, pass_defender (who broke up a pass), kicker, punter, returner, holder,
- * snapper, scorer (who scored the play's points, such as a touchdown or field goal), pat_scorer (who scored the
- * try after a touchdown, such as the extra-point kicker, listed only when the try scored), pat_passer and
- * pat_rusher (who threw or ran a two-point try, made or not), fumbler, fumble_forcer, recoverer (who recovered a
- * fumble), penalized (the penalized player) and player for any other part in the play. A player can have several
- * roles on one play. A player missing from the game's box score is left out of `participants`.
+ * A football play. `air_yards` is set on completed passes only. `pass_result`, `pass_depth`, `pass_direction`,
+ * `rush_direction`, `rush_gap` and `snap_alignment` hold what the play text says, and all six are null on a play
+ * that a penalty wiped out. During a game any of them can change or fill in on a later version of the play. A
+ * version saved before December 31, 2026, or on that day, can leave the six out. `play_action`, `screen_pass` and
+ * `run_pass_option` are always null.
+ *
+ * Participant roles are passer, rusher, receiver, tackler, assist_tackler (each player sharing a tackle), sacker,
+ * pass_defender (who broke up a pass or intercepted it), kicker, punter, returner, holder, snapper, scorer (who
+ * scored the play's points, such as a touchdown or field goal), pat_scorer (who scored the try after a touchdown, such as the
+ * extra-point kicker, listed only when the try scored), pat_passer and pat_rusher (who threw or ran a two-point
+ * try, made or not), fumbler, fumble_forcer, recoverer (who recovered a fumble), penalized (the penalized player)
+ * and player for any other part in the play. A player can have several roles on one play. A player missing from
+ * the game's box score is left out of `participants`.
  *
  */
 export type FootballPlay = {
@@ -1353,10 +1518,10 @@ export type FootballPlay = {
     run_pass_option: boolean | null;
     /**
      * How far past the line of scrimmage the receiver caught the ball, negative behind it: the yards the
-     * catch gained, before any penalty, minus the yards after the catch. Null on incompletions, on every
-     * other play and in college football, whose feed has no yards after the catch. Also null on the few
-     * completions where it can't be worked out reliably, such as one with a lateral or one that penalties
-     * wiped out.
+     * catch gained, before any penalty, minus the yards after the catch. In college football it comes from the
+     * spot where the text says the ball was caught. Null on incompletions and on every other play. Also null on
+     * the few completions where it can't be worked out reliably, such as one with a lateral or one that
+     * penalties wiped out.
      *
      */
     air_yards: number | null;
@@ -1374,6 +1539,46 @@ export type FootballPlay = {
      *
      */
     scoring_team_id?: string | null;
+    /**
+     * How a pass play ended: `complete`, `incomplete`, `intercepted` or `sacked`. A sack isn't a pass
+     * attempt, so leave it out of completion rates. Intentional grounding is scored as `sacked` in college
+     * football and `incomplete` in the NFL. Null when the play isn't a pass, when a penalty wiped it out,
+     * when the text doesn't say, and on a spike, which box scores count as an incomplete attempt. Expect new
+     * values.
+     *
+     */
+    pass_result?: string | null;
+    /**
+     * How far the official scorer calls the throw to have gone, `short` or `deep`. It isn't a fixed
+     * distance. Null when nothing was thrown or the text doesn't say, as on college interceptions.
+     *
+     */
+    pass_depth?: string | null;
+    /**
+     * Which side the throw went to, as the offense faces: `left`, `middle` or `right`. Null when nothing was
+     * thrown or the text doesn't say, as on college interceptions.
+     *
+     */
+    pass_direction?: string | null;
+    /**
+     * Which side a run went to, as the offense faces, quarterback scrambles included: `left`, `middle` or
+     * `right`. Null when the play isn't a run or the text doesn't say.
+     *
+     */
+    rush_direction?: string | null;
+    /**
+     * The lineman a run to the left or right went by: `end`, `tackle` or `guard`. Null on runs up the middle
+     * and in college football, whose text doesn't say.
+     *
+     */
+    rush_gap?: string | null;
+    /**
+     * How the offense lined up for the snap, where the play text says: `shotgun`. The pistol counts as
+     * `shotgun`, because the text calls both that. Null means the text doesn't say or a penalty wiped out
+     * the play, never under center. Expect new values.
+     *
+     */
+    snap_alignment?: string | null;
 };
 
 /**
@@ -1386,7 +1591,9 @@ export type FootballPlayType = 'pass' | 'rush' | 'punt' | 'kickoff' | 'field_goa
 /**
  * A soccer event. Positions run 0-100 from the acting team's view: x from its own goal line to the
  * one it attacks, y across the pitch. A shoot-out kick has `is_shootout` set, is in period 5 and
- * never counts toward the score.
+ * never counts toward the score. `review_result` and `review_decision` say what a video review decided. A
+ * review can arrive before its decision, which a later version of the play may fill in. A version saved
+ * before December 31, 2026, or on that day, can leave the two out.
  *
  */
 export type SoccerPlay = {
@@ -1411,6 +1618,22 @@ export type SoccerPlay = {
      */
     end_x: number | null;
     end_y: number | null;
+    /**
+     * Whether the referee's decision stood after a video review: `upheld` or `overturned`. Set on
+     * `var_decision` plays and null on any other, a `goal_disallowed` included: the review that took the
+     * goal away is usually a play of its own, so count `var_decision` plays to count the reviews listed. Checks
+     * that agreed with the referee are often not listed. Expect new values.
+     *
+     */
+    review_result?: string | null;
+    /**
+     * What stands after a video review, whether or not the review changed it: `goal`, `no_goal`,
+     * `penalty`, `no_penalty`, `card_upgraded` (to a more serious card), `card_changed` (the play doesn't
+     * say how) or `no_red_card`. Null on plays other than `var_decision`, when the play doesn't say, and
+     * on reviews from before Statpad kept it. No value says that a penalty was retaken. Expect new values.
+     *
+     */
+    review_decision?: string | null;
 };
 
 export type SoccerPlayType = 'goal' | 'own_goal' | 'penalty_goal' | 'penalty_missed' | 'penalty_saved' | 'shot_on_target' | 'shot_off_target' | 'shot_blocked' | 'shot_woodwork' | 'foul' | 'handball' | 'offside' | 'corner' | 'yellow_card' | 'red_card' | 'substitution' | 'var_decision' | 'goal_disallowed' | 'delay_start' | 'delay_end' | 'period_start' | 'period_end' | 'other';
@@ -1420,7 +1643,9 @@ export type SoccerBodyPart = 'left_foot' | 'right_foot' | 'head' | 'other';
 /**
  * A basketball event. A shot is worth `points_attempted` (1 for a free throw, 2 or 3 for a field goal, 0 for
  * anything else) and `is_made` says whether it went in. Court positions are in feet: x across the court
- * from 0 to 50, y along it from the basket attacked, negative behind the basket.
+ * from 0 to 50, y along it from the basket attacked, negative behind the basket. `foul_type`,
+ * `turnover_type` and `review_result` hold what the play text says, and any of them can fill in or change on a
+ * later version of the play. A version saved before December 31, 2026, or on that day, can leave the three out.
  *
  */
 export type BasketballPlay = {
@@ -1454,6 +1679,31 @@ export type BasketballPlay = {
      *
      */
     clock_seconds_exact?: number | null;
+    /**
+     * The kind of foul: `shooting`, `personal`, `loose_ball`, `offensive`, `charge`, `take`,
+     * `transition_take`, `away_from_play`, `clear_path`, `double_personal`, `flagrant_1` or
+     * `flagrant_2`. Null on other plays, when the play doesn't say, and always in college basketball.
+     * Expect new values.
+     *
+     */
+    foul_type?: string | null;
+    /**
+     * How the ball was lost: `bad_pass`, `lost_ball`, `offensive_foul`, `traveling`, `shot_clock`,
+     * `out_of_bounds` (a player stepping out), `backcourt`, `three_seconds`, `five_seconds`,
+     * `eight_seconds`, `double_dribble`, `offensive_goaltending`, `lane_violation` or `other`. A pass or
+     * ball lost out of bounds is `bad_pass` or `lost_ball`. College basketball doesn't tell those two apart
+     * and has `bad_pass_or_lost_ball` for both. Null on other plays and when the play doesn't say. Expect
+     * new values.
+     *
+     */
+    turnover_type?: string | null;
+    /**
+     * Whether a reviewed call stood: `upheld` or `overturned`, on coach's challenges and the referees' own
+     * reviews alike; no field says which it was. Null on other plays, and on a review that
+     * gives no result, such as the notice of a challenge before the play with its result. Expect new values.
+     *
+     */
+    review_result?: string | null;
 };
 
 export type BasketballPlayType = 'field_goal' | 'free_throw' | 'offensive_rebound' | 'defensive_rebound' | 'rebound' | 'turnover' | 'steal' | 'block' | 'foul' | 'technical_foul' | 'flagrant_foul' | 'violation' | 'timeout' | 'substitution' | 'jump_ball' | 'review' | 'ejection' | 'period_start' | 'period_end' | 'game_end' | 'other';
@@ -1467,6 +1717,9 @@ export type BasketballShotType = 'jump_shot' | 'layup' | 'dunk' | 'hook_shot' | 
  * the rink between the end boards, -100 to 100, and y across it, -43 to 43, as the provider reports them.
  * Participant roles are scorer, assist, shooter, goalie (who faced a shot), blocker, faceoff_winner,
  * faceoff_loser, hitter, hittee, giver, taker, fouler (the penalized player) and fouled (who drew it).
+ * `penalty_infraction`, `stoppage_reason`, `miss_type` and `primary_assist_id` hold what the play text says.
+ * During a game any of them can change or fill in on a later version of the play. A version saved before
+ * December 31, 2026, or on that day, can leave the four out.
  *
  */
 export type HockeyPlay = {
@@ -1482,6 +1735,36 @@ export type HockeyPlay = {
     penalty_severity: HockeyPenaltySeverity | null;
     rink_x: number | null;
     rink_y: number | null;
+    /**
+     * What the penalty was for, such as `tripping`, `roughing`, `hooking`, `interference`, `holding`,
+     * `slashing`, `fighting`, `high_sticking`, `cross_checking`, `puck_over_glass` or `too_many_men`.
+     * Null on other plays, and when the play gives only a severity, such as a misconduct, which
+     * `penalty_severity` has. Expect new values.
+     *
+     */
+    penalty_infraction?: string | null;
+    /**
+     * Why play stopped: `goalie_freeze`, `icing`, `offside`, `puck_out_of_play`, `puck_frozen`,
+     * `hand_pass`, `high_stick`, `net_dislodged`, `tv_timeout`, `home_timeout`, `away_timeout`,
+     * `video_review`, `challenge`, `injury`, `official` or `other`. `goalie_freeze` is the goalie
+     * holding the puck and `puck_frozen` a skater. Null on other plays and when the play doesn't say.
+     * Expect new values.
+     *
+     */
+    stoppage_reason?: string | null;
+    /**
+     * Where a missed shot went: `wide_left`, `wide_right`, `high`, `high_wide_left`, `high_wide_right`,
+     * `left_post`, `right_post`, `crossbar`, `short` or `failed_bank`. Null on other plays and when the
+     * play doesn't say. Expect new values.
+     *
+     */
+    miss_type?: string | null;
+    /**
+     * The player with the primary assist on a goal, one of the `assist` entries in `participants`, whose own
+     * order says nothing. Null on a goal without an assist, on other plays, and when it isn't known.
+     *
+     */
+    primary_assist_id?: string | null;
 };
 
 export type HockeyPlayType = 'goal' | 'shot_on_goal' | 'missed_shot' | 'blocked_shot' | 'faceoff' | 'hit' | 'giveaway' | 'takeaway' | 'penalty' | 'stoppage' | 'period_start' | 'period_end' | 'game_end' | 'other';
@@ -1590,6 +1873,16 @@ export type PlayerSeasonStats = {
     stats: StatLine;
 };
 
+/**
+ * A player's season totals, as in PlayerSeasonStats, with when they were last updated.
+ */
+export type ListedSeasonStats = PlayerSeasonStats & {
+    /**
+     * When Statpad last recorded an update to this line. Finding the totals unchanged doesn't move it.
+     */
+    updated_at: string;
+};
+
 export type Leader = {
     player_id: string;
     value: number;
@@ -1662,12 +1955,319 @@ export type Injury = {
     resolved_on: string | null;
     estimated_return: string | null;
     /**
-     * Game designation from the latest report.
+     * The player's status in the latest report. In `ncaaf` and `ncaab` a report is about one
+     * game. In every other league it isn't tied to a particular game.
+     *
      */
     status: InjuryStatus | null;
     practice_status: PracticeStatus | null;
     reported_at: string | null;
     comment: string | null;
+    /**
+     * The game the latest designation is for. Null when it isn't tied to one, which is every
+     * injury outside `ncaaf` and `ncaab`. It doesn't mean Statpad holds the team's report for
+     * that game: injuries go back further than reports do. The game's availability says
+     * whether there is one. `injury` changes on the stream don't have it.
+     *
+     */
+    game_id?: string | null;
+    /**
+     * Why the injury ended. Null while it is open, and on one that Statpad recorded as ended before
+     * it began to keep reasons, in late December 2026. `injury` changes on the stream don't have it.
+     *
+     */
+    resolution?: InjuryResolution | null;
+    /**
+     * When Statpad recorded that the injury ended. Null while it is open, and for one that ended
+     * before Statpad kept the time, which has only `resolved_on`. `injury` changes on the stream don't have it.
+     *
+     */
+    resolved_at?: string | null;
+};
+
+/**
+ * Why an injury ended. `cleared`: after the last designation, the player played in a game or was
+ * listed as active, which only the `nfl` list says today. `unlisted`: the player left the injury
+ * list, and Statpad hasn't confirmed that they are back. In `ncaaf` and
+ * `ncaab`, a later report left them off or gave them no designation. It doesn't mean that they are still hurt, or that they are fit: a healthy player who
+ * stays on the bench has it, and so can one who is out for the season. It can change to `cleared`
+ * when the player plays, or is listed as active, up to 14 days after
+ * `resolved_at`. `resolved_at` doesn't change when it does, so ask from
+ * 17 days back to see it. Whether a player played is read from the box scores of
+ * finished games, which in football list only players who recorded a stat, so an injury can stay
+ * `unlisted` after its player returns.
+ * `replaced`: the player was reported with another injury, which is a separate entry.
+ * `season_ended`: the season ended with the injury still listed. Only `mls` and `nwsl` use it, because their reports are about coming matches; other leagues keep listing
+ * injuries after their seasons.
+ *
+ */
+export type InjuryResolution = 'cleared' | 'unlisted' | 'replaced' | 'season_ended';
+
+/**
+ * What an injury's reports said for a while: an unbroken run of reports with the same status,
+ * practice status and game, which many leagues' reports repeat under new times.
+ *
+ */
+export type InjuryDesignation = {
+    status: InjuryStatus | null;
+    practice_status: PracticeStatus | null;
+    /**
+     * The game the designation is for, or null when it isn't tied to one.
+     */
+    game_id: string | null;
+    /**
+     * The time of the run's first report.
+     */
+    first_reported_at: string;
+    /**
+     * The time of the run's last report.
+     */
+    last_reported_at: string;
+};
+
+/**
+ * A player's standing in an availability report.
+ *
+ * - `no_designation`: the report doesn't give the player a designation. Most of these players
+ * can play, but it isn't a statement that this one can: a player who is out for the season can
+ * have it, once their team stops listing them.
+ * - `available`: the team said that the player can play. No report has this value today, because
+ * the reports Statpad reads don't tell such a player from one the team didn't mention. Both
+ * are `no_designation`.
+ * - `probable`, `questionable`, `doubtful` and `out`: the team's designation.
+ * - `game_time_decision`: settled only at the game.
+ * - `out_first_half`: out for the first half only.
+ * - `exempt`: the team doesn't have to report on the player, so it says nothing about them.
+ * - `unknown`: a standing Statpad doesn't recognize. Treat a value you don't know as this.
+ *
+ */
+export type AvailabilityStatus = 'no_designation' | 'available' | 'probable' | 'questionable' | 'doubtful' | 'game_time_decision' | 'out' | 'out_first_half' | 'exempt' | 'unknown';
+
+/**
+ * What Statpad can say about a team's report for a game.
+ *
+ * - `reported`: Statpad holds the team's report.
+ * - `not_reported`: the team's conference reports on this game and Statpad reads its reports,
+ * but the team's isn't there. It stays this way after the game if none ever came. A game
+ * moved by more than 12 hours goes back to this until its teams report again, and the old
+ * reports stay in its list of reports.
+ * - `not_covered`: Statpad reads no reports for this team and game. There may be a public one that
+ * Statpad doesn't read.
+ * - `unknown`: there may be a report that Statpad couldn't read or match, Statpad doesn't know
+ * yet that it can get the conference's reports this season, or the game is from before
+ * Statpad kept them.
+ *
+ */
+export type AvailabilityState = 'reported' | 'not_reported' | 'not_covered' | 'unknown';
+
+/**
+ * - `pending`: the team's lineup isn't known yet and can still come, so check again later.
+ * - `unavailable`: there is no lineup to wait for: the game was called off, none came within 12
+ * hours of the start, or the league's lineups aren't available yet. In a league whose lineups are
+ * available, a postponed game's entries go back to `pending` once it has a new date.
+ * - `projected`: the players expected to start, before the game. They can change until it starts.
+ * - `confirmed`: the starters. Those announced before the game can still change until it starts,
+ * such as when a player is hurt in the warm-up. The NHL's are known only once the game is under
+ * way, and college football's only after it ends. In football they are the 11 players who started
+ * on offense and the 11 on defense, and in hockey the goalie and the five skaters on the ice for
+ * the opening faceoff.
+ *
+ */
+export type LineupState = 'pending' | 'unavailable' | 'projected' | 'confirmed';
+
+/**
+ * The side of the ball a football player starts on.
+ */
+export type LineupUnit = 'offense' | 'defense';
+
+export type LineupPlayer = {
+    player_id: string;
+    /**
+     * In football, whether the player starts on offense or defense, 11 on each in a full lineup.
+     * Null for a whole team when its players' positions don't settle it, and in other sports.
+     *
+     */
+    unit: LineupUnit | null;
+    /**
+     * As on the game roster. In baseball it is the player's usual position, which may not be where they start.
+     */
+    position: string | null;
+    jersey: string | null;
+};
+
+/**
+ * One team's starting lineup for one game. At most one of its two lists has players.
+ */
+export type TeamLineup = {
+    game_id: string;
+    team_id: string;
+    state: LineupState;
+    /**
+     * Before the game starts, when Statpad last read the team's lineup. Null once it has started, and
+     * when `state` is `pending` or `unavailable`.
+     *
+     */
+    as_of: string | null;
+    /**
+     * The players expected to start when `state` is `projected`, and empty otherwise. It can have
+     * fewer players than a full lineup.
+     *
+     */
+    projected_starters: Array<LineupPlayer>;
+    /**
+     * The starters when `state` is `confirmed`, and empty otherwise.
+     */
+    starters: Array<LineupPlayer>;
+};
+
+/**
+ * One team's availability report for one game, or why there isn't one.
+ */
+export type TeamAvailability = {
+    game_id: string;
+    team_id: string;
+    league: LeagueAlias;
+    state: AvailabilityState;
+    /**
+     * The team's current report. Null unless `state` is `reported`.
+     */
+    report: AvailabilityReport | null;
+};
+
+/**
+ * One version of a team's availability report for a game.
+ */
+export type AvailabilityReport = {
+    id: string;
+    game_id: string;
+    team_id: string;
+    /**
+     * Counts the versions Statpad holds of this team's report for this game. The first one may
+     * not be the first the team published.
+     *
+     */
+    revision: number;
+    /**
+     * The report's own name, or null when it has none.
+     */
+    label: string | null;
+    /**
+     * The time printed on the report, or null when it has none.
+     */
+    published_at: string | null;
+    /**
+     * When Statpad recorded this version.
+     */
+    recorded_at: string;
+    /**
+     * `all_players` when `players` is a full list, with a row for every player on the team who has
+     * played this season. It describes Statpad's list, not the public report: a row isn't proof that
+     * the public report shows the player, or that the team gave them a status. Null when Statpad
+     * doesn't know that the list is full, so it may have only the players who might miss the game.
+     *
+     */
+    lists: AvailabilityLists | null;
+    /**
+     * The number of players listed with each status, leaving out statuses nobody has.
+     */
+    counts: {
+        [key: string]: number;
+    };
+    players: Array<AvailabilityListing>;
+    /**
+     * Players who had a designation in the team's previous report and have no matching row in this
+     * one. A player who still has a matching row, now with `no_designation`, isn't here: compare their
+     * `status` with `previous_status`. The report doesn't say why, so it may or may not mean they
+     * can play.
+     *
+     */
+    dropped: Array<AvailabilityDropped>;
+};
+
+export type AvailabilityLists = 'all_players';
+
+/**
+ * One player on an availability report.
+ */
+export type AvailabilityListing = {
+    /**
+     * Null when Statpad couldn't match the name to a player.
+     */
+    player_id: string | null;
+    /**
+     * The name as published.
+     */
+    name: string;
+    jersey: string | null;
+    position: string | null;
+    status: AvailabilityStatus;
+    /**
+     * The player's status in the team's previous report, whichever game that was for. Null when
+     * it didn't list them or Statpad holds no earlier report.
+     *
+     */
+    previous_status: AvailabilityStatus | null;
+};
+
+export type AvailabilityDropped = {
+    player_id: string | null;
+    name: string;
+    last_status: AvailabilityStatus;
+};
+
+/**
+ * A player's status on their team's reports for a game, for as long as it stayed the same. The
+ * times are null when the reports have none printed.
+ *
+ */
+export type PlayerAvailability = {
+    game_id: string;
+    team_id: string;
+    status: AvailabilityStatus;
+    /**
+     * The time printed on the first report with this status.
+     */
+    first_published_at: string | null;
+    /**
+     * The time printed on the last report with this status.
+     */
+    last_published_at: string | null;
+    /**
+     * When Statpad recorded the first of them.
+     */
+    recorded_at: string;
+};
+
+export type AvailabilityCoverage = {
+    league: LeagueAlias;
+    /**
+     * `game`: game reports, for some of the league's games. `injuries_only`: `GET /v1/{league}/injuries`,
+     * and no game reports. `none`: neither.
+     *
+     */
+    level: 'game' | 'injuries_only' | 'none';
+    /**
+     * Who Statpad reads reports from this season. Empty unless `level` is `game`. A conference
+     * that starts reporting partway through a season can be missing at first, while its teams'
+     * entries are already `reported`.
+     *
+     */
+    conferences: Array<AvailabilityConference>;
+};
+
+export type AvailabilityConference = {
+    name: string;
+    /**
+     * `member_games`: games between two of its teams, conference tournament included.
+     * `all_games`: every game its teams play, bowls included. The other team is covered only if
+     * its own conference reports on the game.
+     *
+     */
+    games: 'member_games' | 'all_games';
+    /**
+     * When Statpad began keeping its reports, or null if it hasn't yet. It isn't a cutoff by game date: a report still published then can be for an earlier game.
+     */
+    since: string | null;
 };
 
 export type InjurySide = 'left' | 'right' | 'both';
@@ -1679,19 +2279,49 @@ export type PracticeStatus = 'full' | 'limited' | 'did_not_participate' | 'not_l
 export type Transaction = {
     id: string;
     league: LeagueAlias;
+    /**
+     * The player, or null when Statpad couldn't match the move to exactly one. It is always set on
+     * a transfer portal move.
+     *
+     */
     player_id: string | null;
+    /**
+     * The team that made the move, or the one a player left. In `ncaaf`, the school a player is
+     * leaving, and null when he is staying or Statpad doesn't have the school as a team.
+     *
+     */
     from_team_id: string | null;
+    /**
+     * The team that made the move, or the one a player joined. In `ncaaf`, the school he picked, or
+     * the one he is staying at after `portal_withdrawn`. It is null for `portal_entered`, and when
+     * Statpad doesn't have the school as a team.
+     *
+     */
     to_team_id: string | null;
+    /**
+     * The kind of move. New values can appear, so treat one you don't know as `other`. In `ncaaf`:
+     * `portal_entered` is a player in the transfer portal or who has said he will enter it,
+     * `portal_committed` one who picked a new school, which doesn't mean he has signed or enrolled, and
+     * `portal_withdrawn` one who took his name out and is staying.
+     *
+     */
     type: string;
     description: string;
+    /**
+     * The day of the move. In `ncaaf`, the day it was listed, often later than the public news.
+     */
     effective_on: string;
+    /**
+     * When the move was announced. In `ncaaf`, and when `derived` is `true`, when Statpad stored it.
+     *
+     */
     announced_at: string;
     /**
      * `true` when Statpad derived the move from the team rosters it keeps, because no announced
      * transactions are available for the league: in `epl`, `laliga`, `bundesliga`, `seriea`,
      * `ligue1`, `ligamx`, `mls` and `nwsl`, with `type` `roster_joined`, `roster_left` or
      * `roster_moved` and Statpad's own `description`. It says what the rosters show, not what a
-     * club announced. `false` for an announced transaction. Changes journaled before
+     * club announced. `false` for an announced transaction and a transfer portal move. Changes journaled before
      * 2026-12-19 leave it out; they are all announced transactions.
      *
      */
@@ -2700,6 +3330,79 @@ export type GetBoxScoreResponses = {
 
 export type GetBoxScoreResponse = GetBoxScoreResponses[keyof GetBoxScoreResponses];
 
+export type GetPlayerPeriodStatsData = {
+    body?: never;
+    headers?: {
+        /**
+         * An `ETag` from an earlier response. When it still matches, the response is 304 with no body.
+         */
+        'If-None-Match'?: string;
+    };
+    path: {
+        /**
+         * The league's alias.
+         */
+        league: LeagueAlias;
+        /**
+         * The game's `id` from `GET /v1/{league}/games`. It works only in the game's own league.
+         */
+        game_id: string;
+    };
+    query?: never;
+    url: '/v1/{league}/games/{game_id}/boxscore/periods';
+};
+
+export type GetPlayerPeriodStatsErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such game, team, player or season in this league, or the team has no depth chart
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
+     *
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type GetPlayerPeriodStatsError = GetPlayerPeriodStatsErrors[keyof GetPlayerPeriodStatsErrors];
+
+export type GetPlayerPeriodStatsResponses = {
+    /**
+     * The game's periods, and each player's stats in them.
+     */
+    200: GamePeriodStats;
+};
+
+export type GetPlayerPeriodStatsResponse = GetPlayerPeriodStatsResponses[keyof GetPlayerPeriodStatsResponses];
+
 export type ListGameRosterData = {
     body?: never;
     headers?: {
@@ -3453,6 +4156,24 @@ export type ListInjuriesData = {
          */
         team_id?: string;
         /**
+         * `open` lists the current injuries, `resolved` those that have ended and `all` both.
+         *
+         */
+        state?: 'open' | 'resolved' | 'all';
+        /**
+         * Only this player's injuries.
+         */
+        player_id?: string;
+        /**
+         * Leave out injuries that ended before this time. A date alone, such as `2026-12-23`, is
+         * midnight UTC at its start. Open injuries are never left out. An
+         * injury with no `resolved_at` counts as ended at the end of `resolved_on`, US Eastern time.
+         * To poll for injuries that ended, ask from a few minutes before your last request, since an
+         * end can appear in the list a moment after its `resolved_at`.
+         *
+         */
+        since?: string;
+        /**
          * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
          */
         cursor?: string;
@@ -3515,6 +4236,549 @@ export type ListInjuriesResponses = {
 
 export type ListInjuriesResponse = ListInjuriesResponses[keyof ListInjuriesResponses];
 
+export type ListInjuryReportsData = {
+    body?: never;
+    headers?: {
+        /**
+         * An `ETag` from an earlier response. When it still matches, the response is 304 with no body.
+         */
+        'If-None-Match'?: string;
+    };
+    path: {
+        /**
+         * The league's alias.
+         */
+        league: LeagueAlias;
+        injury_id: string;
+    };
+    query?: never;
+    url: '/v1/{league}/injuries/{injury_id}/reports';
+};
+
+export type ListInjuryReportsErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such game, team, player or season in this league, or the team has no depth chart
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
+     *
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type ListInjuryReportsError = ListInjuryReportsErrors[keyof ListInjuryReportsErrors];
+
+export type ListInjuryReportsResponses = {
+    /**
+     * The injury's designations.
+     */
+    200: InjuryDesignationList;
+};
+
+export type ListInjuryReportsResponse = ListInjuryReportsResponses[keyof ListInjuryReportsResponses];
+
+export type GetGameLineupsData = {
+    body?: never;
+    headers?: {
+        /**
+         * An `ETag` from an earlier response. When it still matches, the response is 304 with no body.
+         */
+        'If-None-Match'?: string;
+    };
+    path: {
+        /**
+         * The league's alias.
+         */
+        league: LeagueAlias;
+        /**
+         * The game's `id` from `GET /v1/{league}/games`. It works only in the game's own league.
+         */
+        game_id: string;
+    };
+    query?: never;
+    url: '/v1/{league}/games/{game_id}/lineups';
+};
+
+export type GetGameLineupsErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such game, team, player or season in this league, or the team has no depth chart
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
+     *
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type GetGameLineupsError = GetGameLineupsErrors[keyof GetGameLineupsErrors];
+
+export type GetGameLineupsResponses = {
+    /**
+     * Both teams' lineups, with their players.
+     */
+    200: TeamLineupList;
+};
+
+export type GetGameLineupsResponse = GetGameLineupsResponses[keyof GetGameLineupsResponses];
+
+export type GetGameAvailabilityData = {
+    body?: never;
+    headers?: {
+        /**
+         * An `ETag` from an earlier response. When it still matches, the response is 304 with no body.
+         */
+        'If-None-Match'?: string;
+    };
+    path: {
+        /**
+         * The league's alias.
+         */
+        league: LeagueAlias;
+        /**
+         * The game's `id` from `GET /v1/{league}/games`. It works only in the game's own league.
+         */
+        game_id: string;
+    };
+    query?: never;
+    url: '/v1/{league}/games/{game_id}/availability';
+};
+
+export type GetGameAvailabilityErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such game, team, player or season in this league, or the team has no depth chart
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
+     *
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type GetGameAvailabilityError = GetGameAvailabilityErrors[keyof GetGameAvailabilityErrors];
+
+export type GetGameAvailabilityResponses = {
+    /**
+     * Both teams' entries, with the listed players Statpad matched.
+     */
+    200: TeamAvailabilityList;
+};
+
+export type GetGameAvailabilityResponse = GetGameAvailabilityResponses[keyof GetGameAvailabilityResponses];
+
+export type ListGameAvailabilityReportsData = {
+    body?: never;
+    headers?: {
+        /**
+         * An `ETag` from an earlier response. When it still matches, the response is 304 with no body.
+         */
+        'If-None-Match'?: string;
+    };
+    path: {
+        /**
+         * The league's alias.
+         */
+        league: LeagueAlias;
+        /**
+         * The game's `id` from `GET /v1/{league}/games`. It works only in the game's own league.
+         */
+        game_id: string;
+    };
+    query?: {
+        /**
+         * Only this team's reports. The list is empty for an id that isn't one of the teams.
+         */
+        team_id?: string;
+    };
+    url: '/v1/{league}/games/{game_id}/availability/reports';
+};
+
+export type ListGameAvailabilityReportsErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such game, team, player or season in this league, or the team has no depth chart
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
+     *
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type ListGameAvailabilityReportsError = ListGameAvailabilityReportsErrors[keyof ListGameAvailabilityReportsErrors];
+
+export type ListGameAvailabilityReportsResponses = {
+    /**
+     * The versions, with the listed players Statpad matched.
+     */
+    200: AvailabilityReportList;
+};
+
+export type ListGameAvailabilityReportsResponse = ListGameAvailabilityReportsResponses[keyof ListGameAvailabilityReportsResponses];
+
+export type ListAvailabilityData = {
+    body?: never;
+    headers?: {
+        /**
+         * An `ETag` from an earlier response. When it still matches, the response is 304 with no body.
+         */
+        'If-None-Match'?: string;
+    };
+    path: {
+        /**
+         * The league's alias.
+         */
+        league: LeagueAlias;
+    };
+    query?: {
+        /**
+         * A schedule day, in the time zone `tz`.
+         */
+        date?: string;
+        /**
+         * IANA time zone that `date` is in. An unknown zone returns 400.
+         */
+        tz?: string;
+        /**
+         * Earliest start time, inclusive. Send it with `to`, at most 31 days apart.
+         */
+        from?: string;
+        /**
+         * Latest start time, exclusive.
+         */
+        to?: string;
+        /**
+         * Only this team's entries. The list is empty for an id that isn't one of the teams.
+         */
+        team_id?: string;
+        /**
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
+         */
+        cursor?: string;
+        /**
+         * Page size, in games.
+         */
+        limit?: number;
+    };
+    url: '/v1/{league}/availability';
+};
+
+export type ListAvailabilityErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such game, team, player or season in this league, or the team has no depth chart
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
+     *
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type ListAvailabilityError = ListAvailabilityErrors[keyof ListAvailabilityErrors];
+
+export type ListAvailabilityResponses = {
+    /**
+     * A page of entries, with the listed players Statpad matched.
+     */
+    200: TeamAvailabilityPage;
+};
+
+export type ListAvailabilityResponse = ListAvailabilityResponses[keyof ListAvailabilityResponses];
+
+export type GetAvailabilityCoverageData = {
+    body?: never;
+    headers?: {
+        /**
+         * An `ETag` from an earlier response. When it still matches, the response is 304 with no body.
+         */
+        'If-None-Match'?: string;
+    };
+    path: {
+        /**
+         * The league's alias.
+         */
+        league: LeagueAlias;
+    };
+    query?: never;
+    url: '/v1/{league}/availability/coverage';
+};
+
+export type GetAvailabilityCoverageErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such game, team, player or season in this league, or the team has no depth chart
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
+     *
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type GetAvailabilityCoverageError = GetAvailabilityCoverageErrors[keyof GetAvailabilityCoverageErrors];
+
+export type GetAvailabilityCoverageResponses = {
+    /**
+     * The league's coverage this season.
+     */
+    200: AvailabilityCoverage;
+};
+
+export type GetAvailabilityCoverageResponse = GetAvailabilityCoverageResponses[keyof GetAvailabilityCoverageResponses];
+
+export type ListPlayerAvailabilityData = {
+    body?: never;
+    headers?: {
+        /**
+         * An `ETag` from an earlier response. When it still matches, the response is 304 with no body.
+         */
+        'If-None-Match'?: string;
+    };
+    path: {
+        /**
+         * The league's alias.
+         */
+        league: LeagueAlias;
+        /**
+         * The player's `id` from `GET /v1/{league}/players`.
+         */
+        player_id: string;
+    };
+    query?: {
+        /**
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
+         */
+        cursor?: string;
+        /**
+         * Page size.
+         */
+        limit?: number;
+    };
+    url: '/v1/{league}/players/{player_id}/availability';
+};
+
+export type ListPlayerAvailabilityErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such game, team, player or season in this league, or the team has no depth chart
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
+     *
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type ListPlayerAvailabilityError = ListPlayerAvailabilityErrors[keyof ListPlayerAvailabilityErrors];
+
+export type ListPlayerAvailabilityResponses = {
+    /**
+     * A page of the player's statuses.
+     */
+    200: PlayerAvailabilityList;
+};
+
+export type ListPlayerAvailabilityResponse = ListPlayerAvailabilityResponses[keyof ListPlayerAvailabilityResponses];
+
 export type ListTransactionsData = {
     body?: never;
     path: {
@@ -3525,7 +4789,9 @@ export type ListTransactionsData = {
     };
     query: {
         /**
-         * Earliest announcement time, inclusive.
+         * The earliest `announced_at` to return, inclusive. In `ncaaf` that is when Statpad stored the
+         * move, so the list can include moves from before this time.
+         *
          */
         since: string;
         /**
@@ -3693,6 +4959,101 @@ export type ListLeadersResponses = {
 };
 
 export type ListLeadersResponse = ListLeadersResponses[keyof ListLeadersResponses];
+
+export type ListSeasonStatsData = {
+    body?: never;
+    headers?: {
+        /**
+         * An `ETag` from an earlier response. When it still matches, the response is 304 with no body.
+         */
+        'If-None-Match'?: string;
+    };
+    path: {
+        /**
+         * The league's alias.
+         */
+        league: LeagueAlias;
+        /**
+         * The year the season starts, so the 2026-27 NBA season is 2026.
+         */
+        year: number;
+        season_type: SeasonType;
+    };
+    query?: {
+        /**
+         * Only lines of this category, such as `passing`. One the league doesn't have returns 400.
+         * [Coverage by league](https://statpad.dev/docs/coverage#stat-keys) lists them.
+         *
+         */
+        category?: string;
+        /**
+         * Only players on this team's roster today, with their totals for the whole season, for
+         * earlier teams too.
+         *
+         */
+        team_id?: string;
+        /**
+         * `next_cursor` from the previous page, sent with the same path and filters as that page. Omit it for the first page.
+         */
+        cursor?: string;
+        /**
+         * Page size.
+         */
+        limit?: number;
+    };
+    url: '/v1/{league}/seasons/{year}/{season_type}/player-stats';
+};
+
+export type ListSeasonStatsErrors = {
+    /**
+     * A parameter is missing or invalid (`bad_request`).
+     */
+    400: Problem;
+    /**
+     * The API key is missing, isn't shaped like a Statpad key, is a publishable embed key, or
+     * is unknown or revoked (`unauthorized`). The code is the same for each; `title` and
+     * `detail` say which.
+     *
+     */
+    401: Problem;
+    /**
+     * The account is inactive, or its plan doesn't include this league or feature (`forbidden`).
+     * An unknown league alias also returns 403.
+     *
+     */
+    403: Problem;
+    /**
+     * No such game, team, player or season in this league, or the team has no depth chart
+     * (`not_found`). When an id isn't found, `detail` also says where to get one.
+     *
+     */
+    404: Problem;
+    /**
+     * The account's request rate (`rate_limited`) or period allowance (`quota_exhausted`, with
+     * `resets_at`) is used up. No data is served.
+     *
+     */
+    429: Problem;
+    /**
+     * Something failed on our side (`internal`). Retry with backoff.
+     */
+    500: Problem;
+    /**
+     * Account access or its limits could not be checked because a dependency is unavailable (`unavailable`). No data is served.
+     */
+    503: Problem;
+};
+
+export type ListSeasonStatsError = ListSeasonStatsErrors[keyof ListSeasonStatsErrors];
+
+export type ListSeasonStatsResponses = {
+    /**
+     * A page of season stat lines with their players.
+     */
+    200: SeasonStatsList;
+};
+
+export type ListSeasonStatsResponse = ListSeasonStatsResponses[keyof ListSeasonStatsResponses];
 
 export type ListChangedEntitiesData = {
     body?: never;
