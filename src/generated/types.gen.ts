@@ -440,7 +440,7 @@ export type WebhookEndpointCreate = {
     description?: string;
     format?: WebhookFormat;
     /**
-     * The event types to send. Empty or left out means every type.
+     * The event types to send. Empty or left out means every type except `availability.reported`, which has to be listed.
      */
     event_types?: Array<WebhookEventType>;
     /**
@@ -2031,9 +2031,9 @@ export type InjuryDesignation = {
  * - `no_designation`: the report doesn't give the player a designation. Most of these players
  * can play, but it isn't a statement that this one can: a player who is out for the season can
  * have it, once their team stops listing them.
- * - `available`: the team said that the player can play. No report has this value today, because
- * the reports Statpad reads don't tell such a player from one the team didn't mention. Both
- * are `no_designation`.
+ * - `available`: the team said that the player can play. Today only Sun Belt reports have this
+ * value. The others don't tell such a player from one the team didn't mention, so there both are
+ * `no_designation`.
  * - `probable`, `questionable`, `doubtful` and `out`: the team's designation.
  * - `game_time_decision`: settled only at the game.
  * - `out_first_half`: out for the first half only.
@@ -2333,11 +2333,11 @@ export type Transaction = {
  * `live_state` LiveState, `team` Team, `venue` Venue, `season` Season, `season_week`
  * SeasonWeek, `player` Player, `game_roster` GameRosterEntry, `play_group` PlayGroup,
  * `play` Play, `player_game_stats` PlayerGameStats, `team_game_stats` TeamGameStats,
- * `injury` Injury, `transaction` Transaction, `roster` RosterEntry and `depth_chart`
- * DepthChart. A deletion's payload is a Tombstone.
+ * `injury` Injury, `transaction` Transaction, `roster` RosterEntry, `depth_chart`
+ * DepthChart and `team_availability` TeamAvailability. A deletion's payload is a Tombstone.
  *
  */
-export type EntityType = 'game' | 'live_state' | 'team' | 'venue' | 'season' | 'season_week' | 'player' | 'game_roster' | 'play_group' | 'play' | 'player_game_stats' | 'team_game_stats' | 'injury' | 'transaction' | 'roster' | 'depth_chart';
+export type EntityType = 'game' | 'live_state' | 'team' | 'venue' | 'season' | 'season_week' | 'player' | 'game_roster' | 'play_group' | 'play' | 'player_game_stats' | 'team_game_stats' | 'injury' | 'transaction' | 'roster' | 'depth_chart' | 'team_availability';
 
 /**
  * `upsert` carries the entity's full current state, so replace what you hold by id. `delete` removes it.
@@ -2356,7 +2356,7 @@ export type Tombstone = {
 /**
  * The entity's DTO, chosen by `entity_type`, or a Tombstone when `op` is `delete`.
  */
-export type EntityPayload = Game | LiveState | Team | Venue | Season | SeasonWeek | Player | GameRosterEntry | PlayGroup | Play | PlayerGameStats | TeamGameStats | Injury | Transaction | RosterEntry | DepthChart | Tombstone;
+export type EntityPayload = Game | LiveState | Team | Venue | Season | SeasonWeek | Player | GameRosterEntry | PlayGroup | Play | PlayerGameStats | TeamGameStats | Injury | Transaction | RosterEntry | DepthChart | TeamAvailability | Tombstone;
 
 /**
  * One entry of a stream's journal. `seq` is gapless and in commit order within the stream,
@@ -2372,7 +2372,7 @@ export type Change = {
     op: Op;
     entity_type: EntityType;
     /**
-     * The entity's id. For `game_roster` and `player_game_stats` it is the player's id.
+     * The entity's id. For `game_roster` and `player_game_stats` it is the player's id, and for `team_availability` the team's.
      */
     entity_id: string;
     version: Version;
@@ -2394,7 +2394,8 @@ export type Seq = number;
  * seasons and weeks, plus rosters, injuries, transactions and depth charts. Its snapshot never
  * lists transactions, and the stream only announces new ones: subscribe first, keep the
  * `transaction` changes that arrive, then load `GET /v1/{league}/transactions?since=` and
- * merge the two by `id`.
+ * merge the two by `id`. `availability:<game id>` carries both teams' availability reports for
+ * one college game.
  *
  */
 export type StreamName = string;
@@ -2427,10 +2428,13 @@ export type ErrorCode = 'bad_request' | 'unauthorized' | 'forbidden' | 'not_foun
  * What happened. `game.started` and `game.final` are sent once per game; `period.started` and
  * `period.ended` once per period; `score.changed` whenever either score differs from the last
  * one sent, corrections included; and `game.status_changed` for any other status move, such as
- * `halftime`, `delayed` or `postponed`.
+ * `halftime`, `delayed` or `postponed`. `availability.reported` is sent when a college team has a
+ * new version of its availability report for a game, and only to an endpoint that names it in
+ * `event_types`. A version can now and then go without one, so read the game's report versions
+ * if you need them all.
  *
  */
-export type WebhookEventType = 'game.started' | 'score.changed' | 'period.started' | 'period.ended' | 'game.final' | 'game.status_changed';
+export type WebhookEventType = 'game.started' | 'score.changed' | 'period.started' | 'period.ended' | 'game.final' | 'game.status_changed' | 'availability.reported';
 
 /**
  * The body of every webhook request in the default `statpad` format. The game, its live state
@@ -2457,7 +2461,9 @@ export type WebhookEvent = {
     game_id: string;
     /**
      * The position in the game's `game:<id>` stream that the event reflects. A later event has a
-     * higher seq, and the game's changes endpoint returns what followed it.
+     * higher seq, and the game's changes endpoint returns what followed it. For
+     * `availability.reported` it is the entry's position in `availability:<id>` instead, so
+     * don't order those events with the game's others.
      *
      */
     seq: Seq;
@@ -2470,7 +2476,7 @@ export type WebhookEvent = {
 
 export type WebhookEventData = {
     /**
-     * The game as of `seq`.
+     * The game as of `seq`. For `availability.reported`, the game when the event was made.
      */
     game: Game;
     /**
@@ -2485,6 +2491,10 @@ export type WebhookEventData = {
      * What the game showed just before the update this event came from, whichever events your endpoint received.
      */
     previous: WebhookPrevious | null;
+    /**
+     * For `availability.reported`, the team's entry with its report, as `GET /v1/{league}/games/{game_id}/availability` returns it. Left out of other events.
+     */
+    availability?: TeamAvailability;
 };
 
 export type WebhookPrevious = {
@@ -2527,7 +2537,7 @@ export type WebhookEndpoint = {
     description: string;
     format: WebhookFormat;
     /**
-     * The event types sent. Empty means every type.
+     * The event types sent. Empty means every type except `availability.reported`, which has to be listed.
      */
     event_types: Array<WebhookEventType>;
     /**

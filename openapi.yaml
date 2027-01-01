@@ -2752,7 +2752,7 @@ components:
           default: statpad
         event_types:
           type: array
-          description: The event types to send. Empty or left out means every type.
+          description: The event types to send. Empty or left out means every type except `availability.reported`, which has to be listed.
           items: {$ref: "#/components/schemas/WebhookEventType"}
         leagues:
           type: array
@@ -4269,9 +4269,9 @@ components:
         - `no_designation`: the report doesn't give the player a designation. Most of these players
           can play, but it isn't a statement that this one can: a player who is out for the season can
           have it, once their team stops listing them.
-        - `available`: the team said that the player can play. No report has this value today, because
-          the reports Statpad reads don't tell such a player from one the team didn't mention. Both
-          are `no_designation`.
+        - `available`: the team said that the player can play. Today only Sun Belt reports have this
+          value. The others don't tell such a player from one the team didn't mention, so there both are
+          `no_designation`.
         - `probable`, `questionable`, `doubtful` and `out`: the team's designation.
         - `game_time_decision`: settled only at the game.
         - `out_first_half`: out for the first half only.
@@ -4546,9 +4546,9 @@ components:
         `live_state` LiveState, `team` Team, `venue` Venue, `season` Season, `season_week`
         SeasonWeek, `player` Player, `game_roster` GameRosterEntry, `play_group` PlayGroup,
         `play` Play, `player_game_stats` PlayerGameStats, `team_game_stats` TeamGameStats,
-        `injury` Injury, `transaction` Transaction, `roster` RosterEntry and `depth_chart`
-        DepthChart. A deletion's payload is a Tombstone.
-      enum: [game, live_state, team, venue, season, season_week, player, game_roster, play_group, play, player_game_stats, team_game_stats, injury, transaction, roster, depth_chart]
+        `injury` Injury, `transaction` Transaction, `roster` RosterEntry, `depth_chart`
+        DepthChart and `team_availability` TeamAvailability. A deletion's payload is a Tombstone.
+      enum: [game, live_state, team, venue, season, season_week, player, game_roster, play_group, play, player_game_stats, team_game_stats, injury, transaction, roster, depth_chart, team_availability]
     Op:
       type: string
       description: "`upsert` carries the entity's full current state, so replace what you hold by id. `delete` removes it."
@@ -4580,6 +4580,7 @@ components:
         - {$ref: "#/components/schemas/Transaction"}
         - {$ref: "#/components/schemas/RosterEntry"}
         - {$ref: "#/components/schemas/DepthChart"}
+        - {$ref: "#/components/schemas/TeamAvailability"}
         - {$ref: "#/components/schemas/Tombstone"}
       x-go-type: json.RawMessage
     Change:
@@ -4596,7 +4597,7 @@ components:
         entity_id:
           type: string
           format: uuid
-          description: The entity's id. For `game_roster` and `player_game_stats` it is the player's id.
+          description: The entity's id. For `game_roster` and `player_game_stats` it is the player's id, and for `team_availability` the team's.
         version: {$ref: "#/components/schemas/Version"}
         payload_version:
           type: integer
@@ -4617,9 +4618,10 @@ components:
         seasons and weeks, plus rosters, injuries, transactions and depth charts. Its snapshot never
         lists transactions, and the stream only announces new ones: subscribe first, keep the
         `transaction` changes that arrive, then load `GET /v1/{league}/transactions?since=` and
-        merge the two by `id`.
-      pattern: "^(game:[0-9a-f-]{36}|league:[a-z][a-z0-9]*)$"
-      examples: ["game:00000000-0000-7000-8000-000000000028", "league:nfl"]
+        merge the two by `id`. `availability:<game id>` carries both teams' availability reports for
+        one college game.
+      pattern: "^((game|availability):[0-9a-f-]{36}|league:[a-z][a-z0-9]*)$"
+      examples: ["game:00000000-0000-7000-8000-000000000028", "league:nfl", "availability:00000000-0000-7000-8000-000000000028"]
     ChangedEntity:
       type: object
       description: |
@@ -4650,8 +4652,11 @@ components:
         What happened. `game.started` and `game.final` are sent once per game; `period.started` and
         `period.ended` once per period; `score.changed` whenever either score differs from the last
         one sent, corrections included; and `game.status_changed` for any other status move, such as
-        `halftime`, `delayed` or `postponed`.
-      enum: [game.started, score.changed, period.started, period.ended, game.final, game.status_changed]
+        `halftime`, `delayed` or `postponed`. `availability.reported` is sent when a college team has a
+        new version of its availability report for a game, and only to an endpoint that names it in
+        `event_types`. A version can now and then go without one, so read the game's report versions
+        if you need them all.
+      enum: [game.started, score.changed, period.started, period.ended, game.final, game.status_changed, availability.reported]
     WebhookEvent:
       type: object
       description: |
@@ -4677,7 +4682,9 @@ components:
           allOf: [{$ref: "#/components/schemas/Seq"}]
           description: |
             The position in the game's `game:<id>` stream that the event reflects. A later event has a
-            higher seq, and the game's changes endpoint returns what followed it.
+            higher seq, and the game's changes endpoint returns what followed it. For
+            `availability.reported` it is the entry's position in `availability:<id>` instead, so
+            don't order those events with the game's others.
         period:
           type: [integer, "null"]
           format: int32
@@ -4688,7 +4695,7 @@ components:
       required: [game, live_state, play, previous]
       properties:
         game:
-          description: The game as of `seq`.
+          description: The game as of `seq`. For `availability.reported`, the game when the event was made.
           allOf: [{$ref: "#/components/schemas/Game"}]
           x-go-type: json.RawMessage
         live_state:
@@ -4708,6 +4715,10 @@ components:
           oneOf:
             - {$ref: "#/components/schemas/WebhookPrevious"}
             - {type: "null"}
+        availability:
+          description: For `availability.reported`, the team's entry with its report, as `GET /v1/{league}/games/{game_id}/availability` returns it. Left out of other events.
+          allOf: [{$ref: "#/components/schemas/TeamAvailability"}]
+          x-go-type: json.RawMessage
     WebhookPrevious:
       type: object
       required: [status, home_score, away_score, period]
@@ -4748,7 +4759,7 @@ components:
         format: {$ref: "#/components/schemas/WebhookFormat"}
         event_types:
           type: array
-          description: The event types sent. Empty means every type.
+          description: The event types sent. Empty means every type except `availability.reported`, which has to be listed.
           items: {$ref: "#/components/schemas/WebhookEventType"}
         leagues:
           type: array
