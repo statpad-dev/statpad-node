@@ -307,7 +307,10 @@ export type WithheldPeriodStat = {
     /**
      * `incomplete` when something it needs is missing: a player's name in the plays, some of the
      * team's points in a period or, once the game is over, the box score's value. `mismatch` when
-     * the periods add up to a different number than the box score has, also once the game is over.
+     * the periods add up to a different number than the box score has, also once the game is over. In
+     * football it is given too for a category's other stats when the box score has one of the offered
+     * counts there, such as an attempt or a catch, and no play gives the player anything in the category.
+     * That line can be a teammate's. Yards alone don't bring it, and a stat that is `incomplete` stays so.
      *
      */
     reason: 'incomplete' | 'mismatch';
@@ -1368,9 +1371,33 @@ export type BaseballAtBat = {
     rbi: number;
     result: BaseballAtBatResult | null;
     is_complete: boolean;
+    /**
+     * Where the ball in play went, whoever got the out. It can name the position that fielded it. On a
+     * ground rule double it can come from where the ball landed. Null when it isn't known, as when the result
+     * names only the fielder who made an error. New values may be added.
+     *
+     */
+    hit_location?: BaseballHitLocation | null;
+    /**
+     * How far a home run went, in feet, as the at-bat's result says. MLB's own figure can differ. Null when it
+     * doesn't say.
+     *
+     */
+    home_run_distance?: number | null;
+    /**
+     * Whether the at-bat's result was a double or triple play, a strikeout with a runner put out on the same
+     * play included. Null when it doesn't say so, which doesn't
+     * mean only one out was made. New values may be added.
+     *
+     */
+    multi_out_play?: BaseballMultiOutPlay | null;
 };
 
 export type BaseballAtBatResult = 'single' | 'double' | 'triple' | 'home_run' | 'walk' | 'intentional_walk' | 'hit_by_pitch' | 'strikeout' | 'ground_out' | 'fly_out' | 'line_out' | 'pop_out' | 'foul_out' | 'sacrifice_fly' | 'sacrifice_bunt' | 'fielders_choice' | 'reached_on_error' | 'catcher_interference' | 'other';
+
+export type BaseballHitLocation = 'pitcher' | 'catcher' | 'first_base' | 'second_base' | 'third_base' | 'shortstop' | 'left_field' | 'left_center' | 'center_field' | 'right_center' | 'right_field';
+
+export type BaseballMultiOutPlay = 'double_play' | 'triple_play';
 
 /**
  * One event in a game. `sequence` is the provider's total order within the game; two plays
@@ -1385,9 +1412,10 @@ export type Play = {
     period: number;
     period_half: PeriodHalf | null;
     /**
-     * Seconds left in the period when the play happened. On an NFL touchdown, usually when the play
-     * ended. Null in soccer, whose events carry `soccer.minute` instead. Null in a hockey shootout and
-     * in baseball, which have no clock.
+     * Seconds left in the period when the play happened. In the NFL that is usually when the play started,
+     * or when it ended on a touchdown. In college football it is usually when the play ended, and several
+     * plays in a row can share one value. Null in soccer, whose events carry `soccer.minute` instead. Null
+     * in a hockey shootout and in baseball, which have no clock.
      *
      */
     clock_seconds: number | null;
@@ -1779,8 +1807,9 @@ export type HockeyPenaltySeverity = 'minor' | 'double_minor' | 'bench_minor' | '
  * A baseball event. Every baseball play belongs to an at-bat, its `group_id`: the start and end of a half-inning
  * and the substitutions before an at-bat belong to the at-bat they precede or end. `pitch` is set on pitches
  * only. An at-bat's result is an `at_bat_result` play after the pitch it came on, and carries the runs it
- * scored. Participant roles are pitcher, batter, and on_first, on_second and on_third for the runners on base
- * after the play.
+ * scored. Participant roles are pitcher, batter, on_first, on_second and on_third for the runners on base after
+ * the play, scorer for each player who scored on it, and on a substitution player_in and player_out, either of
+ * which may be missing.
  *
  */
 export type BaseballPlay = {
@@ -1808,6 +1837,18 @@ export type BaseballPitch = {
     speed: number | null;
     batted_ball: BaseballBattedBall | null;
     challenge: BaseballChallenge | null;
+    /**
+     * About where a ball in play was fielded or landed, in feet from home plate toward right field, so it is
+     * negative toward left field. Null on any other pitch, and when the position isn't known.
+     *
+     */
+    field_x?: number | null;
+    /**
+     * About where a ball in play was fielded or landed, in feet from home plate toward center field. Null
+     * as `field_x` is.
+     *
+     */
+    field_y?: number | null;
 };
 
 export type BaseballPitchType = 'four_seam' | 'fastball' | 'sinker' | 'cutter' | 'slider' | 'sweeper' | 'slurve' | 'curveball' | 'knuckle_curve' | 'slow_curve' | 'changeup' | 'splitter' | 'forkball' | 'screwball' | 'knuckleball' | 'eephus';
